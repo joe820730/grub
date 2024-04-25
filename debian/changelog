@@ -1,3 +1,40 @@
+grub2 (2.12-3) experimental; urgency=medium
+
+  [ Colin Watson ]
+  * Update signing-template Uploaders to match main package.
+
+  [ Mate Kukri ]
+  * d/p/mkconfig-ubuntu-recovery.patch: Use "recovery" instead of "single recovery" for recovery mode bootparams
+  * d/p/revert-term-ns8250-spcr.patch: Revert ACPI SPCR table support (#1062073)
+  * d/p/efidisk-breakup-large-reads.patch: efidisk: Breakup large reads into batches
+  * Revert "d/p/efidisk-breakup-large-reads.patch: efidisk: Breakup large reads into batches"
+
+  [ Jiajie Chen ]
+  * Enable building for LoongArch64
+
+  [ Heinrich Schuchardt ]
+  * d/rules: build monolithic images for all EFI architectures
+
+  [ Julian Andres Klode ]
+  * Introduce new -unsigned packages to house the pre-built .efi binaries
+  * signing: Use the -unsigned packages as signed build-depends
+
+  [ Jiajie Chen ]
+  * d/p/sb/efi-use-peimage-shim.patch: add loong64 suppport
+
+  [ Felix Zielcke ]
+  * Update Breaks/Replaces -efi-{ia32,amd64}-bin to << 2.12-3~ at -unsigned packages.
+
+  [ Pascal Hambourg ]
+  * 05_debian_theme: cache background picture if not in /boot/grub filesystem
+  * debian/default/grub: Replace 'vbeinfo' with 'videoinfo'
+  * debian/default/grub: Document /etc/default/grub.d/*.cfg
+
+  [ Tianyu Chen ]
+  * Make grub-common Breaks grub-efi-*-signed (<< 1+2.12~rc1)
+
+ -- Julian Andres Klode <juliank@ubuntu.com>  Thu, 25 Apr 2024 16:52:04 +0200
+
 grub2 (2.12-2) unstable; urgency=medium
 
   [ Mate Kukri ]
