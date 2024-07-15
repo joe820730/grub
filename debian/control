@@ -32,7 +32,7 @@ Build-Depends: debhelper-compat (= 13),
  squashfs-tools [any-i386 any-arm any-amd64 any-arm64 any-ia64 any-loong64 any-riscv64],
  wamerican,
  libparted-dev [any-powerpc any-ppc64 any-ppc64el],
- pkg-config,
+ pkgconf,
  bash-completion,
  libefiboot-dev [i386 amd64 ia64 x32 armel armhf arm64 riscv64 loong64],
  libefivar-dev [i386 amd64 ia64 x32 armel armhf arm64 riscv64 loong64],
@@ -591,8 +591,8 @@ Description: GRand Unified Bootloader, version 2 (ARM64 UEFI modules)
 Package: grub-efi-arm64-unsigned
 Architecture: any-arm64
 Depends: ${shlibs:Depends}, ${misc:Depends}, grub-common (= ${binary:Version})
-Breaks: grub-efi-arm64-bin (<< 2.12-2~)
-Replaces: grub-efi-arm64-bin (<< 2.12-2~)
+Breaks: grub-efi-arm64-bin (<< 2.12-3~)
+Replaces: grub-efi-arm64-bin (<< 2.12-3~)
 Multi-Arch: foreign
 XB-Efi-Vendor: ${efi:Vendor}
 Description: GRand Unified Bootloader, version 2 (ARM64 UEFI images)
