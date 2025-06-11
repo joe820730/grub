@@ -37,7 +37,7 @@ if [ "x${GRUB_DISTRIBUTOR}" = "x" ] ; then
   OS=GNU/Linux
 else
   case ${GRUB_DISTRIBUTOR} in
-    Ubuntu|Kubuntu)
+    Ubuntu|Kubuntu|*GNU/Linux)
       OS="${GRUB_DISTRIBUTOR}"
       ;;
     *)
