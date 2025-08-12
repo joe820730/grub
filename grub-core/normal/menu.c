@@ -911,17 +911,18 @@ show_menu (grub_menu_t menu, int nested, int autobooted)
       if (! e)
 	continue; /* Menu is empty.  */
 
-#if QUIET_BOOT
-      /* Only clear the screen if we drew the menu in the first place.  */
-      if (initial_timeout != 0)
-#endif
-	grub_cls ();
-
       if (auto_boot)
 	grub_menu_execute_with_fallback (menu, e, autobooted,
 					 &execution_callback, &notify_boot);
       else
-	grub_menu_execute_entry (e, 0);
+	{
+#if QUIET_BOOT
+          /* Only clear the screen if we drew the menu in the first place.  */
+          if (initial_timeout != 0)
+#endif
+	    grub_cls ();
+	  grub_menu_execute_entry (e, 0);
+	}
       if (autobooted)
 	break;
     }

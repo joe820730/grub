@@ -82,6 +82,19 @@ grub_rescue_run (void)
   grub_printf ("Entering rescue mode...\n");
 #endif
 
+  /* Stall if the CLI has been disabled */
+  if (grub_is_cli_disabled () || grub_is_cli_need_auth ())
+    {
+      grub_printf ("Rescue mode has been disabled...\n");
+
+      do
+	{
+	  /* Do not optimize out the loop. */
+	  asm volatile ("");
+	}
+      while (1);
+    }
+
   while (1)
     {
       char *line;

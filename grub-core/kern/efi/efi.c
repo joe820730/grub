@@ -1111,6 +1111,7 @@ grub_efi_find_configuration_table (const grub_guid_t *target_guid)
 }
 
 static const grub_efi_loader_t *override_loader = NULL;
+
 grub_err_t
 grub_efi_register_loader (const grub_efi_loader_t *loader)
 {

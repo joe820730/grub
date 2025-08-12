@@ -42,7 +42,6 @@
 #include <grub/emu/config.h>
 #include <grub/util/ofpath.h>
 #include <grub/hfsplus.h>
-#include <grub/emu/hostfile.h>
 
 #include <string.h>
 
@@ -488,7 +487,7 @@ probe_mods (grub_disk_t disk)
       if (disk->dev->disk_raidname)
 	grub_install_push_module (disk->dev->disk_raidname (disk));
     }
-  if (raid_level == 5)
+  if (raid_level == 4 || raid_level == 5)
     grub_install_push_module ("raid5rec");
   if (raid_level == 6)
     grub_install_push_module ("raid6rec");
@@ -1256,10 +1255,6 @@ main (int argc, char *argv[])
       */
       char *t;
       efi_distributor = bootloader_id;
-      if (strcmp (efi_distributor, "kubuntu") == 0)
-	efi_distributor = "ubuntu";
-      else if (strcmp (efi_distributor, "devuan") == 0)
-	efi_distributor = "debian";
       switch (platform)
 	{
 	case GRUB_INSTALL_PLATFORM_I386_EFI:
@@ -1929,19 +1924,6 @@ main (int argc, char *argv[])
 
 	    grub_set_install_backup_ponr ();
 	  }
-
-	/* If vestiges of GRUB Legacy still exist, tell the Debian packaging
-	   that they can ignore them.  */
-	if (!rootdir && grub_util_is_regular ("/boot/grub/stage2") &&
-	    grub_util_is_regular ("/boot/grub/menu.lst"))
-	  {
-	    grub_util_fd_t fd;
-
-	    fd = grub_util_fd_open ("/boot/grub/grub2-installed",
-				    GRUB_UTIL_FD_O_WRONLY);
-	    grub_util_fd_close (fd);
-	  }
-
 	break;
       }
     case GRUB_INSTALL_PLATFORM_SPARC64_IEEE1275:

@@ -241,14 +241,13 @@ grub_efi_ip4_interface_route_table (struct grub_efi_net_device *dev)
 {
   grub_efi_ip4_config2_interface_info_t *interface_info;
   char **ret;
-  int id;
   grub_size_t i, nmemb;
 
   interface_info = efi_ip4_config_interface_info (dev->ip4_config);
-  if (!interface_info)
+  if (interface_info == NULL || interface_info->route_table == NULL)
     return NULL;
 
-  if (grub_add (interface_info->route_table_size, 1, &nmemb))
+  if (grub_add (interface_info->route_table_size / sizeof (grub_efi_ip4_route_table_t), 1, &nmemb))
     {
       grub_errno = GRUB_ERR_OUT_OF_RANGE;
       return NULL;
@@ -261,8 +260,7 @@ grub_efi_ip4_interface_route_table (struct grub_efi_net_device *dev)
       return NULL;
     }
 
-  id = 0;
-  for (i = 0; i < interface_info->route_table_size; i++)
+  for (i = 0; i < interface_info->route_table_size / sizeof (grub_efi_ip4_route_table_t); i++)
     {
       char *subnet, *gateway, *mask;
       grub_uint32_t u32_subnet, u32_gateway;
@@ -282,17 +280,17 @@ grub_efi_ip4_interface_route_table (struct grub_efi_net_device *dev)
       mask_size = address_mask_size (&route_table->subnet_mask);
       mask = grub_efi_ip4_address_to_string (&route_table->subnet_mask);
       if (u32_subnet && !u32_gateway && interface_name)
-	ret[id++] = grub_xasprintf ("%s:local %s/%d %s", dev->card_name, subnet, mask_size, interface_name);
+	ret[i] = grub_xasprintf ("%s:local %s/%d %s", dev->card_name, subnet, mask_size, interface_name);
       else if (u32_subnet && u32_gateway)
-	ret[id++] = grub_xasprintf ("%s:gw %s/%d gw %s", dev->card_name, subnet, mask_size, gateway);
+	ret[i] = grub_xasprintf ("%s:gw %s/%d gw %s", dev->card_name, subnet, mask_size, gateway);
       else if (!u32_subnet && u32_gateway)
-	ret[id++] = grub_xasprintf ("%s:default %s/%d gw %s", dev->card_name, subnet, mask_size, gateway);
+	ret[i] = grub_xasprintf ("%s:default %s/%d gw %s", dev->card_name, subnet, mask_size, gateway);
       grub_free (subnet);
       grub_free (gateway);
       grub_free (mask);
     }
 
-  ret[id] = NULL;
+  ret[i] = NULL;
   grub_free (interface_info);
   return ret;
 }
@@ -302,14 +300,14 @@ grub_efi_ip4_interface_match (struct grub_efi_net_device *dev, grub_efi_net_ip_a
 {
   grub_efi_ip4_config2_interface_info_t *interface_info;
   grub_efi_net_interface_t *inf;
-  int i;
+  grub_size_t i;
   grub_efi_ipv4_address_t *address = &ip_address->ip4;
 
   interface_info = efi_ip4_config_interface_info (dev->ip4_config);
-  if (!interface_info)
+  if (interface_info == NULL || interface_info->route_table == NULL)
     return NULL;
 
-  for (i = 0; i < (int) interface_info->route_table_size; i++)
+  for (i = 0; i < interface_info->route_table_size / sizeof (grub_efi_ip4_route_table_t); i++)
     {
       grub_efi_ip4_route_table_t *route_table = interface_info->route_table + i;
       grub_uint32_t u32_address, u32_mask, u32_subnet;
