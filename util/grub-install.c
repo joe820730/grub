@@ -55,7 +55,7 @@
 
 static char *target;
 static int removable = 0;
-static int force_extra_removable = 0;
+static int no_extra_removable = 0;
 static int recheck = 0;
 static int update_nvram = 1;
 static char *install_device = NULL;
@@ -114,7 +114,7 @@ enum
     OPTION_PRODUCT_VERSION,
     OPTION_UEFI_SECURE_BOOT,
     OPTION_NO_UEFI_SECURE_BOOT,
-    OPTION_FORCE_EXTRA_REMOVABLE
+    OPTION_NO_EXTRA_REMOVABLE
   };
 
 static int fs_probe = 1;
@@ -217,8 +217,8 @@ argp_parser (int key, char *arg, struct argp_state *state)
       removable = 1;
       return 0;
 
-    case OPTION_FORCE_EXTRA_REMOVABLE:
-      force_extra_removable = 1;
+    case OPTION_NO_EXTRA_REMOVABLE:
+      no_extra_removable = 1;
       return 0;
 
     case OPTION_ALLOW_FLOPPY:
@@ -327,8 +327,8 @@ static struct argp_option options[] = {
    N_("do not install an image usable with UEFI Secure Boot, even if the "
       "system was currently started using it. "
       "This option is only available on EFI."), 2},
-  {"force-extra-removable", OPTION_FORCE_EXTRA_REMOVABLE, 0, 0,
-   N_("force installation to the removable media path also. "
+  {"no-extra-removable", OPTION_NO_EXTRA_REMOVABLE, 0, 0,
+   N_("Do not install bootloader code to the removable media path. "
       "This option is only available on EFI."), 2},
   {0, 0, 0, 0, 0, 0}
 };
@@ -906,12 +906,25 @@ check_component_exists(const char *dir,
 static void
 also_install_removable(const char *src,
 		       const char *base_efidir,
-		       const char *efi_file,
-		       int is_needed)
+		       const char *efi_suffix,
+		       const char *efi_suffix_upper)
 {
+  char *efi_file = NULL;
   char *dst = NULL;
   char *cur = NULL;
   char *found = NULL;
+  char *fb_file = NULL;
+  char *mm_file = NULL;
+  char *generic_efidir = NULL;
+
+  if (!efi_suffix)
+    grub_util_error ("%s", _("efi_suffix not set"));
+  if (!efi_suffix_upper)
+    grub_util_error ("%s", _("efi_suffix_upper not set"));
+
+  efi_file = xasprintf ("BOOT%s.EFI", efi_suffix_upper);
+  fb_file = xasprintf ("fb%s.efi", efi_suffix);
+  mm_file = xasprintf ("mm%s.efi", efi_suffix);
 
   /* We need to install in $base_efidir/EFI/BOOT/$efi_file, but we
    * need to cope with case-insensitive stuff here. Build the path one
@@ -933,29 +946,46 @@ also_install_removable(const char *src,
   if (found == NULL)
     found = xstrdup("BOOT");
   dst = grub_util_path_concat (2, cur, found);
-  cur = xstrdup (dst);
-  free (dst);
+  free (cur);
   free (found);
-  grub_install_mkdir_p (cur);
+  grub_install_mkdir_p (dst);
+  generic_efidir = xstrdup (dst);
+  free (dst);
 
   /* Now $efi_file */
-  found = check_component_exists(cur, efi_file);
+  found = check_component_exists(generic_efidir, efi_file);
   if (found == NULL)
     found = xstrdup(efi_file);
-  dst = grub_util_path_concat (2, cur, found);
-  cur = xstrdup (dst);
-  free (dst);
+  dst = grub_util_path_concat (2, generic_efidir, found);
   free (found);
-  grub_install_copy_file (src, cur, is_needed);
+  grub_install_copy_file (src, dst, 1);
+  free (efi_file);
+  free (dst);
 
-  free (cur);
+  /* Now try to also install fallback */
+  efi_file = grub_util_path_concat (2, "/usr/lib/shim/", fb_file);
+  dst = grub_util_path_concat (2, generic_efidir, fb_file);
+  grub_install_copy_file (efi_file, dst, 0);
+  free (efi_file);
+  free (dst);
+
+  /* Also install MokManager to the removable path */
+  efi_file = grub_util_path_concat (2, "/usr/lib/shim/", mm_file);
+  dst = grub_util_path_concat (2, generic_efidir, mm_file);
+  grub_install_copy_file (efi_file, dst, 0);
+  free (efi_file);
+  free (dst);
+
+  free (generic_efidir);
+  free (fb_file);
+  free (mm_file);
 }
 
 int
 main (int argc, char *argv[])
 {
   int is_efi = 0;
-  const char *efi_distributor = NULL;
+  const char *efi_distributor = NULL, *efi_title = NULL;
   const char *efi_suffix = NULL, *efi_suffix_upper = NULL;
   char *efi_file = NULL;
   char **grub_devices;
@@ -1001,8 +1031,8 @@ main (int argc, char *argv[])
       bootloader_id = xstrdup ("grub");
     }
 
-  if (removable && force_extra_removable)
-    grub_util_error (_("Invalid to use both --removable and --force_extra_removable"));
+  if (removable && no_extra_removable)
+    grub_util_error (_("Invalid to use both --removable and --no_extra_removable"));
 
   if (!grub_install_source_directory)
     {
@@ -1255,6 +1285,9 @@ main (int argc, char *argv[])
       */
       char *t;
       efi_distributor = bootloader_id;
+      efi_title = config.grub_distributor;
+      if (!efi_title || efi_title[0] == '\0')
+	efi_title = "GRUB";
       switch (platform)
 	{
 	case GRUB_INSTALL_PLATFORM_I386_EFI:
@@ -1276,10 +1309,6 @@ main (int argc, char *argv[])
 	case GRUB_INSTALL_PLATFORM_ARM64_EFI:
 	  efi_suffix = "aa64";
 	  efi_suffix_upper = "AA64";
-	  break;
-	case GRUB_INSTALL_PLATFORM_LOONGARCH64_EFI:
-	  efi_suffix = "loongarch64";
-	  efi_suffix_upper = "LOONGARCH64";
 	  break;
 	case GRUB_INSTALL_PLATFORM_RISCV32_EFI:
 	  efi_suffix = "riscv32";
@@ -1539,7 +1568,10 @@ main (int argc, char *argv[])
       {
 	char *dir = xasprintf ("%s-signed", grub_install_source_directory);
 	char *signed_image;
-	signed_image = xasprintf ("grub%s.efi.signed", efi_suffix);
+	if (removable)
+	  signed_image = xasprintf ("gcd%s.efi.signed", efi_suffix);
+	else
+	  signed_image = xasprintf ("grub%s.efi.signed", efi_suffix);
 	efi_signed = grub_util_path_concat (2, dir, signed_image);
 	break;
       }
@@ -2104,9 +2136,9 @@ main (int argc, char *argv[])
 	    {
 	      /* Try to make this image bootable using the EFI Boot Manager, if available.  */
 	      int ret;
-	      ret = grub_install_register_efi (efidir_grub_dev,
-					       "\\System\\Library\\CoreServices",
-					       efi_distributor);
+	      ret = grub_install_register_efi (
+		  efidir_grub_dev, efidir, "\\System\\Library\\CoreServices",
+		  efi_distributor, efi_title);
 	      if (ret)
 	        grub_util_error (_("failed to register the EFI boot entry: %s"),
 				 strerror (ret));
@@ -2126,31 +2158,34 @@ main (int argc, char *argv[])
     case GRUB_INSTALL_PLATFORM_IA64_EFI:
       {
 	char *dst = grub_util_path_concat (2, efidir, efi_file);
-	char *removable_file = xasprintf ("BOOT%s.EFI", efi_suffix_upper);
-
 	if (uefi_secure_boot)
 	  {
 	    char *shim_signed = NULL;
-	    char *mok_signed = NULL, *mok_file = NULL;
-	    char *fb_signed = NULL, *fb_file = NULL;
-	    char *csv_file = NULL;
+	    char *mok_file = NULL;
+	    char *bootcsv = NULL;
 	    char *config_dst;
 	    FILE *config_dst_f;
 
 	    shim_signed = xasprintf ("/usr/lib/shim/shim%s.efi.signed", efi_suffix);
-	    mok_signed = xasprintf ("mm%s.efi.signed", efi_suffix);
 	    mok_file = xasprintf ("mm%s.efi", efi_suffix);
-	    fb_signed = xasprintf ("fb%s.efi.signed", efi_suffix);
-	    fb_file = xasprintf ("fb%s.efi", efi_suffix);
-	    csv_file = xasprintf ("BOOT%s.CSV", efi_suffix_upper);
-
-	    /* If we have a signed shim binary, install that and all
-	       its helpers in the normal vendor path */
+	    bootcsv = xasprintf ("BOOT%s.CSV", efi_suffix_upper);
 
 	    if (grub_util_is_regular (shim_signed))
 	      {
 		char *chained_base, *chained_dst;
-		char *mok_src, *mok_dst, *fb_src, *fb_dst, *csv_src, *csv_dst;
+		char *mok_src, *mok_dst, *bootcsv_dst, *bootcsv_utf8;
+		grub_ssize_t bootcsv_utf16_len;
+		grub_uint16_t *bootcsv_utf16;
+		FILE *bootcsv_dst_f;
+
+		/* Install grub as our chained bootloader */
+		chained_base = xasprintf ("grub%s.efi", efi_suffix);
+		chained_dst = grub_util_path_concat (2, efidir, chained_base);
+		grub_install_copy_file (efi_signed, chained_dst, 1);
+		free (chained_dst);
+		free (chained_base);
+
+		/* Now handle shim, and make this our new "default" loader. */
 		if (!removable)
 		  {
 		    free (efi_file);
@@ -2159,103 +2194,54 @@ main (int argc, char *argv[])
 		    dst = grub_util_path_concat (2, efidir, efi_file);
 		  }
 		grub_install_copy_file (shim_signed, dst, 1);
-		chained_base = xasprintf ("grub%s.efi", efi_suffix);
-		chained_dst = grub_util_path_concat (2, efidir, chained_base);
-		grub_install_copy_file (efi_signed, chained_dst, 1);
+		free (efi_signed);
+		efi_signed = xstrdup (shim_signed);
 
-		/* Not critical, so not an error if they are not present (as it
-		   won't be for older releases); but if we have them, make
-		   sure they are installed.  */
+		/* Not critical, so not an error if it is not present (as it
+		   won't be for older releases); but if we have MokManager,
+		   make sure it gets installed.  */
 		mok_src = grub_util_path_concat (2, "/usr/lib/shim/",
-						    mok_signed);
+						    mok_file);
 		mok_dst = grub_util_path_concat (2, efidir,
 						    mok_file);
 		grub_install_copy_file (mok_src,
 					mok_dst, 0);
-
-		fb_src = grub_util_path_concat (2, "/usr/lib/shim/",
-						    fb_signed);
-		fb_dst = grub_util_path_concat (2, efidir,
-						    fb_file);
-		if (!removable)
-		  grub_install_copy_file (fb_src,
-					  fb_dst, 0);
-
-		csv_src = grub_util_path_concat (2, "/usr/lib/shim/",
-						    csv_file);
-		csv_dst = grub_util_path_concat (2, efidir,
-						    csv_file);
-		grub_install_copy_file (csv_src,
-					csv_dst, 0);
-
-		/* Install binaries into .../EFI/BOOT too:
-		   the shim binary
-		   the grub binary
-		   the shim fallback binary (not fatal on failure) */
-		if (force_extra_removable)
-		  {
-		    grub_util_info ("Secure boot: installing shim and image into rm path");
-		    also_install_removable (shim_signed, base_efidir, removable_file, 1);
-
-		    also_install_removable (efi_signed, base_efidir, chained_base, 1);
-		    also_install_removable (mok_src, base_efidir, mok_file, 0);
-
-		    /* If we're updating the NVRAM, add fallback too - it
-			will re-update the NVRAM later if things break */
-		    if (update_nvram)
-		      also_install_removable (fb_src, base_efidir, fb_file, 0);
-		  }
-
-		free (chained_dst);
-		free (chained_base);
 		free (mok_src);
 		free (mok_dst);
-		free (fb_src);
-		free (fb_dst);
-		free (csv_src);
-		free (csv_dst);
+
+		/* Also try to install boot.csv for fallback */
+		bootcsv_dst = grub_util_path_concat (2, efidir, bootcsv);
+		bootcsv_utf8 = xasprintf("shim%s.efi,%s,,This is the boot entry for %s\n",
+					 efi_suffix, efi_title, efi_title);
+		bootcsv_utf16_len = grub_utf8_to_utf16_alloc (bootcsv_utf8, &bootcsv_utf16, NULL);
+		bootcsv_dst_f = grub_util_fopen (bootcsv_dst, "wb");
+		fwrite (bootcsv_utf16, bootcsv_utf16_len, sizeof *bootcsv_utf16, bootcsv_dst_f);
+		fclose (bootcsv_dst_f);
+		free (bootcsv_utf16);
+		free (bootcsv_utf8);
+		free (bootcsv_dst);
 	      }
 	    else
-	      {
-		/* Tried to install for secure boot, but no signed
-		   shim found. Fall back to just installing the signed
-		   grub binary */
-		grub_util_info ("Secure boot (no shim): installing signed grub binary");
-		grub_install_copy_file (efi_signed, dst, 1);
-		if (force_extra_removable)
-		  {
-		    grub_util_info ("Secure boot (no shim): installing signed grub binary into rm path");
-		    also_install_removable (efi_signed, base_efidir, removable_file, 1);
-		  }
-	      }
+	      grub_install_copy_file (efi_signed, dst, 1);
 
-	    /* In either case, install our grub.cfg */
 	    config_dst = grub_util_path_concat (2, efidir, "grub.cfg");
 	    grub_install_copy_file (load_cfg, config_dst, 1);
 	    config_dst_f = grub_util_fopen (config_dst, "ab");
 	    fprintf (config_dst_f, "configfile $prefix/grub.cfg\n");
 	    fclose (config_dst_f);
 	    free (config_dst);
-
-	    free (csv_file);
-	    free (fb_file);
-	    free (fb_signed);
-	    free (mok_file);
-	    free (mok_signed);
-	    free (shim_signed);
+	    if (!removable && !no_extra_removable)
+	      also_install_removable(efi_signed, base_efidir, efi_suffix, efi_suffix_upper);
 	  }
 	else
 	  {
-	    /* No secure boot - just install our newly-generated image */
-	    grub_util_info ("No Secure Boot: installing core image");
 	    grub_install_copy_file (imgfile, dst, 1);
-	    if (force_extra_removable)
-	      also_install_removable (imgfile, base_efidir, removable_file, 1);
+	    if (!removable && !no_extra_removable)
+	      also_install_removable(imgfile, base_efidir, efi_suffix, efi_suffix_upper);
 	  }
 
 	grub_set_install_backup_ponr ();
 
-	free (removable_file);
 	free (dst);
       }
       if (!removable && update_nvram)
@@ -2279,8 +2265,9 @@ main (int argc, char *argv[])
 			  efidir_grub_dev->disk->name,
 			  (part ? ",": ""), (part ? : ""));
 	  grub_free (part);
-	  ret = grub_install_register_efi (efidir_grub_dev,
-					   efifile_path, efi_distributor);
+	  ret = grub_install_register_efi (efidir_grub_dev, efidir,
+					   efifile_path, efi_distributor,
+					   efi_title);
 	  if (ret)
 	    grub_util_error (_("failed to register the EFI boot entry: %s"),
 			     strerror (ret));
