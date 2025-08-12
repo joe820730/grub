@@ -107,7 +107,7 @@ grub_fdt_load (grub_size_t additional_size)
   size += additional_size;
 
   grub_dprintf ("linux", "allocating %d bytes for fdt\n", size);
-  fdt = grub_efi_allocate_pages_real (GRUB_EFI_MAX_USABLE_ADDRESS,
+  fdt = grub_efi_allocate_pages_real (grub_efi_max_usable_address,
 				      GRUB_EFI_BYTES_TO_PAGES (size),
 				      GRUB_EFI_ALLOCATE_MAX_ADDRESS,
 				      GRUB_EFI_ACPI_RECLAIM_MEMORY);

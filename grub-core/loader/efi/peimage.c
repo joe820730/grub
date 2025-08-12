@@ -249,7 +249,7 @@ load_sections (struct image_info *info)
   info->alloc_pages = GRUB_EFI_BYTES_TO_PAGES (info->image_size + (align_mask & ~0xfffUL));
 
   info->alloc_addr = grub_efi_allocate_pages_real (
-      GRUB_EFI_MAX_USABLE_ADDRESS, info->alloc_pages,
+      grub_efi_max_usable_address, info->alloc_pages,
       GRUB_EFI_ALLOCATE_MAX_ADDRESS, GRUB_EFI_LOADER_CODE);
   if (!info->alloc_addr)
     return GRUB_EFI_OUT_OF_RESOURCES;
