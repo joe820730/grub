@@ -4,6 +4,9 @@
 ../../debian/kernel/zz-update-grub	etc/kernel/postinst.d
 ../../debian/kernel/zz-update-grub	etc/kernel/postrm.d
 ../../debian/update-grub		usr/sbin
+../../debian/canonical-uefi-ca.crt usr/share/grub/
+../../debian/grub-multi-install usr/lib/grub/
+../../debian/grub-sort-version	usr/lib/grub
 
 etc/grub.d
 usr/bin/grub-editenv
@@ -24,6 +27,7 @@ usr/bin/grub-render-label
 usr/bin/grub-script-check
 usr/bin/grub-syslinux2cfg
 usr/sbin/grub-install
+usr/lib/systemd/system/grub-initrd-fallback.service
 usr/sbin/grub-macbless
 usr/sbin/grub-mkconfig
 usr/sbin/grub-mkdevicemap

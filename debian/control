@@ -1,11 +1,14 @@
 Source: grub2
 Section: admin
 Priority: optional
-Maintainer: GRUB Maintainers <pkg-grub-devel@alioth-lists.debian.net>
+Maintainer: Ubuntu Developers <ubuntu-devel-discuss@lists.ubuntu.com>
+XSBC-Original-Maintainer: GRUB Maintainers <pkg-grub-devel@alioth-lists.debian.net>
 Uploaders: Felix Zielcke <fzielcke@z-51.de>, Jordi Mallach <jordi@debian.org>, Steve McIntyre <93sam@debian.org>, Julian Andres Klode <jak@debian.org>, Mate Kukri <mate.kukri@canonical.com>
 Build-Depends: debhelper-compat (= 13),
  patchutils,
  python3,
+ python3-apt,
+ python3-pytest,
  flex,
  bison,
  gawk,
@@ -39,8 +42,8 @@ Build-Depends: debhelper-compat (= 13),
 Build-Conflicts: autoconf2.13, libzfs-dev, libnvpair-dev
 Standards-Version: 3.9.6
 Homepage: https://www.gnu.org/software/grub/
-Vcs-Git: https://salsa.debian.org/grub-team/grub.git
-Vcs-Browser: https://salsa.debian.org/grub-team/grub
+Vcs-Git: https://git.launchpad.net/~ubuntu-core-dev/grub/+git/ubuntu
+Vcs-Browser: https://git.launchpad.net/~ubuntu-core-dev/grub/+git/ubuntu
 Rules-Requires-Root: no
 
 Package: grub2
@@ -65,7 +68,7 @@ Description: GRand Unified Bootloader, version 2 (dummy package)
 Package: grub-efi
 Architecture: any-i386 any-amd64 any-arm64 any-arm any-riscv64 any-loong64
 Pre-Depends: ${misc:Pre-Depends}
-Depends: ${misc:Depends}, grub-efi-ia32 (= ${binary:Version}) [any-i386], grub-efi-amd64 (= ${binary:Version}) [any-amd64], grub-efi-arm64 (= ${binary:Version}) [any-arm64], grub-efi-arm (= ${binary:Version}) [any-arm], grub-efi-riscv64 (= ${binary:Version}) [any-riscv64], grub-efi-loong64 (= ${binary:Version}) [any-loong64]
+Depends: ${misc:Depends}, grub-efi-ia32 (>= ${binary:Version}) [any-i386], grub-efi-amd64 [any-amd64], grub-efi-arm64 [any-arm64], grub-efi-arm (>= ${binary:Version}) [any-arm], grub-efi-riscv64 (>= ${binary:Version}) [any-riscv64], grub-efi-loong64 (>= ${binary:Version}) [any-loong64]
 Multi-Arch: foreign
 Description: GRand Unified Bootloader, version 2 (dummy package)
  This is a dummy package that depends on the grub-efi-$ARCH package most likely
@@ -82,7 +85,7 @@ Description: GRand Unified Bootloader, version 2 (dummy package)
 
 Package: grub2-common
 Architecture: any
-Depends: ${shlibs:Depends}, ${misc:Depends}, gettext-base
+Depends: ${shlibs:Depends}, ${misc:Depends}, gettext-base, python3, python3-apt
 Recommends: os-prober
 Suggests: multiboot-doc, grub-emu [any-i386 any-amd64 any-powerpc], mtools [any-i386 any-amd64 any-arm any-arm64 riscv64 any-loong64], xorriso, desktop-base, console-setup
 Replaces: grub, grub-legacy, grub-common
@@ -325,8 +328,8 @@ Description: GRand Unified Bootloader, version 2 (EFI-IA32 signing template)
  This is only needed for Secure Boot signing.
 
 Package: grub-efi-amd64-bin
-Architecture: i386 any-amd64
-Depends: ${shlibs:Depends}, ${misc:Depends}, grub2-common (= ${binary:Version}), grub-efi-amd64-unsigned
+Architecture: any-amd64
+Depends: ${shlibs:Depends}, ${misc:Depends}, grub-common (>= 2.02~beta2-9), grub-efi-amd64-unsigned
 Recommends: grub-efi-amd64-signed [amd64], efibootmgr [linux-any]
 Replaces: grub2 (<< ${source:Version})
 Breaks: grub-efi-amd64-signed (<< 1+2.12~rc1)
@@ -350,8 +353,8 @@ Description: GRand Unified Bootloader, version 2 (EFI-AMD64 modules)
  installed.
 
 Package: grub-efi-amd64-unsigned
-Architecture: i386 any-amd64
-Depends: ${shlibs:Depends}, ${misc:Depends}, grub2-common (= ${binary:Version})
+Architecture: any-amd64
+Depends: ${shlibs:Depends}, ${misc:Depends}, grub-common (>= 2.02~beta2-9)
 Replaces: grub-efi-amd64-bin (<< 2.12-3~)
 Breaks: grub-efi-amd64-bin (<< 2.12-3~)
 Multi-Arch: foreign
@@ -375,17 +378,17 @@ Description: GRand Unified Bootloader, version 2 (EFI-AMD64 images)
 
 Package: grub-efi-amd64-dbg
 Section: debug
-Architecture: i386 any-amd64
-Depends: ${misc:Depends}, grub-efi-amd64-bin (= ${binary:Version}), grub2-common (= ${binary:Version})
+Architecture: any-amd64
+Depends: ${misc:Depends}, grub-efi-amd64-bin (= ${binary:Version})
 Multi-Arch: foreign
 Description: GRand Unified Bootloader, version 2 (EFI-AMD64 debug files)
  This package contains debugging files for grub-efi-amd64-bin.  You only
  need these if you are trying to debug GRUB using its GDB stub.
 
 Package: grub-efi-amd64
-Architecture: i386 any-amd64
+Architecture: any-amd64
 Pre-Depends: ${misc:Pre-Depends}
-Depends: ${shlibs:Depends}, ${misc:Depends}, grub2-common (= ${binary:Version}), grub-efi-amd64-bin (= ${binary:Version}), ucf
+Depends: ${shlibs:Depends}, ${misc:Depends}, grub2-common (>= 2.02~beta2-9), grub-efi-amd64-bin (= ${binary:Version}), ucf
 Replaces: grub, grub-legacy, grub2 (<< ${source:Version}), grub-pc, grub-efi-ia32, grub-coreboot, grub-ieee1275
 Conflicts: grub, grub-legacy, grub-efi-ia32, grub-pc, grub-coreboot, grub-ieee1275, grub-xen, elilo
 Multi-Arch: foreign
@@ -486,7 +489,7 @@ Description: GRand Unified Bootloader, version 2 (ARM UEFI version)
 
 Package: grub-efi-arm64-bin
 Architecture: any-arm64
-Depends: ${shlibs:Depends}, ${misc:Depends}, grub2-common (= ${binary:Version}), grub-efi-arm64-unsigned
+Depends: ${shlibs:Depends}, ${misc:Depends}, grub-common (>= 2.02~beta2-9), grub-efi-arm64-unsigned
 Breaks: grub-efi-arm64-signed (<< 1+2.12~rc1)
 Recommends: grub-efi-arm64-signed [arm64], efibootmgr [linux-any]
 Multi-Arch: foreign
@@ -509,7 +512,7 @@ Description: GRand Unified Bootloader, version 2 (ARM64 UEFI modules)
 
 Package: grub-efi-arm64-unsigned
 Architecture: any-arm64
-Depends: ${shlibs:Depends}, ${misc:Depends}, grub2-common (= ${binary:Version})
+Depends: ${shlibs:Depends}, ${misc:Depends}, grub-common (>= 2.02~beta2-9)
 Breaks: grub-efi-arm64-bin (<< 2.12-3~)
 Replaces: grub-efi-arm64-bin (<< 2.12-3~)
 Multi-Arch: foreign
@@ -533,7 +536,7 @@ Description: GRand Unified Bootloader, version 2 (ARM64 UEFI images)
 Package: grub-efi-arm64-dbg
 Section: debug
 Architecture: any-arm64
-Depends: ${misc:Depends}, grub-efi-arm64-bin (= ${binary:Version}), grub2-common (= ${binary:Version})
+Depends: ${misc:Depends}, grub-efi-arm64-bin (= ${binary:Version})
 Multi-Arch: foreign
 Description: GRand Unified Bootloader, version 2 (ARM64 UEFI debug files)
  This package contains debugging files for grub-efi-arm64-bin.  You only
@@ -542,7 +545,7 @@ Description: GRand Unified Bootloader, version 2 (ARM64 UEFI debug files)
 Package: grub-efi-arm64
 Architecture: any-arm64
 Pre-Depends: ${misc:Pre-Depends}
-Depends: ${shlibs:Depends}, ${misc:Depends}, grub2-common (= ${binary:Version}), grub-efi-arm64-bin (= ${binary:Version}), ucf
+Depends: ${shlibs:Depends}, ${misc:Depends}, grub2-common (>= 2.02~beta2-36ubuntu3.32), grub-efi-arm64-bin (= ${binary:Version}), ucf
 Multi-Arch: foreign
 Description: GRand Unified Bootloader, version 2 (ARM64 UEFI version)
  GRUB is a portable, powerful bootloader.  This version of GRUB is based on a
