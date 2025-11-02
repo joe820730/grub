@@ -70,6 +70,15 @@ Description: GRand Unified Bootloader, version 2 (dummy package)
  This is a dummy package that depends on the grub-efi-$ARCH package most likely
  to be appropriate for each architecture.
 
+Package: grub-common
+Architecture: any
+Pre-Depends: ${misc:Pre-Depends}
+Depends: grub2-common (= ${binary:Version}), ${misc:Depends}
+Multi-Arch: foreign
+Description: GRand Unified Bootloader, version 2 (dummy package)
+ This is a dummy transitional package that depends on grub2-common.
+ It can be safely removed.
+
 Package: grub2-common
 Architecture: any
 Depends: ${shlibs:Depends}, ${misc:Depends}, gettext-base
