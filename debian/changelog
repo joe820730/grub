@@ -1,3 +1,15 @@
+grub2 (2.14~git20250718.0e36779-2) unstable; urgency=medium
+
+  [ Mate Kukri ]
+  * Fix upstream typo in bash-completion Makefile
+  * Bash-completions no longer live in one file, remove symlinks
+  * d/control: Re-add grub-common as dummy transitional package (LP: #2122124)
+
+  [ Julian Andres Klode ]
+  * Upload to unstable
+
+ -- Julian Andres Klode <jak@debian.org>  Sun, 02 Nov 2025 12:08:11 +0100
+
 grub2 (2.14~git20250718.0e36779-1) experimental; urgency=medium
 
   [ Mate Kukri ]
