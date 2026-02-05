@@ -241,7 +241,7 @@ index d465174..c44c6fa 100644
      }
  
 diff --git a/include/grub/efi/api.h b/include/grub/efi/api.h
-index 9729e44..85b7a0d 100644
+index 5215390..1323cce 100644
 --- a/include/grub/efi/api.h
 +++ b/include/grub/efi/api.h
 @@ -372,6 +372,15 @@
@@ -260,7 +260,7 @@ index 9729e44..85b7a0d 100644
    }
  
  #define LINUX_EFI_INITRD_MEDIA_GUID  \
-@@ -1954,6 +1963,74 @@ struct grub_efi_rng_protocol
+@@ -1964,6 +1973,74 @@ struct grub_efi_rng_protocol
  };
  typedef struct grub_efi_rng_protocol grub_efi_rng_protocol_t;
  

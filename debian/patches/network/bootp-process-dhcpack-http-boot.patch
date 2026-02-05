@@ -23,7 +23,7 @@ Signed-off-by: Robbie Harwood <rharwood@redhat.com>
  2 files changed, 56 insertions(+)
 
 diff --git a/grub-core/net/bootp.c b/grub-core/net/bootp.c
-index 53656ee..3370c76 100644
+index d5a5c24..6c6ab5e 100644
 --- a/grub-core/net/bootp.c
 +++ b/grub-core/net/bootp.c
 @@ -20,6 +20,7 @@

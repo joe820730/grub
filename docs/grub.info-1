@@ -1,7 +1,6 @@
 This is grub.info, produced by makeinfo version 6.8 from grub.texi.
 
-This manual is for GNU GRUB (version 2.14~git20250718.0e36779, 18 July
-2025).
+This manual is for GNU GRUB (version 2.14, 8 January 2026).
 
    Copyright (C)
 1999,2000,2001,2002,2004,2006,2008,2009,2010,2011,2012,2013 Free
@@ -34,10 +33,9 @@ This is the documentation of GNU GRUB, the GRand Unified Bootloader, a
 flexible and powerful boot loader program for a wide range of
 architectures.
 
-   This edition documents version 2.14~git20250718.0e36779.
+   This edition documents version 2.14.
 
-   This manual is for GNU GRUB (version 2.14~git20250718.0e36779, 18
-July 2025).
+   This manual is for GNU GRUB (version 2.14, 8 January 2026).
 
    Copyright (C)
 1999,2000,2001,2002,2004,2006,2008,2009,2010,2011,2012,2013 Free
@@ -1566,6 +1564,13 @@ existing configurations, but have better replacements:
      less confusing 'GRUB_TIMEOUT_STYLE=countdown' or
      'GRUB_TIMEOUT_STYLE=hidden'.
 
+'GRUB_FORCE_EFI_ALL_VIDEO'
+     When set to true, this will allow grub-mkconfig to generate a GRUB
+     config that supports loading the all_video module on the EFI
+     platform instead of just the efi_gop and efi_uga modules.
+
+     This option is unset by default.
+
    For more detailed customisation of 'grub-mkconfig''s output, you may
 edit the scripts in '/etc/grub.d' directly.  '/etc/grub.d/40_custom' is
 particularly useful for adding entire custom menu entries; simply type
@@ -2882,7 +2887,7 @@ Heavily limited platforms:
 
    Lightly limited platforms:
 
-   * *-xen: limited only by adress space and RAM size.
+   * *-xen: limited only by address space and RAM size.
    * i386-qemu: kernel.img (.text + .data + .bss) is limited by 392704
      bytes.  (core.img would be limited by ROM size but it's unlimited
      on qemu
@@ -3221,6 +3226,8 @@ parts of GRUB. Others may be used freely in GRUB configuration files.
 
 * Special environment variables::
 * Environment block::
+* Special environment block variables::
+* Passing environment variables through Xen::
 
 
 File: grub.info,  Node: Special environment variables,  Next: Environment block,  Up: Environment
@@ -3232,7 +3239,10 @@ These variables have special meaning to GRUB.
 
 * Menu:
 
+* appendedsig_key_mgmt::
 * biosnum::
+* blsuki_save_default::
+* check_appended_signatures::
 * check_signatures::
 * chosen::
 * cmdpath::
@@ -3282,9 +3292,25 @@ These variables have special meaning to GRUB.
 * tpm_fail_fatal::
 
 
-File: grub.info,  Node: biosnum,  Next: check_signatures,  Up: Special environment variables
+File: grub.info,  Node: appendedsig_key_mgmt,  Next: biosnum,  Up: Special environment variables
 
-15.1.1 biosnum
+15.1.1 appendedsig_key_mgmt
+---------------------------
+
+This variable controls whether GRUB enforces appended signature
+validation using either 'static' or 'dynamic' key management.  It is
+automatically set by GRUB to either 'static' or 'dynamic' based on the
+*'ibm,secure-boot'* device tree property and Platform KeyStore (PKS).
+Also, it can be explicitly set to either 'static' or 'dynamic' by
+setting the 'appendedsig_key_mgmt' variable from the GRUB console when
+the GRUB is not locked down.
+
+   *Note Using appended signatures:: for more information.
+
+
+File: grub.info,  Node: biosnum,  Next: blsuki_save_default,  Prev: appendedsig_key_mgmt,  Up: Special environment variables
+
+15.1.2 biosnum
 --------------
 
 When chain-loading another boot loader (*note Chain-loading::), GRUB may
@@ -3296,18 +3322,43 @@ variable is set, it overrides GRUB's own means of guessing this.
 for the chain-loaded system, *note drivemap::.
 
 
-File: grub.info,  Node: check_signatures,  Next: chosen,  Prev: biosnum,  Up: Special environment variables
+File: grub.info,  Node: blsuki_save_default,  Next: check_appended_signatures,  Prev: biosnum,  Up: Special environment variables
 
-15.1.2 check_signatures
+15.1.3 blsuki_save_default
+--------------------------
+
+If this variable is set, menu entries generated from BLS config files
+(*note blscfg::) or UKI files (*note uki::) will be set as the default
+boot entry when selected.
+
+
+File: grub.info,  Node: check_appended_signatures,  Next: check_signatures,  Prev: blsuki_save_default,  Up: Special environment variables
+
+15.1.4 check_appended_signatures
+--------------------------------
+
+This variable controls whether GRUB enforces appended signature
+validation on loaded kernel and GRUB module files.  It is automatically
+set by GRUB to either 'no' or 'yes' based on the *'ibm,secure-boot'*
+device tree property.  Also, it can be explicitly set to either 'no' or
+'yes' by setting the 'check_appended_signatures' variable from the GRUB
+console when the GRUB is not locked down.
+
+   *Note Using appended signatures:: for more information.
+
+
+File: grub.info,  Node: check_signatures,  Next: chosen,  Prev: check_appended_signatures,  Up: Special environment variables
+
+15.1.5 check_signatures
 -----------------------
 
-This variable controls whether GRUB enforces digital signature
-validation on loaded files.  *Note Using digital signatures::.
+This variable controls whether GRUB enforces GPG-style digital signature
+validation on loaded files.  *Note Using GPG-style digital signatures::.
 
 
 File: grub.info,  Node: chosen,  Next: cmdpath,  Prev: check_signatures,  Up: Special environment variables
 
-15.1.3 chosen
+15.1.6 chosen
 -------------
 
 When executing a menu entry, GRUB sets the CHOSEN variable to the title
@@ -3320,7 +3371,7 @@ by the title of the menu entry itself, separated by '>'.
 
 File: grub.info,  Node: cmdpath,  Next: color_highlight,  Prev: chosen,  Up: Special environment variables
 
-15.1.4 cmdpath
+15.1.7 cmdpath
 --------------
 
 The location from which 'core.img' was loaded as an absolute directory
@@ -3332,7 +3383,7 @@ name.
 
 File: grub.info,  Node: color_highlight,  Next: color_normal,  Prev: cmdpath,  Up: Special environment variables
 
-15.1.5 color_highlight
+15.1.8 color_highlight
 ----------------------
 
 This variable contains the "highlight" foreground and background
@@ -3345,7 +3396,7 @@ color_normal::.
 
 File: grub.info,  Node: color_normal,  Next: config_directory,  Prev: color_highlight,  Up: Special environment variables
 
-15.1.6 color_normal
+15.1.9 color_normal
 -------------------
 
 This variable contains the "normal" foreground and background terminal
@@ -3398,8 +3449,8 @@ compelling reason to go beyond the current 16 colors.
 
 File: grub.info,  Node: config_directory,  Next: config_file,  Prev: color_normal,  Up: Special environment variables
 
-15.1.7 config_directory
------------------------
+15.1.10 config_directory
+------------------------
 
 This variable is automatically set by GRUB to the directory part of
 current configuration file name (*note config_file::).
@@ -3407,8 +3458,8 @@ current configuration file name (*note config_file::).
 
 File: grub.info,  Node: config_file,  Next: cryptodisk_passphrase_tries,  Prev: config_directory,  Up: Special environment variables
 
-15.1.8 config_file
-------------------
+15.1.11 config_file
+-------------------
 
 This variable is automatically set by GRUB to the name of configuration
 file that is being processed by commands 'configfile' (*note
@@ -3418,8 +3469,8 @@ previous value when command completes.
 
 File: grub.info,  Node: cryptodisk_passphrase_tries,  Next: debug,  Prev: config_file,  Up: Special environment variables
 
-15.1.9 cryptodisk_passphrase_tries
-----------------------------------
+15.1.12 cryptodisk_passphrase_tries
+-----------------------------------
 
 When prompting the user for a cryptodisk passphrase, allow this many
 attempts before giving up.  Defaults to '3' if unset or set to an
@@ -3429,7 +3480,7 @@ passphrase.)
 
 File: grub.info,  Node: debug,  Next: default,  Prev: cryptodisk_passphrase_tries,  Up: Special environment variables
 
-15.1.10 debug
+15.1.13 debug
 -------------
 
 This variable may be set to enable debugging output from various
@@ -3448,7 +3499,7 @@ grub_dprintf.  Consult the source for more details.
 
 File: grub.info,  Node: default,  Next: fallback,  Prev: debug,  Up: Special environment variables
 
-15.1.11 default
+15.1.14 default
 ---------------
 
 If this variable is set, it identifies a menu entry that should be
@@ -3491,7 +3542,7 @@ configuration::), 'grub-set-default', or 'grub-reboot'.
 
 File: grub.info,  Node: fallback,  Next: gfxmode,  Prev: default,  Up: Special environment variables
 
-15.1.12 fallback
+15.1.15 fallback
 ----------------
 
 If this variable is set, it identifies a menu entry that should be
@@ -3501,7 +3552,7 @@ identified in the same way as for 'default' (*note default::).
 
 File: grub.info,  Node: gfxmode,  Next: gfxpayload,  Prev: fallback,  Up: Special environment variables
 
-15.1.13 gfxmode
+15.1.16 gfxmode
 ---------------
 
 If this variable is set, it sets the resolution used on the 'gfxterm'
@@ -3520,7 +3571,7 @@ turn until one is found.  Each mode should be either 'auto',
 
 File: grub.info,  Node: gfxpayload,  Next: gfxterm_font,  Prev: gfxmode,  Up: Special environment variables
 
-15.1.14 gfxpayload
+15.1.17 gfxpayload
 ------------------
 
 If this variable is set, it controls the video mode in which the Linux
@@ -3546,7 +3597,7 @@ configuration::).
 
 File: grub.info,  Node: gfxterm_font,  Next: grub_cpu,  Prev: gfxpayload,  Up: Special environment variables
 
-15.1.15 gfxterm_font
+15.1.18 gfxterm_font
 --------------------
 
 If this variable is set, it names a font to use for text on the
@@ -3556,7 +3607,7 @@ available font.
 
 File: grub.info,  Node: grub_cpu,  Next: grub_platform,  Prev: gfxterm_font,  Up: Special environment variables
 
-15.1.16 grub_cpu
+15.1.19 grub_cpu
 ----------------
 
 In normal mode (*note normal::), GRUB sets the 'grub_cpu' variable to
@@ -3565,7 +3616,7 @@ the CPU type for which GRUB was built (e.g.  'i386' or 'powerpc').
 
 File: grub.info,  Node: grub_platform,  Next: icondir,  Prev: grub_cpu,  Up: Special environment variables
 
-15.1.17 grub_platform
+15.1.20 grub_platform
 ---------------------
 
 In normal mode (*note normal::), GRUB sets the 'grub_platform' variable
@@ -3574,7 +3625,7 @@ to the platform for which GRUB was built (e.g.  'pc' or 'efi').
 
 File: grub.info,  Node: icondir,  Next: lang,  Prev: grub_platform,  Up: Special environment variables
 
-15.1.18 icondir
+15.1.21 icondir
 ---------------
 
 If this variable is set, it names a directory in which the GRUB
@@ -3584,7 +3635,7 @@ graphical menu should look for icons after looking in the theme's
 
 File: grub.info,  Node: lang,  Next: locale_dir,  Prev: icondir,  Up: Special environment variables
 
-15.1.19 lang
+15.1.22 lang
 ------------
 
 If this variable is set, it names the language code that the 'gettext'
@@ -3597,7 +3648,7 @@ reasonable default for this variable based on the system locale.
 
 File: grub.info,  Node: locale_dir,  Next: lockdown,  Prev: lang,  Up: Special environment variables
 
-15.1.20 locale_dir
+15.1.23 locale_dir
 ------------------
 
 If this variable is set, it names the directory where translation files
@@ -3611,7 +3662,7 @@ translation files are available.
 
 File: grub.info,  Node: lockdown,  Next: menu_color_highlight,  Prev: locale_dir,  Up: Special environment variables
 
-15.1.21 lockdown
+15.1.24 lockdown
 ----------------
 
 If this variable is set to 'y', it means that GRUB has entered *note
@@ -3620,7 +3671,7 @@ Lockdown:: mode.
 
 File: grub.info,  Node: menu_color_highlight,  Next: menu_color_normal,  Prev: lockdown,  Up: Special environment variables
 
-15.1.22 menu_color_highlight
+15.1.25 menu_color_highlight
 ----------------------------
 
 This variable contains the foreground and background colors to be used
@@ -3634,7 +3685,7 @@ color_highlight::).
 
 File: grub.info,  Node: menu_color_normal,  Next: net_<INTERFACE>_boot_file,  Prev: menu_color_highlight,  Up: Special environment variables
 
-15.1.23 menu_color_normal
+15.1.26 menu_color_normal
 -------------------------
 
 This variable contains the foreground and background colors to be used
@@ -3647,7 +3698,7 @@ this variable changes those colors.  For the available color names,
 
 File: grub.info,  Node: net_<INTERFACE>_boot_file,  Next: net_<INTERFACE>_clientid,  Prev: menu_color_normal,  Up: Special environment variables
 
-15.1.24 net_<INTERFACE>_boot_file
+15.1.27 net_<INTERFACE>_boot_file
 ---------------------------------
 
 *Note Network::.
@@ -3655,7 +3706,7 @@ File: grub.info,  Node: net_<INTERFACE>_boot_file,  Next: net_<INTERFACE>_client
 
 File: grub.info,  Node: net_<INTERFACE>_clientid,  Next: net_<INTERFACE>_clientuuid,  Prev: net_<INTERFACE>_boot_file,  Up: Special environment variables
 
-15.1.25 net_<INTERFACE>_clientid
+15.1.28 net_<INTERFACE>_clientid
 --------------------------------
 
 *Note Network::.
@@ -3663,7 +3714,7 @@ File: grub.info,  Node: net_<INTERFACE>_clientid,  Next: net_<INTERFACE>_clientu
 
 File: grub.info,  Node: net_<INTERFACE>_clientuuid,  Next: net_<INTERFACE>_dhcp_server_name,  Prev: net_<INTERFACE>_clientid,  Up: Special environment variables
 
-15.1.26 net_<INTERFACE>_clientuuid
+15.1.29 net_<INTERFACE>_clientuuid
 ----------------------------------
 
 *Note Network::.
@@ -3671,7 +3722,7 @@ File: grub.info,  Node: net_<INTERFACE>_clientuuid,  Next: net_<INTERFACE>_dhcp_
 
 File: grub.info,  Node: net_<INTERFACE>_dhcp_server_name,  Next: net_<INTERFACE>_domain,  Prev: net_<INTERFACE>_clientuuid,  Up: Special environment variables
 
-15.1.27 net_<INTERFACE>_dhcp_server_name
+15.1.30 net_<INTERFACE>_dhcp_server_name
 ----------------------------------------
 
 *Note Network::.
@@ -3679,7 +3730,7 @@ File: grub.info,  Node: net_<INTERFACE>_dhcp_server_name,  Next: net_<INTERFACE>
 
 File: grub.info,  Node: net_<INTERFACE>_domain,  Next: net_<INTERFACE>_extensionspath,  Prev: net_<INTERFACE>_dhcp_server_name,  Up: Special environment variables
 
-15.1.28 net_<INTERFACE>_domain
+15.1.31 net_<INTERFACE>_domain
 ------------------------------
 
 *Note Network::.
@@ -3687,7 +3738,7 @@ File: grub.info,  Node: net_<INTERFACE>_domain,  Next: net_<INTERFACE>_extension
 
 File: grub.info,  Node: net_<INTERFACE>_extensionspath,  Next: net_<INTERFACE>_hostname,  Prev: net_<INTERFACE>_domain,  Up: Special environment variables
 
-15.1.29 net_<INTERFACE>_extensionspath
+15.1.32 net_<INTERFACE>_extensionspath
 --------------------------------------
 
 *Note Network::.
@@ -3695,7 +3746,7 @@ File: grub.info,  Node: net_<INTERFACE>_extensionspath,  Next: net_<INTERFACE>_h
 
 File: grub.info,  Node: net_<INTERFACE>_hostname,  Next: net_<INTERFACE>_ip,  Prev: net_<INTERFACE>_extensionspath,  Up: Special environment variables
 
-15.1.30 net_<INTERFACE>_hostname
+15.1.33 net_<INTERFACE>_hostname
 --------------------------------
 
 *Note Network::.
@@ -3703,7 +3754,7 @@ File: grub.info,  Node: net_<INTERFACE>_hostname,  Next: net_<INTERFACE>_ip,  Pr
 
 File: grub.info,  Node: net_<INTERFACE>_ip,  Next: net_<INTERFACE>_mac,  Prev: net_<INTERFACE>_hostname,  Up: Special environment variables
 
-15.1.31 net_<INTERFACE>_ip
+15.1.34 net_<INTERFACE>_ip
 --------------------------
 
 *Note Network::.
@@ -3711,7 +3762,7 @@ File: grub.info,  Node: net_<INTERFACE>_ip,  Next: net_<INTERFACE>_mac,  Prev: n
 
 File: grub.info,  Node: net_<INTERFACE>_mac,  Next: net_<INTERFACE>_next_server,  Prev: net_<INTERFACE>_ip,  Up: Special environment variables
 
-15.1.32 net_<INTERFACE>_mac
+15.1.35 net_<INTERFACE>_mac
 ---------------------------
 
 *Note Network::.
@@ -3719,7 +3770,7 @@ File: grub.info,  Node: net_<INTERFACE>_mac,  Next: net_<INTERFACE>_next_server,
 
 File: grub.info,  Node: net_<INTERFACE>_next_server,  Next: net_<INTERFACE>_rootpath,  Prev: net_<INTERFACE>_mac,  Up: Special environment variables
 
-15.1.33 net_<INTERFACE>_next_server
+15.1.36 net_<INTERFACE>_next_server
 -----------------------------------
 
 *Note Network::.
@@ -3727,7 +3778,7 @@ File: grub.info,  Node: net_<INTERFACE>_next_server,  Next: net_<INTERFACE>_root
 
 File: grub.info,  Node: net_<INTERFACE>_rootpath,  Next: net_default_interface,  Prev: net_<INTERFACE>_next_server,  Up: Special environment variables
 
-15.1.34 net_<INTERFACE>_rootpath
+15.1.37 net_<INTERFACE>_rootpath
 --------------------------------
 
 *Note Network::.
@@ -3735,7 +3786,7 @@ File: grub.info,  Node: net_<INTERFACE>_rootpath,  Next: net_default_interface, 
 
 File: grub.info,  Node: net_default_interface,  Next: net_default_ip,  Prev: net_<INTERFACE>_rootpath,  Up: Special environment variables
 
-15.1.35 net_default_interface
+15.1.38 net_default_interface
 -----------------------------
 
 *Note Network::.
@@ -3743,7 +3794,7 @@ File: grub.info,  Node: net_default_interface,  Next: net_default_ip,  Prev: net
 
 File: grub.info,  Node: net_default_ip,  Next: net_default_mac,  Prev: net_default_interface,  Up: Special environment variables
 
-15.1.36 net_default_ip
+15.1.39 net_default_ip
 ----------------------
 
 *Note Network::.
@@ -3751,7 +3802,7 @@ File: grub.info,  Node: net_default_ip,  Next: net_default_mac,  Prev: net_defau
 
 File: grub.info,  Node: net_default_mac,  Next: net_default_server,  Prev: net_default_ip,  Up: Special environment variables
 
-15.1.37 net_default_mac
+15.1.40 net_default_mac
 -----------------------
 
 *Note Network::.
@@ -3759,7 +3810,7 @@ File: grub.info,  Node: net_default_mac,  Next: net_default_server,  Prev: net_d
 
 File: grub.info,  Node: net_default_server,  Next: pager,  Prev: net_default_mac,  Up: Special environment variables
 
-15.1.38 net_default_server
+15.1.41 net_default_server
 --------------------------
 
 *Note Network::.
@@ -3767,7 +3818,7 @@ File: grub.info,  Node: net_default_server,  Next: pager,  Prev: net_default_mac
 
 File: grub.info,  Node: pager,  Next: prefix,  Prev: net_default_server,  Up: Special environment variables
 
-15.1.39 pager
+15.1.42 pager
 -------------
 
 If set to '1', pause output after each screenful and wait for keyboard
@@ -3776,7 +3827,7 @@ input.  The default is not to pause output.
 
 File: grub.info,  Node: prefix,  Next: pxe_default_server,  Prev: pager,  Up: Special environment variables
 
-15.1.40 prefix
+15.1.43 prefix
 --------------
 
 The location of the '/boot/grub' directory as an absolute file name
@@ -3788,7 +3839,7 @@ order for many parts of GRUB to work.
 
 File: grub.info,  Node: pxe_default_server,  Next: root,  Prev: prefix,  Up: Special environment variables
 
-15.1.41 pxe_default_server
+15.1.44 pxe_default_server
 --------------------------
 
 *Note Network::.
@@ -3796,7 +3847,7 @@ File: grub.info,  Node: pxe_default_server,  Next: root,  Prev: prefix,  Up: Spe
 
 File: grub.info,  Node: root,  Next: shim_lock,  Prev: pxe_default_server,  Up: Special environment variables
 
-15.1.42 root
+15.1.45 root
 ------------
 
 The root device name (*note Device syntax::).  Any file names that do
@@ -3811,7 +3862,7 @@ and 'root' to 'hd0,msdos1'.
 
 File: grub.info,  Node: shim_lock,  Next: superusers,  Prev: root,  Up: Special environment variables
 
-15.1.43 shim_lock
+15.1.46 shim_lock
 -----------------
 
 If this variable is set to 'y', it means that the shim_lock verifier is
@@ -3820,7 +3871,7 @@ registered (see *note UEFI secure boot and shim::).
 
 File: grub.info,  Node: superusers,  Next: theme,  Prev: shim_lock,  Up: Special environment variables
 
-15.1.44 superusers
+15.1.47 superusers
 ------------------
 
 This variable may be set to a list of superuser names to enable
@@ -3829,7 +3880,7 @@ authentication support.  *Note Security::.
 
 File: grub.info,  Node: theme,  Next: timeout,  Prev: superusers,  Up: Special environment variables
 
-15.1.45 theme
+15.1.48 theme
 -------------
 
 This variable may be set to a directory containing a GRUB graphical menu
@@ -3841,7 +3892,7 @@ configuration::).
 
 File: grub.info,  Node: timeout,  Next: timeout_style,  Prev: theme,  Up: Special environment variables
 
-15.1.46 timeout
+15.1.49 timeout
 ---------------
 
 If this variable is set, it specifies the time in seconds to wait for
@@ -3858,7 +3909,7 @@ configuration::).
 
 File: grub.info,  Node: timeout_style,  Next: tpm_fail_fatal,  Prev: timeout,  Up: Special environment variables
 
-15.1.47 timeout_style
+15.1.50 timeout_style
 ---------------------
 
 This variable may be set to 'menu', 'countdown', or 'hidden' to control
@@ -3869,7 +3920,7 @@ configuration::) for details.
 
 File: grub.info,  Node: tpm_fail_fatal,  Prev: timeout_style,  Up: Special environment variables
 
-15.1.48 tpm_fail_fatal
+15.1.51 tpm_fail_fatal
 ----------------------
 
 If this variable is set and true (i.e., not set to "0", "false",
@@ -3884,7 +3935,7 @@ will be considered to be fatal and error-logged as "unknown TPM error".
 If not set, booting the OS will be enabled.
 
 
-File: grub.info,  Node: Environment block,  Prev: Special environment variables,  Up: Environment
+File: grub.info,  Node: Environment block,  Next: Special environment block variables,  Prev: Special environment variables,  Up: Environment
 
 15.2 The GRUB environment block
 ===============================
@@ -3909,8 +3960,127 @@ command saves environment variables to it.  From a running system, the
 a plain disk (no LVM or RAID), using a non-checksumming filesystem (no
 ZFS), and using BIOS or EFI functions (no ATA, USB or IEEE1275).
 
+   On Btrfs filesystems, a reserved area in the filesystem header may be
+used to store the environment block.  This static block avoids the
+problems of updating a normal file on a copy-on-write filesystem, where
+writing raw block is not stable and requires metadata update.  The
+reserved area provides a fixed location that GRUB can update directly,
+allowing commands such as 'grub-reboot' and 'GRUB_SAVEDEFAULT' to
+function correctly on Btrfs volumes.
+
    'grub-mkconfig' uses this facility to implement 'GRUB_SAVEDEFAULT'
 (*note Simple configuration::).
+
+
+File: grub.info,  Node: Special environment block variables,  Next: Passing environment variables through Xen,  Prev: Environment block,  Up: Environment
+
+15.3 Special environment block variables
+========================================
+
+These special variables are usually written to the environment block
+(*note Environment block::) to customize the behavior of 'grub.cfg'
+generated by 'grub-mkconfig'.
+
+* Menu:
+
+* saved_entry::
+* next_entry::
+* env_block::
+
+
+File: grub.info,  Node: saved_entry,  Next: next_entry,  Up: Special environment block variables
+
+15.3.1 saved_entry
+------------------
+
+The SAVED_ENTRY variable sets the default boot entry in 'grub.cfg'
+created by 'grub-mkconfig'.  It can be set with 'grub-set-default' to
+choose a default entry, or at runtime with the 'savedefault' function in
+grub.cfg to save the current entry as the new default.  This may require
+write access by GRUB.
+
+
+File: grub.info,  Node: next_entry,  Next: env_block,  Prev: saved_entry,  Up: Special environment block variables
+
+15.3.2 next_entry
+-----------------
+
+The NEXT_ENTRY variable sets the boot entry for the next boot only.
+After it is used, GRUB clears the value so it is not reused.  This
+requires write access to the environment block (*note Environment
+block::) at runtime.  The 'grub-reboot' command is usually used instead
+of changing this variable directly.
+
+
+File: grub.info,  Node: env_block,  Prev: next_entry,  Up: Special environment block variables
+
+15.3.3 env_block
+----------------
+
+If the filesystem is Btrfs and the disk is not an abstracted device such
+as LVM, RAID, or encryption, the reserved space in the Btrfs header can
+be used as the environment block (*note Environment block::).  This
+provides a fixed raw block that GRUB can reliably write to.  The
+ENV_BLOCK records this location in GRUB blocklist syntax (*note Block
+list syntax::) so that 'grub-editenv' and 'grub.cfg' know how to access
+and use the external raw block.
+
+   This variable is initialized when 'grubenv' is first created by
+'grub-editenv' and is treated as read-only to avoid being overwritten
+with an unpredictable value.
+
+
+File: grub.info,  Node: Passing environment variables through Xen,  Prev: Special environment block variables,  Up: Environment
+
+15.4 Passing environment variables through Xen
+==============================================
+
+If you are using a GRUB image as the kernel for a PV or PVH Xen virtual
+machine, you can pass environment variables from Xen's dom0 to the VM
+through the Xen-provided kernel command line.  When combined with a
+properly configured guest, this can be used to customize the guest's
+behavior on bootup via the VM's Xen configuration file.
+
+   GRUB will parse the kernel command line passed to it by Xen during
+bootup.  The command line will be split into space-delimited words.
+Single and double quotes may be used to quote words or portions of words
+that contain spaces.  Single quotes will be considered part of a word if
+inside double quotes, and vice versa.  Arbitrary characters may be
+backslash-escaped to make them a literal component of a word rather than
+being parsed as quotes or word separators.  The command line must
+consist entirely of printable 7-bit ASCII characters and spaces.  If a
+non-printing ASCII character is found anywhere in the command line, the
+entire command line will be ignored by GRUB. (This splitter algorithm is
+meant to behave somewhat like Bash's word splitting.)
+
+   Each word should be a variable assignment in the format "variable" or
+"variable=value".  Variable names must contain only the characters A-Z,
+a-z, and underscore ("_").  Variable names must begin with the string
+"xen_grub_env_".  Variable values can contain arbitrary printable 7-bit
+ASCII characters and space.  If any variable contains an illegal name,
+that variable will be ignored.
+
+   If a variable name and value are both specified, the variable will be
+set to the specified value.  If only a variable name is specified, the
+variable's value will be set to "1".
+
+   The following is a simple example of how to use this functionality to
+append arbitrary variables to a guest's kernel command line:
+
+     # In the Xen configuration file for the guest
+     name = "linux_vm"
+     type = "pvh"
+     kernel = "/path/to/grub-i386-xen_pvh.bin"
+     extra = "xen_grub_env_linux_append='loglevel=3'"
+     memory = 1024
+     disk = [ "file:/srv/vms/linux_vm.img,sda,w" ]
+
+     # In the guest's GRUB configuration file
+     menuentry "Linux VM with dom0-specified kernel parameters" {
+         search --set=root --label linux_vm --hint hd0,msdos1
+         linux /boot/vmlinuz root=LABEL=linux_vm ${xen_grub_env_linux_append}
+         initrd /boot/initrd.img
+     }
 
 
 File: grub.info,  Node: Modules,  Next: Commands,  Prev: Environment,  Up: Top
@@ -3934,6 +4104,8 @@ In this chapter, we list all modules that are available in GRUB.
 * aout_module::
 * appleldr_module::
 * archelp_module::
+* argon2_module::
+* argon2_test_module::
 * at_keyboard_module::
 * ata_module::
 * backtrace_module::
@@ -3967,6 +4139,7 @@ In this chapter, we list all modules that are available in GRUB.
 * cpio_be_module::
 * cpuid_module::
 * crc64_module::
+* crypto_cipher_mode_test_module::
 * crypto_module::
 * cryptodisk_module::
 * cs5536_module::
@@ -3980,6 +4153,7 @@ In this chapter, we list all modules that are available in GRUB.
 * div_test_module::
 * dm_nv_module::
 * drivemap_module::
+* dsa_sexp_test_module::
 * echo_module::
 * efi_gop_module::
 * efi_uga_module::
@@ -4008,24 +4182,33 @@ In this chapter, we list all modules that are available in GRUB.
 * fshelp_module::
 * functional_test_module::
 * gcry_arcfour_module::
+* gcry_aria_module::
+* gcry_blake2_module::
 * gcry_blowfish_module::
 * gcry_camellia_module::
 * gcry_cast5_module::
 * gcry_crc_module::
 * gcry_des_module::
 * gcry_dsa_module::
+* gcry_gost28147_module::
+* gcry_gostr3411_94_module::
 * gcry_idea_module::
+* gcry_keccak_module::
 * gcry_md4_module::
 * gcry_md5_module::
 * gcry_rfc2268_module::
 * gcry_rijndael_module::
 * gcry_rmd160_module::
 * gcry_rsa_module::
+* gcry_salsa20_module::
 * gcry_seed_module::
 * gcry_serpent_module::
 * gcry_sha1_module::
 * gcry_sha256_module::
 * gcry_sha512_module::
+* gcry_sm3_module::
+* gcry_sm4_module::
+* gcry_stribog_module::
 * gcry_tiger_module::
 * gcry_twofish_module::
 * gcry_whirlpool_module::
@@ -4144,6 +4327,7 @@ In this chapter, we list all modules that are available in GRUB.
 * probe_module::
 * procfs_module::
 * progress_module::
+* pubkey_module::
 * pxe_module::
 * pxechain_module::
 * raid5rec_module::
@@ -4156,6 +4340,7 @@ In this chapter, we list all modules that are available in GRUB.
 * reiserfs_module::
 * relocator_module::
 * romfs_module::
+* rsa_sexp_test_module::
 * scsi_module::
 * sdl_module::
 * search_module::
@@ -4321,7 +4506,7 @@ This module provides support for loading files on a BIOS / EFI based
 Apple Mac computer (Intel based Macs).
 
 
-File: grub.info,  Node: archelp_module,  Next: at_keyboard_module,  Prev: appleldr_module,  Up: Modules
+File: grub.info,  Node: archelp_module,  Next: argon2_module,  Prev: appleldr_module,  Up: Modules
 
 16.10 archelp
 =============
@@ -4330,9 +4515,26 @@ This module provides Archive Helper functions for archive based file
 systems such as TAR and CPIO archives.
 
 
-File: grub.info,  Node: at_keyboard_module,  Next: ata_module,  Prev: archelp_module,  Up: Modules
+File: grub.info,  Node: argon2_module,  Next: argon2_test_module,  Prev: archelp_module,  Up: Modules
 
-16.11 at_keyboard
+16.11 argon2
+============
+
+This module provides support for the Argon2 key derivation function.
+
+
+File: grub.info,  Node: argon2_test_module,  Next: at_keyboard_module,  Prev: argon2_module,  Up: Modules
+
+16.12 argon2_test
+=================
+
+This module is intended for performing a functional test of the Argon2
+operation in GRUB.
+
+
+File: grub.info,  Node: at_keyboard_module,  Next: ata_module,  Prev: argon2_test_module,  Up: Modules
+
+16.13 at_keyboard
 =================
 
 This module provides support for the AT keyboard input for the GRUB
@@ -4341,7 +4543,7 @@ terminal.
 
 File: grub.info,  Node: ata_module,  Next: backtrace_module,  Prev: at_keyboard_module,  Up: Modules
 
-16.12 ata
+16.14 ata
 =========
 
 This modules provides support for direct ATA and ATAPI access to
@@ -4350,7 +4552,7 @@ compatible disks.
 
 File: grub.info,  Node: backtrace_module,  Next: bfs_module,  Prev: ata_module,  Up: Modules
 
-16.13 backtrace
+16.15 backtrace
 ===============
 
 This module provides the command 'backtrace' for printing a backtrace to
@@ -4359,7 +4561,7 @@ the terminal for the current call stack.
 
 File: grub.info,  Node: bfs_module,  Next: biosdisk_module,  Prev: backtrace_module,  Up: Modules
 
-16.14 bfs
+16.16 bfs
 =========
 
 This module provides support for the BeOS "Be File System" (BFS). Note:
@@ -4369,7 +4571,7 @@ information.
 
 File: grub.info,  Node: biosdisk_module,  Next: bitmap_module,  Prev: bfs_module,  Up: Modules
 
-16.15 biosdisk
+16.17 biosdisk
 ==============
 
 This module provides support for booting from a bootable removable disk
@@ -4378,7 +4580,7 @@ such as a CD-ROM, BD-ROM, etc.
 
 File: grub.info,  Node: bitmap_module,  Next: bitmap_scale_module,  Prev: biosdisk_module,  Up: Modules
 
-16.16 bitmap
+16.18 bitmap
 ============
 
 This module provides support for reading and interacting with bitmap
@@ -4387,7 +4589,7 @@ image files.
 
 File: grub.info,  Node: bitmap_scale_module,  Next: bli_module,  Prev: bitmap_module,  Up: Modules
 
-16.17 bitmap_scale
+16.19 bitmap_scale
 ==================
 
 This module provides support for scaling bitmap image files.
@@ -4395,7 +4597,7 @@ This module provides support for scaling bitmap image files.
 
 File: grub.info,  Node: bli_module,  Next: blocklist_module,  Prev: bitmap_scale_module,  Up: Modules
 
-16.18 bli
+16.20 bli
 =========
 
 This module provides basic support for the Boot Loader Interface.  The
@@ -4421,7 +4623,7 @@ version number is stored in 'LoaderInfo'.
 
 File: grub.info,  Node: blocklist_module,  Next: boot_module,  Prev: bli_module,  Up: Modules
 
-16.19 blocklist
+16.21 blocklist
 ===============
 
 This module provides support for the command 'blocklist' to list blocks
@@ -4430,7 +4632,7 @@ for a given file.  Please *note blocklist:: for more information.
 
 File: grub.info,  Node: boot_module,  Next: boottime_module,  Prev: blocklist_module,  Up: Modules
 
-16.20 boot
+16.22 boot
 ==========
 
 This module provides support for the command 'boot' to boot an operating
@@ -4439,7 +4641,7 @@ system.  Please *note boot:: for more information.
 
 File: grub.info,  Node: boottime_module,  Next: bsd_module,  Prev: boot_module,  Up: Modules
 
-16.21 boottime
+16.23 boottime
 ==============
 
 This module provides support for the command 'boottime' to display time
@@ -4450,7 +4652,7 @@ when GRUB is built with the conditional compile option
 
 File: grub.info,  Node: bsd_module,  Next: bswap_test_module,  Prev: boottime_module,  Up: Modules
 
-16.22 bsd
+16.24 bsd
 =========
 
 This module provides support for loading BSD operating system images via
@@ -4462,7 +4664,7 @@ commands:: for more info.
 
 File: grub.info,  Node: bswap_test_module,  Next: btrfs_module,  Prev: bsd_module,  Up: Modules
 
-16.23 bswap_test
+16.25 bswap_test
 ================
 
 This module is intended for performing a functional test of the byte
@@ -4471,7 +4673,7 @@ swapping functionality of GRUB.
 
 File: grub.info,  Node: btrfs_module,  Next: bufio_module,  Prev: bswap_test_module,  Up: Modules
 
-16.24 btrfs
+16.26 btrfs
 ===========
 
 This module provides support for the B-Tree File System (BTRFS).
@@ -4479,7 +4681,7 @@ This module provides support for the B-Tree File System (BTRFS).
 
 File: grub.info,  Node: bufio_module,  Next: cacheinfo_module,  Prev: btrfs_module,  Up: Modules
 
-16.25 bufio
+16.27 bufio
 ===========
 
 This module is a library module for support buffered I/O of files to
@@ -4488,7 +4690,7 @@ support file reads performed in other modules.
 
 File: grub.info,  Node: cacheinfo_module,  Next: cat_module,  Prev: bufio_module,  Up: Modules
 
-16.26 cacheinfo
+16.28 cacheinfo
 ===============
 
 This module provides support for the command 'cacheinfo' which provides
@@ -4498,7 +4700,7 @@ statistics on disk cache accesses.  This module is only built if
 
 File: grub.info,  Node: cat_module,  Next: cbfs_module,  Prev: cacheinfo_module,  Up: Modules
 
-16.27 cat
+16.29 cat
 =========
 
 This module provides support for the command 'cat' which outputs the
@@ -4507,7 +4709,7 @@ content of a file to the terminal.  Please *note cat:: for more info.
 
 File: grub.info,  Node: cbfs_module,  Next: cbls_module,  Prev: cat_module,  Up: Modules
 
-16.28 cbfs
+16.30 cbfs
 ==========
 
 This module provides support for the Coreboot File System (CBFS) which
@@ -4517,7 +4719,7 @@ lockdown mode, *note Lockdown:: for more information.
 
 File: grub.info,  Node: cbls_module,  Next: cbmemc_module,  Prev: cbfs_module,  Up: Modules
 
-16.29 cbls
+16.31 cbls
 ==========
 
 This module provides support for the command 'lscoreboot' to list the
@@ -4526,7 +4728,7 @@ Coreboot tables.
 
 File: grub.info,  Node: cbmemc_module,  Next: cbtable_module,  Prev: cbls_module,  Up: Modules
 
-16.30 cbmemc
+16.32 cbmemc
 ============
 
 This module provides support for the command 'cbmemc' to show the
@@ -4535,7 +4737,7 @@ content of the Coreboot Memory console.
 
 File: grub.info,  Node: cbtable_module,  Next: cbtime_module,  Prev: cbmemc_module,  Up: Modules
 
-16.31 cbtable
+16.33 cbtable
 =============
 
 This module provides support for accessing the Coreboot tables.
@@ -4543,7 +4745,7 @@ This module provides support for accessing the Coreboot tables.
 
 File: grub.info,  Node: cbtime_module,  Next: chain_module,  Prev: cbtable_module,  Up: Modules
 
-16.32 cbtime
+16.34 cbtime
 ============
 
 This module provides support for the command 'coreboot_boottime' to show
@@ -4552,7 +4754,7 @@ the Coreboot boot time statistics.
 
 File: grub.info,  Node: chain_module,  Next: cmdline_cat_test_module,  Prev: cbtime_module,  Up: Modules
 
-16.33 chain
+16.35 chain
 ===========
 
 This module provides support for the command 'chainloader' to boot
@@ -4561,7 +4763,7 @@ another bootloader.  Please *note chainloader:: for more information.
 
 File: grub.info,  Node: cmdline_cat_test_module,  Next: cmosdump_module,  Prev: chain_module,  Up: Modules
 
-16.34 cmdline_cat_test
+16.36 cmdline_cat_test
 ======================
 
 This module is intended for performing a functional test of the 'cat'
@@ -4570,7 +4772,7 @@ command of GRUB.
 
 File: grub.info,  Node: cmosdump_module,  Next: cmostest_module,  Prev: cmdline_cat_test_module,  Up: Modules
 
-16.35 cmosdump
+16.37 cmosdump
 ==============
 
 This module provides support for the command 'cmosdump' to show a raw
@@ -4580,7 +4782,7 @@ information.
 
 File: grub.info,  Node: cmostest_module,  Next: cmp_module,  Prev: cmosdump_module,  Up: Modules
 
-16.36 cmostest
+16.38 cmostest
 ==============
 
 This module provides support for the commands 'cmostest', 'cmosclean',
@@ -4590,7 +4792,7 @@ cmosclean:: for more information.
 
 File: grub.info,  Node: cmp_module,  Next: cmp_test_module,  Prev: cmostest_module,  Up: Modules
 
-16.37 cmp
+16.39 cmp
 =========
 
 This module provides support for the command 'cmp' to compare the
@@ -4599,7 +4801,7 @@ content of two files.  *Note cmp:: for more information.
 
 File: grub.info,  Node: cmp_test_module,  Next: configfile_module,  Prev: cmp_module,  Up: Modules
 
-16.38 cmp_test
+16.40 cmp_test
 ==============
 
 This module is intended for performing a functional test of relational
@@ -4609,7 +4811,7 @@ operations in GRUB. Note that this module is *not* associated with the
 
 File: grub.info,  Node: configfile_module,  Next: cpio_module,  Prev: cmp_test_module,  Up: Modules
 
-16.39 configfile
+16.41 configfile
 ================
 
 This module provides support for the commands: 'configfile', 'source',
@@ -4619,7 +4821,7 @@ command).  *Note configfile:: / *note source::.
 
 File: grub.info,  Node: cpio_module,  Next: cpio_be_module,  Prev: configfile_module,  Up: Modules
 
-16.40 cpio
+16.42 cpio
 ==========
 
 This module provides support for the CPIO archive file format.  This
@@ -4629,7 +4831,7 @@ around 2GB.
 
 File: grub.info,  Node: cpio_be_module,  Next: cpuid_module,  Prev: cpio_module,  Up: Modules
 
-16.41 cpio_be
+16.43 cpio_be
 =============
 
 This module provides support for the CPIO archive file format in
@@ -4639,24 +4841,32 @@ big-endian format.  This module is for the "bin" version of CPIO
 
 File: grub.info,  Node: cpuid_module,  Next: crc64_module,  Prev: cpio_be_module,  Up: Modules
 
-16.42 cpuid
+16.44 cpuid
 ===========
 
 This module provides support for the command 'cpuid' to test for various
 CPU features.  *Note cpuid:: for more information.
 
 
-File: grub.info,  Node: crc64_module,  Next: crypto_module,  Prev: cpuid_module,  Up: Modules
+File: grub.info,  Node: crc64_module,  Next: crypto_cipher_mode_test_module,  Prev: cpuid_module,  Up: Modules
 
-16.43 crc64
+16.45 crc64
 ===========
 
 This module provides support for the CRC64 operation.
 
 
-File: grub.info,  Node: crypto_module,  Next: cryptodisk_module,  Prev: crc64_module,  Up: Modules
+File: grub.info,  Node: crypto_cipher_mode_test_module,  Next: crypto_module,  Prev: crc64_module,  Up: Modules
 
-16.44 crypto
+16.46 crypto_cipher_mode_test
+=============================
+
+This module performs various cipher mode encryption/decryption tests
+
+
+File: grub.info,  Node: crypto_module,  Next: cryptodisk_module,  Prev: crypto_cipher_mode_test_module,  Up: Modules
+
+16.47 crypto
 ============
 
 This module provides library support for various base cryptography
@@ -4665,7 +4875,7 @@ operations in GRUB.
 
 File: grub.info,  Node: cryptodisk_module,  Next: cs5536_module,  Prev: crypto_module,  Up: Modules
 
-16.45 cryptodisk
+16.48 cryptodisk
 ================
 
 This module provides support for the command 'cryptomount' to interact
@@ -4674,7 +4884,7 @@ with encrypted file systems.  *Note cryptomount:: for more information.
 
 File: grub.info,  Node: cs5536_module,  Next: ctz_test_module,  Prev: cryptodisk_module,  Up: Modules
 
-16.46 cs5536
+16.49 cs5536
 ============
 
 This module provides support for the AMD Geode CS5536 companion device.
@@ -4682,7 +4892,7 @@ This module provides support for the AMD Geode CS5536 companion device.
 
 File: grub.info,  Node: ctz_test_module,  Next: date_module,  Prev: cs5536_module,  Up: Modules
 
-16.47 ctz_test
+16.50 ctz_test
 ==============
 
 This module is intended for performing a functional test of the ctz
@@ -4691,7 +4901,7 @@ functions in GRUB used to Count Trailing Zeros.
 
 File: grub.info,  Node: date_module,  Next: datehook_module,  Prev: ctz_test_module,  Up: Modules
 
-16.48 date
+16.51 date
 ==========
 
 This module provides support for the command 'date' to get the date/time
@@ -4700,7 +4910,7 @@ or set the date/time.  *Note date:: for more information.
 
 File: grub.info,  Node: datehook_module,  Next: datetime_module,  Prev: date_module,  Up: Modules
 
-16.49 datehook
+16.52 datehook
 ==============
 
 This module provides support for populating / providing the environment
@@ -4709,7 +4919,7 @@ variables 'YEAR', 'MONTH', 'DAY', 'HOUR', 'MINUTE', 'SECOND', 'WEEKDAY'.
 
 File: grub.info,  Node: datetime_module,  Next: disk_module,  Prev: datehook_module,  Up: Modules
 
-16.50 datetime
+16.53 datetime
 ==============
 
 This module provides library support for getting and setting the date /
@@ -4718,7 +4928,7 @@ time from / to a hardware clock device.
 
 File: grub.info,  Node: disk_module,  Next: diskfilter_module,  Prev: datetime_module,  Up: Modules
 
-16.51 disk
+16.54 disk
 ==========
 
 This module provides library support for writing to a storage disk.
@@ -4726,7 +4936,7 @@ This module provides library support for writing to a storage disk.
 
 File: grub.info,  Node: diskfilter_module,  Next: div_module,  Prev: disk_module,  Up: Modules
 
-16.52 diskfilter
+16.55 diskfilter
 ================
 
 This module provides library support for reading a disk RAID array.  It
@@ -4736,7 +4946,7 @@ cryptocheck:: for more information.
 
 File: grub.info,  Node: div_module,  Next: div_test_module,  Prev: diskfilter_module,  Up: Modules
 
-16.53 div
+16.56 div
 =========
 
 This module provides library support for some operations such as divmod.
@@ -4744,7 +4954,7 @@ This module provides library support for some operations such as divmod.
 
 File: grub.info,  Node: div_test_module,  Next: dm_nv_module,  Prev: div_module,  Up: Modules
 
-16.54 div_test
+16.57 div_test
 ==============
 
 This module is intended for performing a functional test of the divmod
@@ -4753,25 +4963,33 @@ function in GRUB.
 
 File: grub.info,  Node: dm_nv_module,  Next: drivemap_module,  Prev: div_test_module,  Up: Modules
 
-16.55 dm_nv
+16.58 dm_nv
 ===========
 
 This module provides support for handling some Nvidia "fakeraid" disk
 devices.
 
 
-File: grub.info,  Node: drivemap_module,  Next: echo_module,  Prev: dm_nv_module,  Up: Modules
+File: grub.info,  Node: drivemap_module,  Next: dsa_sexp_test_module,  Prev: dm_nv_module,  Up: Modules
 
-16.56 drivemap
+16.59 drivemap
 ==============
 
 This module provides support for the 'drivemap' to manage BIOS drive
 mappings.  *Note drivemap:: for more information.
 
 
-File: grub.info,  Node: echo_module,  Next: efi_gop_module,  Prev: drivemap_module,  Up: Modules
+File: grub.info,  Node: dsa_sexp_test_module,  Next: echo_module,  Prev: drivemap_module,  Up: Modules
 
-16.57 echo
+16.60 dsa_sexp_test
+===================
+
+This module provides a test of the libgcrypt DSA functionality in GRUB.
+
+
+File: grub.info,  Node: echo_module,  Next: efi_gop_module,  Prev: dsa_sexp_test_module,  Up: Modules
+
+16.61 echo
 ==========
 
 This module provides support for the 'echo' to display a line of text.
@@ -4780,7 +4998,7 @@ This module provides support for the 'echo' to display a line of text.
 
 File: grub.info,  Node: efi_gop_module,  Next: efi_uga_module,  Prev: echo_module,  Up: Modules
 
-16.58 efi_gop
+16.62 efi_gop
 =============
 
 This module provides support for the UEFI video output protocol
@@ -4789,7 +5007,7 @@ This module provides support for the UEFI video output protocol
 
 File: grub.info,  Node: efi_uga_module,  Next: efiemu_module,  Prev: efi_gop_module,  Up: Modules
 
-16.59 efi_uga
+16.63 efi_uga
 =============
 
 This module provides support for the EFI video protocol "Universal
@@ -4798,7 +5016,7 @@ Graphic Adapter" (UGA).
 
 File: grub.info,  Node: efiemu_module,  Next: efifwsetup_module,  Prev: efi_uga_module,  Up: Modules
 
-16.60 efiemu
+16.64 efiemu
 ============
 
 This module provides support for the commands 'efiemu_loadcore',
@@ -4807,7 +5025,7 @@ This module provides support for the commands 'efiemu_loadcore',
 
 File: grub.info,  Node: efifwsetup_module,  Next: efinet_module,  Prev: efiemu_module,  Up: Modules
 
-16.61 efifwsetup
+16.65 efifwsetup
 ================
 
 This modules provides support for the command 'fwsetup' to reboot into
@@ -4816,7 +5034,7 @@ the firmware setup menu.  *Note fwsetup:: for more information.
 
 File: grub.info,  Node: efinet_module,  Next: efitextmode_module,  Prev: efifwsetup_module,  Up: Modules
 
-16.62 efinet
+16.66 efinet
 ============
 
 This module provides support for UEFI Network Booting for loading images
@@ -4825,7 +5043,7 @@ and data from the network.
 
 File: grub.info,  Node: efitextmode_module,  Next: ehci_module,  Prev: efinet_module,  Up: Modules
 
-16.63 efitextmode
+16.67 efitextmode
 =================
 
 This module provides support for command 'efitextmode' to get and set
@@ -4834,7 +5052,7 @@ output mode resolution.  *Note efitextmode:: for more information.
 
 File: grub.info,  Node: ehci_module,  Next: elf_module,  Prev: efitextmode_module,  Up: Modules
 
-16.64 ehci
+16.68 ehci
 ==========
 
 This module provides support for the USB Enhanced Host Controller
@@ -4843,7 +5061,7 @@ Interface (EHCI) specification (USB 2.0).
 
 File: grub.info,  Node: elf_module,  Next: emunet_module,  Prev: ehci_module,  Up: Modules
 
-16.65 elf
+16.69 elf
 =========
 
 This module provides support for loading Executable and Linkable Format
@@ -4852,7 +5070,7 @@ This module provides support for loading Executable and Linkable Format
 
 File: grub.info,  Node: emunet_module,  Next: emupci_module,  Prev: elf_module,  Up: Modules
 
-16.66 emunet
+16.70 emunet
 ============
 
 This module provides support for networking in GRUB on the emu platform.
@@ -4860,7 +5078,7 @@ This module provides support for networking in GRUB on the emu platform.
 
 File: grub.info,  Node: emupci_module,  Next: erofs_module,  Prev: emunet_module,  Up: Modules
 
-16.67 emupci
+16.71 emupci
 ============
 
 This module provides support for accessing the PCI bus in GRUB on the
@@ -4869,7 +5087,7 @@ emu platform.
 
 File: grub.info,  Node: erofs_module,  Next: escc_module,  Prev: emupci_module,  Up: Modules
 
-16.68 erofs
+16.72 erofs
 ===========
 
 This module provides support for the Enhanced Read Only File System
@@ -4878,7 +5096,7 @@ This module provides support for the Enhanced Read Only File System
 
 File: grub.info,  Node: escc_module,  Next: eval_module,  Prev: erofs_module,  Up: Modules
 
-16.69 escc
+16.73 escc
 ==========
 
 This module provides support for the "mac-io" terminal device on
@@ -4887,7 +5105,7 @@ PowerPC.
 
 File: grub.info,  Node: eval_module,  Next: exfat_module,  Prev: escc_module,  Up: Modules
 
-16.70 eval
+16.74 eval
 ==========
 
 This module provides support for command 'eval' to evaluate the provided
@@ -4897,7 +5115,7 @@ information.
 
 File: grub.info,  Node: exfat_module,  Next: exfctest_module,  Prev: eval_module,  Up: Modules
 
-16.71 exfat
+16.75 exfat
 ===========
 
 This module provides support for the Extensible File Allocation Table
@@ -4906,7 +5124,7 @@ This module provides support for the Extensible File Allocation Table
 
 File: grub.info,  Node: exfctest_module,  Next: ext2_module,  Prev: exfat_module,  Up: Modules
 
-16.72 exfctest
+16.76 exfctest
 ==============
 
 This module is intended to provide an Example Functional Test of GRUB
@@ -4916,7 +5134,7 @@ tests.
 
 File: grub.info,  Node: ext2_module,  Next: extcmd_module,  Prev: exfctest_module,  Up: Modules
 
-16.73 ext2
+16.77 ext2
 ==========
 
 This module provides support for the Extended File System versions 2, 3,
@@ -4925,7 +5143,7 @@ and 4 (ext2, ext3, and ext4) file systems in GRUB.
 
 File: grub.info,  Node: extcmd_module,  Next: f2fs_module,  Prev: ext2_module,  Up: Modules
 
-16.74 extcmd
+16.78 extcmd
 ============
 
 This module is a support module to provide wrapper functions for
@@ -4935,7 +5153,7 @@ variable.
 
 File: grub.info,  Node: f2fs_module,  Next: fat_module,  Prev: extcmd_module,  Up: Modules
 
-16.75 f2fs
+16.79 f2fs
 ==========
 
 This module provides support for the Flash-Friendly File System (F2FS)
@@ -4944,7 +5162,7 @@ in GRUB.
 
 File: grub.info,  Node: fat_module,  Next: fdt_module,  Prev: f2fs_module,  Up: Modules
 
-16.76 fat
+16.80 fat
 =========
 
 This module provides support for the File Allocation Table 12-bit,
@@ -4953,7 +5171,7 @@ This module provides support for the File Allocation Table 12-bit,
 
 File: grub.info,  Node: fdt_module,  Next: file_module,  Prev: fat_module,  Up: Modules
 
-16.77 fdt
+16.81 fdt
 =========
 
 This module provides support for the commands 'fdtdump' and 'devicetree'
@@ -4965,7 +5183,7 @@ more information.
 
 File: grub.info,  Node: file_module,  Next: fixvideo_module,  Prev: fdt_module,  Up: Modules
 
-16.78 file
+16.82 file
 ==========
 
 This module provides support for the command 'file' to test if the
@@ -4975,7 +5193,7 @@ information.
 
 File: grub.info,  Node: fixvideo_module,  Next: font_module,  Prev: file_module,  Up: Modules
 
-16.79 fixvideo
+16.83 fixvideo
 ==============
 
 This module provides support for the command 'fix_video' to fix video
@@ -4986,7 +5204,7 @@ and Intel 965GM (PCI ID '0x2a028086').
 
 File: grub.info,  Node: font_module,  Next: freedos_module,  Prev: fixvideo_module,  Up: Modules
 
-16.80 font
+16.84 font
 ==========
 
 This module provides support for the commands 'loadfont' and 'lsfonts'
@@ -4996,7 +5214,7 @@ to load a given font or list the loaded fonts.  *Note loadfont:: and
 
 File: grub.info,  Node: freedos_module,  Next: fshelp_module,  Prev: font_module,  Up: Modules
 
-16.81 freedos
+16.85 freedos
 =============
 
 This module provides support for command 'freedos' for loading a FreeDOS
@@ -5005,7 +5223,7 @@ kernel.
 
 File: grub.info,  Node: fshelp_module,  Next: functional_test_module,  Prev: freedos_module,  Up: Modules
 
-16.82 fshelp
+16.86 fshelp
 ============
 
 This module provides support functions (helper functions) for file
@@ -5014,16 +5232,16 @@ systems.
 
 File: grub.info,  Node: functional_test_module,  Next: gcry_arcfour_module,  Prev: fshelp_module,  Up: Modules
 
-16.83 functional_test
+16.87 functional_test
 =====================
 
 This module provides support for running the GRUB functional tests using
 commands 'functional_test' and 'all_functional_test'.
 
 
-File: grub.info,  Node: gcry_arcfour_module,  Next: gcry_blowfish_module,  Prev: functional_test_module,  Up: Modules
+File: grub.info,  Node: gcry_arcfour_module,  Next: gcry_aria_module,  Prev: functional_test_module,  Up: Modules
 
-16.84 gcry_arcfour
+16.88 gcry_arcfour
 ==================
 
 This module provides support for the arcfour stream cipher also known as
@@ -5032,9 +5250,27 @@ RC4.  If security is a concern, RC4 / arcfour cipher is consider broken
 is based on libgcrypt.
 
 
-File: grub.info,  Node: gcry_blowfish_module,  Next: gcry_camellia_module,  Prev: gcry_arcfour_module,  Up: Modules
+File: grub.info,  Node: gcry_aria_module,  Next: gcry_blake2_module,  Prev: gcry_arcfour_module,  Up: Modules
 
-16.85 gcry_blowfish
+16.89 gcry_aria
+===============
+
+This module provides support for the ARIA cipher.  This GRUB module is
+based on libgcrypt.
+
+
+File: grub.info,  Node: gcry_blake2_module,  Next: gcry_blowfish_module,  Prev: gcry_aria_module,  Up: Modules
+
+16.90 gcry_blake2
+=================
+
+This module provides support for the BLAKE2b and BLAKE2s message
+digests.  This GRUB module is based on libgcrypt.
+
+
+File: grub.info,  Node: gcry_blowfish_module,  Next: gcry_camellia_module,  Prev: gcry_blake2_module,  Up: Modules
+
+16.91 gcry_blowfish
 ===================
 
 This module provides support for the Blowfish cipher.  This GRUB module
@@ -5043,7 +5279,7 @@ is based on libgcrypt.
 
 File: grub.info,  Node: gcry_camellia_module,  Next: gcry_cast5_module,  Prev: gcry_blowfish_module,  Up: Modules
 
-16.86 gcry_camellia
+16.92 gcry_camellia
 ===================
 
 This module provides support for the Camellia cipher.  This GRUB module
@@ -5052,7 +5288,7 @@ is based on libgcrypt.
 
 File: grub.info,  Node: gcry_cast5_module,  Next: gcry_crc_module,  Prev: gcry_camellia_module,  Up: Modules
 
-16.87 gcry_cast5
+16.93 gcry_cast5
 ================
 
 This module provides support for the CAST5 (RFC2144, also known as
@@ -5061,7 +5297,7 @@ CAST-128) cipher.  This GRUB module is based on libgcrypt.
 
 File: grub.info,  Node: gcry_crc_module,  Next: gcry_des_module,  Prev: gcry_cast5_module,  Up: Modules
 
-16.88 gcry_crc
+16.94 gcry_crc
 ==============
 
 This module provides support for the CRC32, CRC32 RFC1510, and CRC24
@@ -5071,7 +5307,7 @@ libgcrypt.
 
 File: grub.info,  Node: gcry_des_module,  Next: gcry_dsa_module,  Prev: gcry_crc_module,  Up: Modules
 
-16.89 gcry_des
+16.95 gcry_des
 ==============
 
 This module provides support for the Data Encryption Standard (DES) and
@@ -5080,28 +5316,56 @@ vulnerabilities and is not recommended, and Triple-DES is no longer
 recommended by NIST. This GRUB module is based on libgcrypt.
 
 
-File: grub.info,  Node: gcry_dsa_module,  Next: gcry_idea_module,  Prev: gcry_des_module,  Up: Modules
+File: grub.info,  Node: gcry_dsa_module,  Next: gcry_gost28147_module,  Prev: gcry_des_module,  Up: Modules
 
-16.90 gcry_dsa
+16.96 gcry_dsa
 ==============
 
 This module provides support for the Digital Signature Algorithm (DSA)
 cipher.  This GRUB module is based on libgcrypt.
 
 
-File: grub.info,  Node: gcry_idea_module,  Next: gcry_md4_module,  Prev: gcry_dsa_module,  Up: Modules
+File: grub.info,  Node: gcry_gost28147_module,  Next: gcry_gostr3411_94_module,  Prev: gcry_dsa_module,  Up: Modules
 
-16.91 gcry_idea
+16.97 gcry_gost28147
+====================
+
+This module provides support for the GOST 28147-89 cipher.  This GRUB
+module is based on libgcrypt.
+
+
+File: grub.info,  Node: gcry_gostr3411_94_module,  Next: gcry_idea_module,  Prev: gcry_gost28147_module,  Up: Modules
+
+16.98 gcry_gostr3411_94
+=======================
+
+This module provides support for the GOST R 34.11-94 message digest.
+This GRUB module is based on libgcrypt.
+
+
+File: grub.info,  Node: gcry_idea_module,  Next: gcry_keccak_module,  Prev: gcry_gostr3411_94_module,  Up: Modules
+
+16.99 gcry_idea
 ===============
 
 This module provides support for the International Data Encryption
 Algorithm (IDEA) cipher.  This GRUB module is based on libgcrypt.
 
 
-File: grub.info,  Node: gcry_md4_module,  Next: gcry_md5_module,  Prev: gcry_idea_module,  Up: Modules
+File: grub.info,  Node: gcry_keccak_module,  Next: gcry_md4_module,  Prev: gcry_idea_module,  Up: Modules
 
-16.92 gcry_md4
-==============
+16.100 gcry_keccak
+==================
+
+This module provides support for the SHA3 hash message digests
+(including SHAKE128 and SHAKE256).  This GRUB module is based on
+libgcrypt.
+
+
+File: grub.info,  Node: gcry_md4_module,  Next: gcry_md5_module,  Prev: gcry_keccak_module,  Up: Modules
+
+16.101 gcry_md4
+===============
 
 This module provides support for the Message Digest 4 (MD4) message
 digest.  If security is a concern, MD4 has known vulnerabilities and is
@@ -5110,8 +5374,8 @@ not recommended.  This GRUB module is based on libgcrypt.
 
 File: grub.info,  Node: gcry_md5_module,  Next: gcry_rfc2268_module,  Prev: gcry_md4_module,  Up: Modules
 
-16.93 gcry_md5
-==============
+16.102 gcry_md5
+===============
 
 This module provides support for the Message Digest 5 (MD5) message
 digest.  If security is a concern, MD5 has known vulnerabilities and is
@@ -5120,8 +5384,8 @@ not recommended.  This GRUB module is based on libgcrypt.
 
 File: grub.info,  Node: gcry_rfc2268_module,  Next: gcry_rijndael_module,  Prev: gcry_md5_module,  Up: Modules
 
-16.94 gcry_rfc2268
-==================
+16.103 gcry_rfc2268
+===================
 
 This module provides support for the RFC2268 (RC2 / Ron's Cipher 2)
 cipher.  If security is a concern, RC2 has known vulnerabilities and is
@@ -5130,8 +5394,8 @@ not recommended.  This GRUB module is based on libgcrypt.
 
 File: grub.info,  Node: gcry_rijndael_module,  Next: gcry_rmd160_module,  Prev: gcry_rfc2268_module,  Up: Modules
 
-16.95 gcry_rijndael
-===================
+16.104 gcry_rijndael
+====================
 
 This module provides support for the Advanced Encryption Standard
 (AES-128, AES-192, and AES-256) ciphers.  This GRUB module is based on
@@ -5140,26 +5404,35 @@ libgcrypt.
 
 File: grub.info,  Node: gcry_rmd160_module,  Next: gcry_rsa_module,  Prev: gcry_rijndael_module,  Up: Modules
 
-16.96 gcry_rmd160
-=================
+16.105 gcry_rmd160
+==================
 
 This module provides support for the RIPEMD-160 message digest.  This
 GRUB module is based on libgcrypt.
 
 
-File: grub.info,  Node: gcry_rsa_module,  Next: gcry_seed_module,  Prev: gcry_rmd160_module,  Up: Modules
+File: grub.info,  Node: gcry_rsa_module,  Next: gcry_salsa20_module,  Prev: gcry_rmd160_module,  Up: Modules
 
-16.97 gcry_rsa
-==============
+16.106 gcry_rsa
+===============
 
 This module provides support for the Rivest–Shamir–Adleman (RSA) cipher.
 This GRUB module is based on libgcrypt.
 
 
-File: grub.info,  Node: gcry_seed_module,  Next: gcry_serpent_module,  Prev: gcry_rsa_module,  Up: Modules
+File: grub.info,  Node: gcry_salsa20_module,  Next: gcry_seed_module,  Prev: gcry_rsa_module,  Up: Modules
 
-16.98 gcry_seed
-===============
+16.107 gcry_salsa20
+===================
+
+This module provides support for the Salsa20 cipher.  This GRUB module
+is based on libgcrypt.
+
+
+File: grub.info,  Node: gcry_seed_module,  Next: gcry_serpent_module,  Prev: gcry_salsa20_module,  Up: Modules
+
+16.108 gcry_seed
+================
 
 This module provides support for the SEED cipher.  This GRUB module is
 based on libgcrypt.
@@ -5167,8 +5440,8 @@ based on libgcrypt.
 
 File: grub.info,  Node: gcry_serpent_module,  Next: gcry_sha1_module,  Prev: gcry_seed_module,  Up: Modules
 
-16.99 gcry_serpent
-==================
+16.109 gcry_serpent
+===================
 
 This module provides support for the Serpent (128, 192, and 256)
 ciphers.  This GRUB module is based on libgcrypt.
@@ -5176,7 +5449,7 @@ ciphers.  This GRUB module is based on libgcrypt.
 
 File: grub.info,  Node: gcry_sha1_module,  Next: gcry_sha256_module,  Prev: gcry_serpent_module,  Up: Modules
 
-16.100 gcry_sha1
+16.110 gcry_sha1
 ================
 
 This module provides support for the Secure Hash Algorithm 1 (SHA-1)
@@ -5187,7 +5460,7 @@ libgcrypt.
 
 File: grub.info,  Node: gcry_sha256_module,  Next: gcry_sha512_module,  Prev: gcry_sha1_module,  Up: Modules
 
-16.101 gcry_sha256
+16.111 gcry_sha256
 ==================
 
 This module provides support for the Secure Hash Algorithm 2 (224 and
@@ -5195,9 +5468,9 @@ This module provides support for the Secure Hash Algorithm 2 (224 and
 on libgcrypt.
 
 
-File: grub.info,  Node: gcry_sha512_module,  Next: gcry_tiger_module,  Prev: gcry_sha256_module,  Up: Modules
+File: grub.info,  Node: gcry_sha512_module,  Next: gcry_sm3_module,  Prev: gcry_sha256_module,  Up: Modules
 
-16.102 gcry_sha512
+16.112 gcry_sha512
 ==================
 
 This module provides support for the Secure Hash Algorithm 2 (384 and
@@ -5205,9 +5478,36 @@ This module provides support for the Secure Hash Algorithm 2 (384 and
 on libgcrypt.
 
 
-File: grub.info,  Node: gcry_tiger_module,  Next: gcry_twofish_module,  Prev: gcry_sha512_module,  Up: Modules
+File: grub.info,  Node: gcry_sm3_module,  Next: gcry_sm4_module,  Prev: gcry_sha512_module,  Up: Modules
 
-16.103 gcry_tiger
+16.113 gcry_sm3
+===============
+
+This module provides support for the SM3 message digest.  This GRUB
+module is based on libgcrypt.
+
+
+File: grub.info,  Node: gcry_sm4_module,  Next: gcry_stribog_module,  Prev: gcry_sm3_module,  Up: Modules
+
+16.114 gcry_sm4
+===============
+
+This module provides support for the SM4 cipher.  This GRUB module is
+based on libgcrypt.
+
+
+File: grub.info,  Node: gcry_stribog_module,  Next: gcry_tiger_module,  Prev: gcry_sm4_module,  Up: Modules
+
+16.115 gcry_stribog
+===================
+
+This module provides support for the GOST R 34.11-2012 (Stribog) message
+digest.  This GRUB module is based on libgcrypt.
+
+
+File: grub.info,  Node: gcry_tiger_module,  Next: gcry_twofish_module,  Prev: gcry_stribog_module,  Up: Modules
+
+16.116 gcry_tiger
 =================
 
 This module provides support for the Tiger, Tiger 1, and Tiger 2 message
@@ -5216,7 +5516,7 @@ digests.  This GRUB module is based on libgcrypt.
 
 File: grub.info,  Node: gcry_twofish_module,  Next: gcry_whirlpool_module,  Prev: gcry_tiger_module,  Up: Modules
 
-16.104 gcry_twofish
+16.117 gcry_twofish
 ===================
 
 This module provides support for the Twofish (128 and 256) ciphers.
@@ -5225,7 +5525,7 @@ This GRUB module is based on libgcrypt.
 
 File: grub.info,  Node: gcry_whirlpool_module,  Next: gdb_module,  Prev: gcry_twofish_module,  Up: Modules
 
-16.105 gcry_whirlpool
+16.118 gcry_whirlpool
 =====================
 
 This module provides support for the Whirlpool message digest.  This
@@ -5234,7 +5534,7 @@ GRUB module is based on libgcrypt.
 
 File: grub.info,  Node: gdb_module,  Next: geli_module,  Prev: gcry_whirlpool_module,  Up: Modules
 
-16.106 gdb
+16.119 gdb
 ==========
 
 This module provides support for remotely debugging GRUB using the GNU
@@ -5247,7 +5547,7 @@ function including 'gdbstub' to start GDB stub on given serial port,
 
 File: grub.info,  Node: geli_module,  Next: gettext_module,  Prev: gdb_module,  Up: Modules
 
-16.107 geli
+16.120 geli
 ===========
 
 This module provides support for the GEOM ELI (GELI) disk encryption /
@@ -5258,7 +5558,7 @@ CAST5, AES, and Camellia 128.
 
 File: grub.info,  Node: gettext_module,  Next: gfxmenu_module,  Prev: geli_module,  Up: Modules
 
-16.108 gettext
+16.121 gettext
 ==============
 
 This module provides support for the 'gettext' command to support
@@ -5268,7 +5568,7 @@ more information.
 
 File: grub.info,  Node: gfxmenu_module,  Next: gfxterm_module,  Prev: gettext_module,  Up: Modules
 
-16.109 gfxmenu
+16.122 gfxmenu
 ==============
 
 This module provides support for displaying a graphical menu / user
@@ -5278,7 +5578,7 @@ support, theme support, image support, and icon support.
 
 File: grub.info,  Node: gfxterm_module,  Next: gfxterm_background_module,  Prev: gfxmenu_module,  Up: Modules
 
-16.110 gfxterm
+16.123 gfxterm
 ==============
 
 This module provides support for displaying a terminal and menu
@@ -5287,7 +5587,7 @@ interface from GRUB using graphics mode.
 
 File: grub.info,  Node: gfxterm_background_module,  Next: gfxterm_menu_module,  Prev: gfxterm_module,  Up: Modules
 
-16.111 gfxterm_background
+16.124 gfxterm_background
 =========================
 
 This module provides support for setting the gfxterm background color
@@ -5298,7 +5598,7 @@ background_image:: for more information.
 
 File: grub.info,  Node: gfxterm_menu_module,  Next: gptsync_module,  Prev: gfxterm_background_module,  Up: Modules
 
-16.112 gfxterm_menu
+16.125 gfxterm_menu
 ===================
 
 This module is intended for performing a functional test of the gfxmenu
@@ -5307,7 +5607,7 @@ function in GRUB.
 
 File: grub.info,  Node: gptsync_module,  Next: gzio_module,  Prev: gfxterm_menu_module,  Up: Modules
 
-16.113 gptsync
+16.126 gptsync
 ==============
 
 This module provides support for the 'gptsync' command..  *Note
@@ -5316,7 +5616,7 @@ gptsync:: for more information.
 
 File: grub.info,  Node: gzio_module,  Next: halt_module,  Prev: gptsync_module,  Up: Modules
 
-16.114 gzio
+16.127 gzio
 ===========
 
 This module provides support for decompression (inflate) of files
@@ -5328,7 +5628,7 @@ inflate) include: 'GRUB_GZ_CONTINUATION', 'GRUB_GZ_ENCRYPTED',
 
 File: grub.info,  Node: halt_module,  Next: hashsum_module,  Prev: gzio_module,  Up: Modules
 
-16.115 halt
+16.128 halt
 ===========
 
 This module provides support for the 'halt' command to shutdown / halt
@@ -5337,7 +5637,7 @@ the system.  *Note halt:: for more information.
 
 File: grub.info,  Node: hashsum_module,  Next: hdparm_module,  Prev: halt_module,  Up: Modules
 
-16.116 hashsum
+16.129 hashsum
 ==============
 
 This module provide support for the commands 'hashsum', 'md5sum',
@@ -5348,7 +5648,7 @@ hashes of files using various methods.  *Note hashsum::, *note md5sum::
 
 File: grub.info,  Node: hdparm_module,  Next: hello_module,  Prev: hashsum_module,  Up: Modules
 
-16.117 hdparm
+16.130 hdparm
 =============
 
 This module provides support for the 'hdparm' command to get or set
@@ -5362,7 +5662,7 @@ settings, and enable/disable SMART.
 
 File: grub.info,  Node: hello_module,  Next: help_module,  Prev: hdparm_module,  Up: Modules
 
-16.118 hello
+16.131 hello
 ============
 
 This provides support for the 'hello' command to simply output "Hello
@@ -5372,7 +5672,7 @@ functionality.
 
 File: grub.info,  Node: help_module,  Next: hexdump_module,  Prev: hello_module,  Up: Modules
 
-16.119 help
+16.132 help
 ===========
 
 This module provides support for the 'help' command to output help text.
@@ -5381,7 +5681,7 @@ This module provides support for the 'help' command to output help text.
 
 File: grub.info,  Node: hexdump_module,  Next: hfs_module,  Prev: help_module,  Up: Modules
 
-16.120 hexdump
+16.133 hexdump
 ==============
 
 This module provides support for the 'hexdump' command to dump the
@@ -5391,7 +5691,7 @@ information.
 
 File: grub.info,  Node: hfs_module,  Next: hfsplus_module,  Prev: hexdump_module,  Up: Modules
 
-16.121 hfs
+16.134 hfs
 ==========
 
 This module provides support for the Hierarchical File System (HFS) file
@@ -5401,7 +5701,7 @@ Lockdown:: for more information.
 
 File: grub.info,  Node: hfsplus_module,  Next: hfspluscomp_module,  Prev: hfs_module,  Up: Modules
 
-16.122 hfsplus
+16.135 hfsplus
 ==============
 
 This module provides support for the Hierarchical File System Plus
@@ -5410,7 +5710,7 @@ This module provides support for the Hierarchical File System Plus
 
 File: grub.info,  Node: hfspluscomp_module,  Next: http_module,  Prev: hfsplus_module,  Up: Modules
 
-16.123 hfspluscomp
+16.136 hfspluscomp
 ==================
 
 This module provides support for the Hierarchical File System Plus
@@ -5419,7 +5719,7 @@ Compressed (HFS+ Compressed) file system in GRUB.
 
 File: grub.info,  Node: http_module,  Next: ieee1275_fb_module,  Prev: hfspluscomp_module,  Up: Modules
 
-16.124 http
+16.137 http
 ===========
 
 This module provides support for getting data over the HTTP network
@@ -5429,7 +5729,7 @@ example, to obtain an operating system over HTTP (network boot).
 
 File: grub.info,  Node: ieee1275_fb_module,  Next: iorw_module,  Prev: http_module,  Up: Modules
 
-16.125 ieee1275_fb
+16.138 ieee1275_fb
 ==================
 
 This module provides support for the IEEE1275 video driver output for
@@ -5438,7 +5738,7 @@ PowerPC with a IEEE-1275 platform.
 
 File: grub.info,  Node: iorw_module,  Next: iso9660_module,  Prev: ieee1275_fb_module,  Up: Modules
 
-16.126 iorw
+16.139 iorw
 ===========
 
 This module provides support for commands 'inb', 'inw', 'inl', 'outb',
@@ -5450,7 +5750,7 @@ value, <optional mask>.
 
 File: grub.info,  Node: iso9660_module,  Next: jfs_module,  Prev: iorw_module,  Up: Modules
 
-16.127 iso9660
+16.140 iso9660
 ==============
 
 This module provides support for the ISO9660 file system (often
@@ -5461,7 +5761,7 @@ permissions and longer names)
 
 File: grub.info,  Node: jfs_module,  Next: jpeg_module,  Prev: iso9660_module,  Up: Modules
 
-16.128 jfs
+16.141 jfs
 ==========
 
 This module provides support for the Journaled File System (JFS) file
@@ -5471,7 +5771,7 @@ Lockdown:: for more information.
 
 File: grub.info,  Node: jpeg_module,  Next: json_module,  Prev: jfs_module,  Up: Modules
 
-16.129 jpeg
+16.142 jpeg
 ===========
 
 This module provides support for reading JPEG image files in GRUB, such
@@ -5481,7 +5781,7 @@ gfxmenu.
 
 File: grub.info,  Node: json_module,  Next: keylayouts_module,  Prev: jpeg_module,  Up: Modules
 
-16.130 json
+16.143 json
 ===========
 
 This module provides library support for parsing / processing JavaScript
@@ -5492,7 +5792,7 @@ JSON.
 
 File: grub.info,  Node: keylayouts_module,  Next: keystatus_module,  Prev: json_module,  Up: Modules
 
-16.131 keylayouts
+16.144 keylayouts
 =================
 
 This module provides support for the 'keymap' command.  This command
@@ -5510,7 +5810,7 @@ be provided.  The ".gkb" file can be generated by grub-kbdcomp.
 
 File: grub.info,  Node: keystatus_module,  Next: ldm_module,  Prev: keylayouts_module,  Up: Modules
 
-16.132 keystatus
+16.145 keystatus
 ================
 
 This module provides support for the 'keystatus' command to check key
@@ -5519,7 +5819,7 @@ modifier status.  *Note keystatus:: for more information.
 
 File: grub.info,  Node: ldm_module,  Next: legacy_password_test_module,  Prev: keystatus_module,  Up: Modules
 
-16.133 ldm
+16.146 ldm
 ==========
 
 This module provides support for the Logical Disk Manager (LDM) disk
@@ -5530,7 +5830,7 @@ than one physical disk.
 
 File: grub.info,  Node: legacy_password_test_module,  Next: legacycfg_module,  Prev: ldm_module,  Up: Modules
 
-16.134 legacy_password_test
+16.147 legacy_password_test
 ===========================
 
 This module is intended for performing a functional test of the legacy
@@ -5539,7 +5839,7 @@ password function in GRUB.
 
 File: grub.info,  Node: legacycfg_module,  Next: linux_module,  Prev: legacy_password_test_module,  Up: Modules
 
-16.135 legacycfg
+16.148 legacycfg
 ================
 
 This module provides support for commands 'legacy_source',
@@ -5552,7 +5852,7 @@ modern equivalents.
 
 File: grub.info,  Node: linux_module,  Next: linux16_module,  Prev: legacycfg_module,  Up: Modules
 
-16.136 linux
+16.149 linux
 ============
 
 This module provides support for the commands 'linux' and 'initrd' to
@@ -5562,7 +5862,7 @@ load Linux and an Initial RAM Disk respectively.  *Note linux:: and
 
 File: grub.info,  Node: linux16_module,  Next: loadbios_module,  Prev: linux_module,  Up: Modules
 
-16.137 linux16
+16.150 linux16
 ==============
 
 This module provides support for the commands 'linux16' and 'initrd16'
@@ -5573,7 +5873,7 @@ information.
 
 File: grub.info,  Node: loadbios_module,  Next: loadenv_module,  Prev: linux16_module,  Up: Modules
 
-16.138 loadbios
+16.151 loadbios
 ===============
 
 This module provides support for the commands 'fakebios' and 'loadbios'.
@@ -5585,7 +5885,7 @@ to load a BIOS dump.
 
 File: grub.info,  Node: loadenv_module,  Next: loopback_module,  Prev: loadbios_module,  Up: Modules
 
-16.139 loadenv
+16.152 loadenv
 ==============
 
 This module provides support for commands 'load_env', 'list_env', and
@@ -5597,7 +5897,7 @@ save_env::.
 
 File: grub.info,  Node: loopback_module,  Next: ls_module,  Prev: loadenv_module,  Up: Modules
 
-16.140 loopback
+16.153 loopback
 ===============
 
 This module provides support for the 'loopback' command.  *Note
@@ -5606,7 +5906,7 @@ loopback:: for more information.
 
 File: grub.info,  Node: ls_module,  Next: lsacpi_module,  Prev: loopback_module,  Up: Modules
 
-16.141 ls
+16.154 ls
 =========
 
 This module provides support for the 'ls' command.  *Note ls:: for more
@@ -5615,7 +5915,7 @@ information.
 
 File: grub.info,  Node: lsacpi_module,  Next: lsapm_module,  Prev: ls_module,  Up: Modules
 
-16.142 lsacpi
+16.155 lsacpi
 =============
 
 This module provides support for the 'lsacpi' command.  This command can
@@ -5625,7 +5925,7 @@ tables.
 
 File: grub.info,  Node: lsapm_module,  Next: lsdev_module,  Prev: lsacpi_module,  Up: Modules
 
-16.143 lsapm
+16.156 lsapm
 ============
 
 This module provides support for the 'lsapm' command.  This command can
@@ -5634,7 +5934,7 @@ be used to display Advanced power management (APM) information.
 
 File: grub.info,  Node: lsdev_module,  Next: lsefi_module,  Prev: lsapm_module,  Up: Modules
 
-16.144 lsdev
+16.157 lsdev
 ============
 
 This module provides support for the 'lsdev' command.  This command can
@@ -5644,7 +5944,7 @@ devices.
 
 File: grub.info,  Node: lsefi_module,  Next: lsefimmap_module,  Prev: lsdev_module,  Up: Modules
 
-16.145 lsefi
+16.158 lsefi
 ============
 
 This module provides support for the 'lsefi' command.  This command can
@@ -5653,7 +5953,7 @@ be used on EFI platforms to display EFI handles.
 
 File: grub.info,  Node: lsefimmap_module,  Next: lsefisystab_module,  Prev: lsefi_module,  Up: Modules
 
-16.146 lsefimmap
+16.159 lsefimmap
 ================
 
 This module provides support for the 'lsefimmap' command.  This command
@@ -5662,7 +5962,7 @@ can be used on EFI platforms to display the EFI memory map.
 
 File: grub.info,  Node: lsefisystab_module,  Next: lsmmap_module,  Prev: lsefimmap_module,  Up: Modules
 
-16.147 lsefisystab
+16.160 lsefisystab
 ==================
 
 This module provides support for the 'lsefisystab' command.  This
@@ -5671,7 +5971,7 @@ command can be used on EFI platforms to display the EFI system tables.
 
 File: grub.info,  Node: lsmmap_module,  Next: lspci_module,  Prev: lsefisystab_module,  Up: Modules
 
-16.148 lsmmap
+16.161 lsmmap
 =============
 
 This module provides support for the 'lsmmap' command.  This command can
@@ -5680,7 +5980,7 @@ be used to display the memory map provided by firmware.
 
 File: grub.info,  Node: lspci_module,  Next: lssal_module,  Prev: lsmmap_module,  Up: Modules
 
-16.149 lspci
+16.162 lspci
 ============
 
 This module provides support for the 'lspci' command.  This command can
@@ -5689,7 +5989,7 @@ be used to display the PCI / PCIe devices.
 
 File: grub.info,  Node: lssal_module,  Next: lsspd_module,  Prev: lspci_module,  Up: Modules
 
-16.150 lssal
+16.163 lssal
 ============
 
 This module provides support for the 'lsefisystab' command.  This
@@ -5699,7 +5999,7 @@ System Abstraction Layer system table.
 
 File: grub.info,  Node: lsspd_module,  Next: lsxen_module,  Prev: lssal_module,  Up: Modules
 
-16.151 lsspd
+16.164 lsspd
 ============
 
 This module provides support for the 'lsspd' command.  This command can
@@ -5709,7 +6009,7 @@ Presence Detect (SPD) EEPROM data.
 
 File: grub.info,  Node: lsxen_module,  Next: luks_module,  Prev: lsspd_module,  Up: Modules
 
-16.152 lsxen
+16.165 lsxen
 ============
 
 This module provides support for the commands 'xen_ls' and 'xen_cat' on
@@ -5718,7 +6018,7 @@ Xen platforms to list Xen storage.
 
 File: grub.info,  Node: luks_module,  Next: luks2_module,  Prev: lsxen_module,  Up: Modules
 
-16.153 luks
+16.166 luks
 ===========
 
 This module provides support for the Linux Unified Key Setup (LUKS)
@@ -5727,7 +6027,7 @@ This module provides support for the Linux Unified Key Setup (LUKS)
 
 File: grub.info,  Node: luks2_module,  Next: lvm_module,  Prev: luks_module,  Up: Modules
 
-16.154 luks2
+16.167 luks2
 ============
 
 This module provides support for the Linux Unified Key Setup 2 (LUKS2)
@@ -5736,7 +6036,7 @@ disk encryption / decryption protocol.
 
 File: grub.info,  Node: lvm_module,  Next: lzopio_module,  Prev: luks2_module,  Up: Modules
 
-16.155 lvm
+16.168 lvm
 ==========
 
 This module provides support for reading Logical Volume Management
@@ -5747,7 +6047,7 @@ a LVM formatted disk as may be setup in Linux.
 
 File: grub.info,  Node: lzopio_module,  Next: macbless_module,  Prev: lvm_module,  Up: Modules
 
-16.156 lzopio
+16.169 lzopio
 =============
 
 This module provides support for decompressing LZO / LZOP compressed
@@ -5756,7 +6056,7 @@ files / archives.
 
 File: grub.info,  Node: macbless_module,  Next: macho_module,  Prev: lzopio_module,  Up: Modules
 
-16.157 macbless
+16.170 macbless
 ===============
 
 This module provides support for commands 'mactelbless' and
@@ -5767,7 +6067,7 @@ file run as the bootloader.
 
 File: grub.info,  Node: macho_module,  Next: mda_text_module,  Prev: macbless_module,  Up: Modules
 
-16.158 macho
+16.171 macho
 ============
 
 This module provides support for Mach Object (Mach-O) object /
@@ -5776,7 +6076,7 @@ executable files in GRUB often used in MacOS.
 
 File: grub.info,  Node: mda_text_module,  Next: mdraid09_module,  Prev: macho_module,  Up: Modules
 
-16.159 mda_text
+16.172 mda_text
 ===============
 
 This module provides support for the Monochrome Display Adapter (MDA)
@@ -5785,7 +6085,7 @@ terminal output device.  MDA is a predecessor to VGA.
 
 File: grub.info,  Node: mdraid09_module,  Next: mdraid09_be_module,  Prev: mda_text_module,  Up: Modules
 
-16.160 mdraid09
+16.173 mdraid09
 ===============
 
 This module provides support for handling Linux compatible "version 0.9"
@@ -5796,7 +6096,7 @@ format (*note mdraid1x_module:: for more information).
 
 File: grub.info,  Node: mdraid09_be_module,  Next: mdraid1x_module,  Prev: mdraid09_module,  Up: Modules
 
-16.161 mdraid09_be
+16.174 mdraid09_be
 ==================
 
 This module provides support for handling Linux compatible "version 0.9"
@@ -5807,7 +6107,7 @@ format (*note mdraid1x_module:: for more information).
 
 File: grub.info,  Node: mdraid1x_module,  Next: memdisk_module,  Prev: mdraid09_be_module,  Up: Modules
 
-16.162 mdraid1x
+16.175 mdraid1x
 ===============
 
 This module provides support for handling Linux compatible "version 1.x"
@@ -5817,7 +6117,7 @@ Linux at the time of writing.
 
 File: grub.info,  Node: memdisk_module,  Next: memrw_module,  Prev: mdraid1x_module,  Up: Modules
 
-16.163 memdisk
+16.176 memdisk
 ==============
 
 This module provides support for a memdisk device.  A memdisk is a
@@ -5826,7 +6126,7 @@ memory mapped emulated disk.
 
 File: grub.info,  Node: memrw_module,  Next: memtools_module,  Prev: memdisk_module,  Up: Modules
 
-16.164 memrw
+16.177 memrw
 ============
 
 This module provides support for commands 'read_byte', 'read_word',
@@ -5840,16 +6140,16 @@ allowed when lockdown is enforced (*note Lockdown::).
 
 File: grub.info,  Node: memtools_module,  Next: minicmd_module,  Prev: memrw_module,  Up: Modules
 
-16.165 memtools
+16.178 memtools
 ===============
 
 This module provides support for GRUB development / debugging commands
-'lsmem', 'lsfreemem', and 'stress_big_allocs'.
+'lsmem', 'lsfreemem', 'lsmemregions', and 'stress_big_allocs'.
 
 
 File: grub.info,  Node: minicmd_module,  Next: minix_module,  Prev: memtools_module,  Up: Modules
 
-16.166 minicmd
+16.179 minicmd
 ==============
 
 This module provides support for a subset of commands for GRUB rescue
@@ -5862,7 +6162,7 @@ Lockdown::).
 
 File: grub.info,  Node: minix_module,  Next: minix2_module,  Prev: minicmd_module,  Up: Modules
 
-16.167 minix
+16.180 minix
 ============
 
 This module provides support for the Minix filesystem, version 1.  Note:
@@ -5872,7 +6172,7 @@ information.
 
 File: grub.info,  Node: minix2_module,  Next: minix2_be_module,  Prev: minix_module,  Up: Modules
 
-16.168 minix2
+16.181 minix2
 =============
 
 This module provides support for the Minix filesystem, version 2.  Note:
@@ -5882,7 +6182,7 @@ information.
 
 File: grub.info,  Node: minix2_be_module,  Next: minix3_module,  Prev: minix2_module,  Up: Modules
 
-16.169 minix2_be
+16.182 minix2_be
 ================
 
 This module provides support for the Minix filesystem, version 2
@@ -5892,7 +6192,7 @@ Lockdown:: for more information.
 
 File: grub.info,  Node: minix3_module,  Next: minix3_be_module,  Prev: minix2_be_module,  Up: Modules
 
-16.170 minix3
+16.183 minix3
 =============
 
 This module provides support for the Minix filesystem, version 3.  Note:
@@ -5902,7 +6202,7 @@ information.
 
 File: grub.info,  Node: minix3_be_module,  Next: minix_be_module,  Prev: minix3_module,  Up: Modules
 
-16.171 minix3_be
+16.184 minix3_be
 ================
 
 This module provides support for the Minix filesystem, version 3
@@ -5912,7 +6212,7 @@ Lockdown:: for more information.
 
 File: grub.info,  Node: minix_be_module,  Next: mmap_module,  Prev: minix3_be_module,  Up: Modules
 
-16.172 minix_be
+16.185 minix_be
 ===============
 
 This module provides support for the Minix filesystem, version 1
@@ -5922,7 +6222,7 @@ Lockdown:: for more information.
 
 File: grub.info,  Node: mmap_module,  Next: morse_module,  Prev: minix_be_module,  Up: Modules
 
-16.173 mmap
+16.186 mmap
 ===========
 
 This module provides support for mapping or unmapping devices or files
@@ -5932,7 +6232,7 @@ and *note cutmem::.
 
 File: grub.info,  Node: morse_module,  Next: mpi_module,  Prev: mmap_module,  Up: Modules
 
-16.174 morse
+16.187 morse
 ============
 
 This module provides support for outputting terminal output via Morse
@@ -5941,7 +6241,7 @@ code to an audio speaker output.
 
 File: grub.info,  Node: mpi_module,  Next: msdospart_module,  Prev: morse_module,  Up: Modules
 
-16.175 mpi
+16.188 mpi
 ==========
 
 This module provides support for multi-precision-integers (MPIs) in
@@ -5951,7 +6251,7 @@ mathematics of large numbers.  This GRUB module is based on libgcrypt.
 
 File: grub.info,  Node: msdospart_module,  Next: mul_test_module,  Prev: mpi_module,  Up: Modules
 
-16.176 msdospart
+16.189 msdospart
 ================
 
 This module provides support for modifying MSDOS formatted disk
@@ -5960,7 +6260,7 @@ partitions through the separate 'parttool' command.
 
 File: grub.info,  Node: mul_test_module,  Next: multiboot_module,  Prev: msdospart_module,  Up: Modules
 
-16.177 mul_test
+16.190 mul_test
 ===============
 
 This module is intended for performing a functional test of the
@@ -5969,7 +6269,7 @@ multiplication operations in GRUB.
 
 File: grub.info,  Node: multiboot_module,  Next: multiboot2_module,  Prev: mul_test_module,  Up: Modules
 
-16.178 multiboot
+16.191 multiboot
 ================
 
 This module provides support for commands 'multiboot' and 'module' to
@@ -5980,7 +6280,7 @@ loading data formatted per the GNU Multiboot specification.
 
 File: grub.info,  Node: multiboot2_module,  Next: nand_module,  Prev: multiboot_module,  Up: Modules
 
-16.179 multiboot2
+16.192 multiboot2
 =================
 
 This module provides support for commands 'multiboot2' and 'module2' to
@@ -5990,7 +6290,7 @@ is for loading data formatted per the GNU Multiboot specification.
 
 File: grub.info,  Node: nand_module,  Next: nativedisk_module,  Prev: multiboot2_module,  Up: Modules
 
-16.180 nand
+16.193 nand
 ===========
 
 This module provides support for accessing an IEEE-1275 compliant NAND
@@ -5999,7 +6299,7 @@ disk from GRUB.
 
 File: grub.info,  Node: nativedisk_module,  Next: net_module,  Prev: nand_module,  Up: Modules
 
-16.181 nativedisk
+16.194 nativedisk
 =================
 
 This module provides support for the 'nativedisk' command.  *Note
@@ -6008,7 +6308,7 @@ nativedisk:: for more information.
 
 File: grub.info,  Node: net_module,  Next: newc_module,  Prev: nativedisk_module,  Up: Modules
 
-16.182 net
+16.195 net
 ==========
 
 This module provides support for networking protocols including ARP,
@@ -6049,7 +6349,7 @@ included for both IPv4 and IPv6.  This includes the following commands:
 
 File: grub.info,  Node: newc_module,  Next: nilfs2_module,  Prev: net_module,  Up: Modules
 
-16.183 newc
+16.196 newc
 ===========
 
 This module provides support for accessing a CPIO archive as a file
@@ -6070,7 +6370,7 @@ format which is handled by the module *note cpio_module::).
 
 File: grub.info,  Node: nilfs2_module,  Next: normal_module,  Prev: newc_module,  Up: Modules
 
-16.184 nilfs2
+16.197 nilfs2
 =============
 
 This module provides support for the New Implementation of Log
@@ -6080,7 +6380,7 @@ filesystem (nilfs2).  Note: This module is not allowed in lockdown mode,
 
 File: grub.info,  Node: normal_module,  Next: ntfs_module,  Prev: nilfs2_module,  Up: Modules
 
-16.185 normal
+16.198 normal
 =============
 
 This module provides support for the normal mode in GRUB. *Note normal::
@@ -6089,7 +6389,7 @@ for more information.
 
 File: grub.info,  Node: ntfs_module,  Next: ntfscomp_module,  Prev: normal_module,  Up: Modules
 
-16.186 ntfs
+16.199 ntfs
 ===========
 
 This module provides support for the New Technology File System (NTFS)
@@ -6099,7 +6399,7 @@ Lockdown:: for more information.
 
 File: grub.info,  Node: ntfscomp_module,  Next: ntldr_module,  Prev: ntfs_module,  Up: Modules
 
-16.187 ntfscomp
+16.200 ntfscomp
 ===============
 
 This module provides support for compression with the New Technology
@@ -6109,7 +6409,7 @@ mode, *note Lockdown:: for more information.
 
 File: grub.info,  Node: ntldr_module,  Next: odc_module,  Prev: ntfscomp_module,  Up: Modules
 
-16.188 ntldr
+16.201 ntldr
 ============
 
 This module provides support for the 'ntldr' command.  This is may be
@@ -6118,7 +6418,7 @@ used to boot a Windows boot loader such as NTLDR or BootMGR.
 
 File: grub.info,  Node: odc_module,  Next: offsetio_module,  Prev: ntldr_module,  Up: Modules
 
-16.189 odc
+16.202 odc
 ==========
 
 This module provides support for accessing a CPIO archive as a file
@@ -6132,7 +6432,7 @@ archive (pre-SVR4 or odc)"
 
 File: grub.info,  Node: offsetio_module,  Next: ofnet_module,  Prev: odc_module,  Up: Modules
 
-16.190 offsetio
+16.203 offsetio
 ===============
 
 This module provides support for reading from a file / archive at
@@ -6141,7 +6441,7 @@ specified offsets in GRUB.
 
 File: grub.info,  Node: ofnet_module,  Next: ohci_module,  Prev: offsetio_module,  Up: Modules
 
-16.191 ofnet
+16.204 ofnet
 ============
 
 This module provides support for the Open Firmware (IEEE-1275) network
@@ -6150,7 +6450,7 @@ device support in GRUB.
 
 File: grub.info,  Node: ohci_module,  Next: part_acorn_module,  Prev: ofnet_module,  Up: Modules
 
-16.192 ohci
+16.205 ohci
 ===========
 
 This module provides support for the Open Host Controller Interface
@@ -6159,7 +6459,7 @@ This module provides support for the Open Host Controller Interface
 
 File: grub.info,  Node: part_acorn_module,  Next: part_amiga_module,  Prev: ohci_module,  Up: Modules
 
-16.193 part_acorn
+16.206 part_acorn
 =================
 
 This module provides support for reading from disks partitioned with the
@@ -6168,7 +6468,7 @@ Acorn Disc Filing System (ADFS) used on RiscOS.
 
 File: grub.info,  Node: part_amiga_module,  Next: part_apple_module,  Prev: part_acorn_module,  Up: Modules
 
-16.194 part_amiga
+16.207 part_amiga
 =================
 
 This module provides support for reading from disks partitioned with the
@@ -6177,7 +6477,7 @@ Amiga partition table.
 
 File: grub.info,  Node: part_apple_module,  Next: part_bsd_module,  Prev: part_amiga_module,  Up: Modules
 
-16.195 part_apple
+16.208 part_apple
 =================
 
 This module provides support for reading from disks partitioned with the
@@ -6186,7 +6486,7 @@ Macintosh partition table.
 
 File: grub.info,  Node: part_bsd_module,  Next: part_dfly_module,  Prev: part_apple_module,  Up: Modules
 
-16.196 part_bsd
+16.209 part_bsd
 ===============
 
 This module provides support for reading from disks partitioned with BSD
@@ -6195,7 +6495,7 @@ style partition tables.
 
 File: grub.info,  Node: part_dfly_module,  Next: part_dvh_module,  Prev: part_bsd_module,  Up: Modules
 
-16.197 part_dfly
+16.210 part_dfly
 ================
 
 This module provides support for reading from disks partitioned with the
@@ -6204,7 +6504,7 @@ DragonFly BSD partition table.
 
 File: grub.info,  Node: part_dvh_module,  Next: part_gpt_module,  Prev: part_dfly_module,  Up: Modules
 
-16.198 part_dvh
+16.211 part_dvh
 ===============
 
 This module provides support for reading from disks partitioned with the
@@ -6213,7 +6513,7 @@ SGI Disk Volume Header partition table.
 
 File: grub.info,  Node: part_gpt_module,  Next: part_msdos_module,  Prev: part_dvh_module,  Up: Modules
 
-16.199 part_gpt
+16.212 part_gpt
 ===============
 
 This module provides support for reading from disks partitioned with the
@@ -6222,7 +6522,7 @@ GUID Partition Tables (GPT) partition table.
 
 File: grub.info,  Node: part_msdos_module,  Next: part_plan_module,  Prev: part_gpt_module,  Up: Modules
 
-16.200 part_msdos
+16.213 part_msdos
 =================
 
 This module provides support for reading from disks partitioned with the
@@ -6231,7 +6531,7 @@ MSDOS (Master Boot Record / MBR) style partition tables.
 
 File: grub.info,  Node: part_plan_module,  Next: part_sun_module,  Prev: part_msdos_module,  Up: Modules
 
-16.201 part_plan
+16.214 part_plan
 ================
 
 This module provides support for reading from disk partitioned with the
@@ -6240,7 +6540,7 @@ Plan9 style partition table.
 
 File: grub.info,  Node: part_sun_module,  Next: part_sunpc_module,  Prev: part_plan_module,  Up: Modules
 
-16.202 part_sun
+16.215 part_sun
 ===============
 
 This module provides support for reading from disk partitioned with the
@@ -6249,7 +6549,7 @@ Sun style partition table.
 
 File: grub.info,  Node: part_sunpc_module,  Next: parttool_module,  Prev: part_sun_module,  Up: Modules
 
-16.203 part_sunpc
+16.216 part_sunpc
 =================
 
 This module provides support for reading from disk partitioned with the
@@ -6258,7 +6558,7 @@ Sun PC style partition table.
 
 File: grub.info,  Node: parttool_module,  Next: password_module,  Prev: part_sunpc_module,  Up: Modules
 
-16.204 parttool
+16.217 parttool
 ===============
 
 This module provides support for the 'parttool' command.  *Note
@@ -6267,7 +6567,7 @@ parttool:: for more information.
 
 File: grub.info,  Node: password_module,  Next: password_pbkdf2_module,  Prev: parttool_module,  Up: Modules
 
-16.205 password
+16.218 password
 ===============
 
 This module provides support for the 'password' command.  Please note
@@ -6278,7 +6578,7 @@ for more information.
 
 File: grub.info,  Node: password_pbkdf2_module,  Next: pata_module,  Prev: password_module,  Up: Modules
 
-16.206 password_pbkdf2
+16.219 password_pbkdf2
 ======================
 
 This module provides support for the 'password_pbkdf2' command.  *Note
@@ -6287,7 +6587,7 @@ password_pbkdf2:: for more information.
 
 File: grub.info,  Node: pata_module,  Next: pbkdf2_module,  Prev: password_pbkdf2_module,  Up: Modules
 
-16.207 pata
+16.220 pata
 ===========
 
 This module provides support for Parallel ATA (PATA) disk device
@@ -6296,7 +6596,7 @@ interfaces.
 
 File: grub.info,  Node: pbkdf2_module,  Next: pbkdf2_test_module,  Prev: pata_module,  Up: Modules
 
-16.208 pbkdf2
+16.221 pbkdf2
 =============
 
 This module provides support for the Password-Based Key Derivation
@@ -6305,7 +6605,7 @@ Function 2 (PBKDF2) / PKCS#5 PBKDF2 as per RFC 2898.
 
 File: grub.info,  Node: pbkdf2_test_module,  Next: pci_module,  Prev: pbkdf2_module,  Up: Modules
 
-16.209 pbkdf2_test
+16.222 pbkdf2_test
 ==================
 
 This module is intended for performing a functional test of the PBKDF2
@@ -6314,7 +6614,7 @@ operation in GRUB.
 
 File: grub.info,  Node: pci_module,  Next: pcidump_module,  Prev: pbkdf2_test_module,  Up: Modules
 
-16.210 pci
+16.223 pci
 ==========
 
 This module provides support for generic Peripheral Component
@@ -6323,7 +6623,7 @@ Interconnect (PCI) bus in GRUB.
 
 File: grub.info,  Node: pcidump_module,  Next: pgp_module,  Prev: pci_module,  Up: Modules
 
-16.211 pcidump
+16.224 pcidump
 ==============
 
 This module provides support for the 'pcidump' command in GRUB to dump
@@ -6333,7 +6633,7 @@ the PCI configuration registers in hexadecimal of a specified PCI device
 
 File: grub.info,  Node: pgp_module,  Next: plainmount_module,  Prev: pcidump_module,  Up: Modules
 
-16.212 pgp
+16.225 pgp
 ==========
 
 This module provides support for the commands: 'verify_detached',
@@ -6346,7 +6646,7 @@ variable 'check_signatures'.  *Note verify_detached::, *note trust::,
 
 File: grub.info,  Node: plainmount_module,  Next: plan9_module,  Prev: pgp_module,  Up: Modules
 
-16.213 plainmount
+16.226 plainmount
 =================
 
 This module provides support for accessing / mounting partitions
@@ -6356,7 +6656,7 @@ for more information.
 
 File: grub.info,  Node: plan9_module,  Next: play_module,  Prev: plainmount_module,  Up: Modules
 
-16.214 plan9
+16.227 plan9
 ============
 
 This module provides support for the 'plan9' command to load a Plan9
@@ -6365,7 +6665,7 @@ kernel.
 
 File: grub.info,  Node: play_module,  Next: png_module,  Prev: plan9_module,  Up: Modules
 
-16.215 play
+16.228 play
 ===========
 
 This module provides support for the 'play' command to play a tune
@@ -6374,7 +6674,7 @@ through the PC speaker.  *Note play:: for more information.
 
 File: grub.info,  Node: png_module,  Next: priority_queue_module,  Prev: play_module,  Up: Modules
 
-16.216 png
+16.229 png
 ==========
 
 This module provides support for reading Portable Network Graphics (PNG)
@@ -6383,7 +6683,7 @@ image files in GRUB.
 
 File: grub.info,  Node: priority_queue_module,  Next: probe_module,  Prev: png_module,  Up: Modules
 
-16.217 priority_queue
+16.230 priority_queue
 =====================
 
 This module provides support for a priority queue function within GRUB
@@ -6392,7 +6692,7 @@ such as to support networking functions.
 
 File: grub.info,  Node: probe_module,  Next: procfs_module,  Prev: priority_queue_module,  Up: Modules
 
-16.218 probe
+16.231 probe
 ============
 
 This module provides support for the 'probe' command to retrieve device
@@ -6401,25 +6701,34 @@ information.  *Note probe:: for more information.
 
 File: grub.info,  Node: procfs_module,  Next: progress_module,  Prev: probe_module,  Up: Modules
 
-16.219 procfs
+16.232 procfs
 =============
 
 This module provides support for a Proc File System to provide a file
 system like interface to some GRUB internal data.
 
 
-File: grub.info,  Node: progress_module,  Next: pxe_module,  Prev: procfs_module,  Up: Modules
+File: grub.info,  Node: progress_module,  Next: pubkey_module,  Prev: procfs_module,  Up: Modules
 
-16.220 progress
+16.233 progress
 ===============
 
 This module provides support for showing file loading progress to the
 terminal.
 
 
-File: grub.info,  Node: pxe_module,  Next: pxechain_module,  Prev: progress_module,  Up: Modules
+File: grub.info,  Node: pubkey_module,  Next: pxe_module,  Prev: progress_module,  Up: Modules
 
-16.221 pxe
+16.234 pubkey
+=============
+
+This module provides supporting functions for using RSA and DSA public
+keys.  This GRUB module is based on libgcrypt.
+
+
+File: grub.info,  Node: pxe_module,  Next: pxechain_module,  Prev: pubkey_module,  Up: Modules
+
+16.235 pxe
 ==========
 
 This module provides support for Preboot Execution Environment (PXE)
@@ -6428,7 +6737,7 @@ network boot services as a file system driver for other GRUB modules.
 
 File: grub.info,  Node: pxechain_module,  Next: raid5rec_module,  Prev: pxe_module,  Up: Modules
 
-16.222 pxechain
+16.236 pxechain
 ===============
 
 This module provides support for the 'pxechainloader' command to load
@@ -6437,7 +6746,7 @@ another bootloader by PXE.
 
 File: grub.info,  Node: raid5rec_module,  Next: raid6rec_module,  Prev: pxechain_module,  Up: Modules
 
-16.223 raid5rec
+16.237 raid5rec
 ===============
 
 This module provides support for recovering from faulty RAID4/5 disk
@@ -6446,7 +6755,7 @@ arrays
 
 File: grub.info,  Node: raid6rec_module,  Next: random_module,  Prev: raid5rec_module,  Up: Modules
 
-16.224 raid6rec
+16.238 raid6rec
 ===============
 
 This module provides support for recovering from faulty RAID6 disk
@@ -6455,7 +6764,7 @@ arrays.
 
 File: grub.info,  Node: random_module,  Next: rdmsr_module,  Prev: raid6rec_module,  Up: Modules
 
-16.225 random
+16.239 random
 =============
 
 This module provides support for library functions to get random data
@@ -6465,7 +6774,7 @@ via the hardware ACPI Power Management Timer and the TSC time source
 
 File: grub.info,  Node: rdmsr_module,  Next: read_module,  Prev: random_module,  Up: Modules
 
-16.226 rdmsr
+16.240 rdmsr
 ============
 
 This module provides support for the 'rdmsr' command to read CPU Model
@@ -6474,7 +6783,7 @@ Specific Registers.  *Note rdmsr:: for more information.
 
 File: grub.info,  Node: read_module,  Next: reboot_module,  Prev: rdmsr_module,  Up: Modules
 
-16.227 read
+16.241 read
 ===========
 
 This module provides support for the 'read' command for getting user
@@ -6483,7 +6792,7 @@ input.  *Note read:: for more information.
 
 File: grub.info,  Node: reboot_module,  Next: regexp_module,  Prev: read_module,  Up: Modules
 
-16.228 reboot
+16.242 reboot
 =============
 
 This module provides support for the 'reboot' command to reboot the
@@ -6492,7 +6801,7 @@ computer.  *Note reboot:: for more information.
 
 File: grub.info,  Node: regexp_module,  Next: reiserfs_module,  Prev: reboot_module,  Up: Modules
 
-16.229 regexp
+16.243 regexp
 =============
 
 This module provides support for the 'regexp' command to check if a
@@ -6503,7 +6812,7 @@ information.
 
 File: grub.info,  Node: reiserfs_module,  Next: relocator_module,  Prev: regexp_module,  Up: Modules
 
-16.230 reiserfs
+16.244 reiserfs
 ===============
 
 This module provides support for the ReiserFS File System in GRUB. Note:
@@ -6513,7 +6822,7 @@ information.
 
 File: grub.info,  Node: relocator_module,  Next: romfs_module,  Prev: reiserfs_module,  Up: Modules
 
-16.231 relocator
+16.245 relocator
 ================
 
 This module provides support for relocating the image / executable being
@@ -6521,9 +6830,9 @@ loaded to the expected memory location(s) and jumping to (invoking) the
 executable.
 
 
-File: grub.info,  Node: romfs_module,  Next: scsi_module,  Prev: relocator_module,  Up: Modules
+File: grub.info,  Node: romfs_module,  Next: rsa_sexp_test_module,  Prev: relocator_module,  Up: Modules
 
-16.232 romfs
+16.246 romfs
 ============
 
 This module provides support for the Read-Only Memory File System
@@ -6531,9 +6840,17 @@ This module provides support for the Read-Only Memory File System
 Lockdown:: for more information.
 
 
-File: grub.info,  Node: scsi_module,  Next: sdl_module,  Prev: romfs_module,  Up: Modules
+File: grub.info,  Node: rsa_sexp_test_module,  Next: scsi_module,  Prev: romfs_module,  Up: Modules
 
-16.233 scsi
+16.247 rsa_sexp_test
+====================
+
+This module provides a test of the libgcrypt RSA functionality in GRUB.
+
+
+File: grub.info,  Node: scsi_module,  Next: sdl_module,  Prev: rsa_sexp_test_module,  Up: Modules
+
+16.248 scsi
 ===========
 
 This module provides support for the Small Computer System Interface
@@ -6544,7 +6861,7 @@ SCSI" (UAS).
 
 File: grub.info,  Node: sdl_module,  Next: search_module,  Prev: scsi_module,  Up: Modules
 
-16.234 sdl
+16.249 sdl
 ==========
 
 This module provides support for Simple DirectMedia Layer (SDL) video /
@@ -6556,7 +6873,7 @@ compilation target environment, SDL2 will be used instead of SDL1.
 
 File: grub.info,  Node: search_module,  Next: search_fs_file_module,  Prev: sdl_module,  Up: Modules
 
-16.235 search
+16.250 search
 =============
 
 This module provides support for the 'search' command to search devices
@@ -6566,7 +6883,7 @@ information.
 
 File: grub.info,  Node: search_fs_file_module,  Next: search_fs_uuid_module,  Prev: search_module,  Up: Modules
 
-16.236 search_fs_file
+16.251 search_fs_file
 =====================
 
 This module provides support for the 'search.file' command which is an
@@ -6576,7 +6893,7 @@ information.
 
 File: grub.info,  Node: search_fs_uuid_module,  Next: search_label_module,  Prev: search_fs_file_module,  Up: Modules
 
-16.237 search_fs_uuid
+16.252 search_fs_uuid
 =====================
 
 This module provides support for the 'search.fs_uuid' command which is
@@ -6586,7 +6903,7 @@ more information.
 
 File: grub.info,  Node: search_label_module,  Next: sendkey_module,  Prev: search_fs_uuid_module,  Up: Modules
 
-16.238 search_label
+16.253 search_label
 ===================
 
 This module provides support for the 'search.fs_label' command which is
@@ -6596,7 +6913,7 @@ more information.
 
 File: grub.info,  Node: sendkey_module,  Next: serial_module,  Prev: search_label_module,  Up: Modules
 
-16.239 sendkey
+16.254 sendkey
 ==============
 
 This module provides support for the 'sendkey' command to send emulated
@@ -6605,7 +6922,7 @@ keystrokes.  *Note sendkey:: for more information.
 
 File: grub.info,  Node: serial_module,  Next: setjmp_module,  Prev: sendkey_module,  Up: Modules
 
-16.240 serial
+16.255 serial
 =============
 
 This module provides support for the 'serial' command and associated
@@ -6615,7 +6932,7 @@ driver support for communication over a serial interface from GRUB.
 
 File: grub.info,  Node: setjmp_module,  Next: setjmp_test_module,  Prev: serial_module,  Up: Modules
 
-16.241 setjmp
+16.256 setjmp
 =============
 
 This module provides support for the 'setjmp' and 'longjmp' functions
@@ -6624,7 +6941,7 @@ used within GRUB.
 
 File: grub.info,  Node: setjmp_test_module,  Next: setpci_module,  Prev: setjmp_module,  Up: Modules
 
-16.242 setjmp_test
+16.257 setjmp_test
 ==================
 
 This module is intended for performing a functional test of the 'setjmp'
@@ -6633,7 +6950,7 @@ and 'longjmp' functions in GRUB.
 
 File: grub.info,  Node: setpci_module,  Next: sfs_module,  Prev: setjmp_test_module,  Up: Modules
 
-16.243 setpci
+16.258 setpci
 =============
 
 This module provides support for the 'setpci' command to get / set
@@ -6642,7 +6959,7 @@ values from / to specified PCI / PCIe devices.
 
 File: grub.info,  Node: sfs_module,  Next: shift_test_module,  Prev: setpci_module,  Up: Modules
 
-16.244 sfs
+16.259 sfs
 ==========
 
 This module provides support for the Amiga Smart File System (SFS) in
@@ -6652,7 +6969,7 @@ Lockdown:: for more information.
 
 File: grub.info,  Node: shift_test_module,  Next: signature_test_module,  Prev: sfs_module,  Up: Modules
 
-16.245 shift_test
+16.260 shift_test
 =================
 
 This module is intended for performing a functional test of the bit-wise
@@ -6661,7 +6978,7 @@ shift operations in GRUB.
 
 File: grub.info,  Node: signature_test_module,  Next: sleep_module,  Prev: shift_test_module,  Up: Modules
 
-16.246 signature_test
+16.261 signature_test
 =====================
 
 This module is intended for performing a functional test of the digital
@@ -6670,7 +6987,7 @@ signature verification functions in GRUB.
 
 File: grub.info,  Node: sleep_module,  Next: sleep_test_module,  Prev: signature_test_module,  Up: Modules
 
-16.247 sleep
+16.262 sleep
 ============
 
 This module provides support for the 'sleep' command to wait a specified
@@ -6679,7 +6996,7 @@ number of seconds in GRUB. *Note sleep:: for more information.
 
 File: grub.info,  Node: sleep_test_module,  Next: smbios_module,  Prev: sleep_module,  Up: Modules
 
-16.248 sleep_test
+16.263 sleep_test
 =================
 
 This module is intended for performing a functional test of the sleep
@@ -6688,7 +7005,7 @@ function in GRUB.
 
 File: grub.info,  Node: smbios_module,  Next: spkmodem_module,  Prev: sleep_test_module,  Up: Modules
 
-16.249 smbios
+16.264 smbios
 =============
 
 This module provides support for the 'smbios' command to retrieve SMBIOS
@@ -6697,7 +7014,7 @@ information in GRUB. *Note smbios:: for more information.
 
 File: grub.info,  Node: spkmodem_module,  Next: squash4_module,  Prev: smbios_module,  Up: Modules
 
-16.250 spkmodem
+16.265 spkmodem
 ===============
 
 This module provides support for outputting GRUB console information
@@ -6708,7 +7025,7 @@ this will slow down GRUB's performance.
 
 File: grub.info,  Node: squash4_module,  Next: strtoull_test_module,  Prev: spkmodem_module,  Up: Modules
 
-16.251 squash4
+16.266 squash4
 ==============
 
 This module provides support for the SquashFS compressed read-only file
@@ -6717,7 +7034,7 @@ system in GRUB.
 
 File: grub.info,  Node: strtoull_test_module,  Next: suspend_module,  Prev: squash4_module,  Up: Modules
 
-16.252 strtoull_test
+16.267 strtoull_test
 ====================
 
 This module is intended for performing a functional test of the strtoull
@@ -6726,7 +7043,7 @@ function in GRUB.
 
 File: grub.info,  Node: suspend_module,  Next: syslinuxcfg_module,  Prev: strtoull_test_module,  Up: Modules
 
-16.253 suspend
+16.268 suspend
 ==============
 
 This module provides support for the 'suspend' command in GRUB to return
@@ -6735,7 +7052,7 @@ to IEEE1275 prompt on "Open Firmware" systems.
 
 File: grub.info,  Node: syslinuxcfg_module,  Next: tar_module,  Prev: suspend_module,  Up: Modules
 
-16.254 syslinuxcfg
+16.269 syslinuxcfg
 ==================
 
 This module provides support for commands 'syslinux_source',
@@ -6748,7 +7065,7 @@ be used to execute the Syslinux loader from GRUB.
 
 File: grub.info,  Node: tar_module,  Next: terminal_module,  Prev: syslinuxcfg_module,  Up: Modules
 
-16.255 tar
+16.270 tar
 ==========
 
 This module provides support for the GNU Tar and POSIX Tar file archives
@@ -6757,7 +7074,7 @@ as a file system in GRUB.
 
 File: grub.info,  Node: terminal_module,  Next: terminfo_module,  Prev: tar_module,  Up: Modules
 
-16.256 terminal
+16.271 terminal
 ===============
 
 This module provides support for the commands 'terminal_input' and
@@ -6767,7 +7084,7 @@ terminal_output:: for more information.
 
 File: grub.info,  Node: terminfo_module,  Next: test_module,  Prev: terminal_module,  Up: Modules
 
-16.257 terminfo
+16.272 terminfo
 ===============
 
 This module provides support for the 'terminfo' command in GRUB to set
@@ -6777,7 +7094,7 @@ information.
 
 File: grub.info,  Node: test_module,  Next: test_blockarg_module,  Prev: terminfo_module,  Up: Modules
 
-16.258 test
+16.273 test
 ===========
 
 This module provides support for the commands 'test' and '['.  These
@@ -6787,7 +7104,7 @@ more information.
 
 File: grub.info,  Node: test_blockarg_module,  Next: testload_module,  Prev: test_module,  Up: Modules
 
-16.259 test_blockarg
+16.274 test_blockarg
 ====================
 
 This module is intended for performing a functional test of the "block"
@@ -6797,7 +7114,7 @@ command argument function in GRUB internal functions via a test command
 
 File: grub.info,  Node: testload_module,  Next: testspeed_module,  Prev: test_blockarg_module,  Up: Modules
 
-16.260 testload
+16.275 testload
 ===============
 
 This module is intended for performing a functional test of some file
@@ -6807,7 +7124,7 @@ reading / seeking functions in GRUB internals via a test command
 
 File: grub.info,  Node: testspeed_module,  Next: tftp_module,  Prev: testload_module,  Up: Modules
 
-16.261 testspeed
+16.276 testspeed
 ================
 
 This module provides support for the 'testspeed' command to test and
@@ -6816,7 +7133,7 @@ print file read speed of a specified file.
 
 File: grub.info,  Node: tftp_module,  Next: tga_module,  Prev: testspeed_module,  Up: Modules
 
-16.262 tftp
+16.277 tftp
 ===========
 
 This module provides support for the Trivial File Transfer Protocol
@@ -6826,7 +7143,7 @@ along with PXE for network booting for example.
 
 File: grub.info,  Node: tga_module,  Next: time_module,  Prev: tftp_module,  Up: Modules
 
-16.263 tga
+16.278 tga
 ==========
 
 This module provides support for reading Truevision Graphics Adapter
@@ -6835,7 +7152,7 @@ This module provides support for reading Truevision Graphics Adapter
 
 File: grub.info,  Node: time_module,  Next: tpm_module,  Prev: tga_module,  Up: Modules
 
-16.264 time
+16.279 time
 ===========
 
 This module provides support for the 'time' command to measure the time
@@ -6844,7 +7161,7 @@ taken by a given command and output it to the terminal.
 
 File: grub.info,  Node: tpm_module,  Next: tr_module,  Prev: time_module,  Up: Modules
 
-16.265 tpm
+16.280 tpm
 ==========
 
 This module provides support for interacting with a Trusted Platform
@@ -6854,7 +7171,7 @@ for more information.
 
 File: grub.info,  Node: tr_module,  Next: trig_module,  Prev: tpm_module,  Up: Modules
 
-16.266 tr
+16.281 tr
 =========
 
 This module provides support for the 'tr' command in GRUB. This can be
@@ -6865,7 +7182,7 @@ lower-case and visa-versa.
 
 File: grub.info,  Node: trig_module,  Next: true_module,  Prev: tr_module,  Up: Modules
 
-16.267 trig
+16.282 trig
 ===========
 
 This module provides support for internal trig functions 'grub_cos' and
@@ -6875,7 +7192,7 @@ functions are used by the gfxmenu circular progress bar.
 
 File: grub.info,  Node: true_module,  Next: truecrypt_module,  Prev: trig_module,  Up: Modules
 
-16.268 true
+16.283 true
 ===========
 
 This module provides support for the commands 'true' and 'false'.  *Note
@@ -6884,7 +7201,7 @@ true:: and *note false:: for more information.
 
 File: grub.info,  Node: truecrypt_module,  Next: ubootnet_module,  Prev: true_module,  Up: Modules
 
-16.269 truecrypt
+16.284 truecrypt
 ================
 
 This module provides support for the 'truecrypt' command.  This can be
@@ -6893,7 +7210,7 @@ used to load a Truecrypt ISO image.
 
 File: grub.info,  Node: ubootnet_module,  Next: udf_module,  Prev: truecrypt_module,  Up: Modules
 
-16.270 ubootnet
+16.285 ubootnet
 ===============
 
 This module provides support for configuring network interfaces in GRUB
@@ -6902,7 +7219,7 @@ using information provided by a U-Boot bootloader.
 
 File: grub.info,  Node: udf_module,  Next: ufs1_module,  Prev: ubootnet_module,  Up: Modules
 
-16.271 udf
+16.286 udf
 ==========
 
 This module provides support for the Universal Disk Format (UDF) used on
@@ -6912,7 +7229,7 @@ mode, *note Lockdown:: for more information.
 
 File: grub.info,  Node: ufs1_module,  Next: ufs1_be_module,  Prev: udf_module,  Up: Modules
 
-16.272 ufs1
+16.287 ufs1
 ===========
 
 This module provides support for the Unix File System version 1 in GRUB.
@@ -6922,7 +7239,7 @@ more information.
 
 File: grub.info,  Node: ufs1_be_module,  Next: ufs2_module,  Prev: ufs1_module,  Up: Modules
 
-16.273 ufs1_be
+16.288 ufs1_be
 ==============
 
 This module provides support for the Unix File System version 1
@@ -6932,7 +7249,7 @@ This module provides support for the Unix File System version 1
 
 File: grub.info,  Node: ufs2_module,  Next: uhci_module,  Prev: ufs1_be_module,  Up: Modules
 
-16.274 ufs2
+16.289 ufs2
 ===========
 
 This module provides support for the Unix File System version 2 in GRUB.
@@ -6942,7 +7259,7 @@ more information.
 
 File: grub.info,  Node: uhci_module,  Next: usb_module,  Prev: ufs2_module,  Up: Modules
 
-16.275 uhci
+16.290 uhci
 ===========
 
 This module provides support for the Universal Host Controller Interface
@@ -6951,7 +7268,7 @@ This module provides support for the Universal Host Controller Interface
 
 File: grub.info,  Node: usb_module,  Next: usb_keyboard_module,  Prev: uhci_module,  Up: Modules
 
-16.276 usb
+16.291 usb
 ==========
 
 This module provides support for USB interfaces, USB hubs, and USB
@@ -6960,7 +7277,7 @@ transfers in GRUB.
 
 File: grub.info,  Node: usb_keyboard_module,  Next: usbms_module,  Prev: usb_module,  Up: Modules
 
-16.277 usb_keyboard
+16.292 usb_keyboard
 ===================
 
 This module provides support for a USB keyboard in GRUB.
@@ -6968,7 +7285,7 @@ This module provides support for a USB keyboard in GRUB.
 
 File: grub.info,  Node: usbms_module,  Next: usbserial_common_module,  Prev: usb_keyboard_module,  Up: Modules
 
-16.278 usbms
+16.293 usbms
 ============
 
 This module provides support for USB Mass Storage devices in GRUB.
@@ -6976,7 +7293,7 @@ This module provides support for USB Mass Storage devices in GRUB.
 
 File: grub.info,  Node: usbserial_common_module,  Next: usbserial_ftdi_module,  Prev: usbms_module,  Up: Modules
 
-16.279 usbserial_common
+16.294 usbserial_common
 =======================
 
 This module provides support for common operations needed to support USB
@@ -6986,7 +7303,7 @@ serial adapter defined in another module).
 
 File: grub.info,  Node: usbserial_ftdi_module,  Next: usbserial_pl2303_module,  Prev: usbserial_common_module,  Up: Modules
 
-16.280 usbserial_ftdi
+16.295 usbserial_ftdi
 =====================
 
 This module provides support for USB to serial adapters with vendor ID
@@ -6995,7 +7312,7 @@ This module provides support for USB to serial adapters with vendor ID
 
 File: grub.info,  Node: usbserial_pl2303_module,  Next: usbserial_usbdebug_module,  Prev: usbserial_ftdi_module,  Up: Modules
 
-16.281 usbserial_pl2303
+16.296 usbserial_pl2303
 =======================
 
 This module provides support for USB to serial adapters with vendor ID
@@ -7004,7 +7321,7 @@ This module provides support for USB to serial adapters with vendor ID
 
 File: grub.info,  Node: usbserial_usbdebug_module,  Next: usbtest_module,  Prev: usbserial_pl2303_module,  Up: Modules
 
-16.282 usbserial_usbdebug
+16.297 usbserial_usbdebug
 =========================
 
 This module provides support for debugging GRUB via a "USB 2.0 Debug
@@ -7016,7 +7333,7 @@ gdb_module::).
 
 File: grub.info,  Node: usbtest_module,  Next: vbe_module,  Prev: usbserial_usbdebug_module,  Up: Modules
 
-16.283 usbtest
+16.298 usbtest
 ==============
 
 This module provides support for the 'usb' command in GRUB to test USB
@@ -7026,7 +7343,7 @@ printing information for each to the terminal.
 
 File: grub.info,  Node: vbe_module,  Next: verifiers_module,  Prev: usbtest_module,  Up: Modules
 
-16.284 vbe
+16.299 vbe
 ==========
 
 This module provides support for the VESA BIOS Extension (VBE) Video
@@ -7035,7 +7352,7 @@ Driver in GRUB.
 
 File: grub.info,  Node: verifiers_module,  Next: vga_module,  Prev: vbe_module,  Up: Modules
 
-16.285 verifiers
+16.300 verifiers
 ================
 
 This module is a built-in kernel module to provide a framework for GRUB
@@ -7044,7 +7361,7 @@ file verifiers and string verifiers.
 
 File: grub.info,  Node: vga_module,  Next: vga_text_module,  Prev: verifiers_module,  Up: Modules
 
-16.286 vga
+16.301 vga
 ==========
 
 This module provides support for the Video Graphics Array (VGA) Video
@@ -7053,7 +7370,7 @@ Driver in GRUB.
 
 File: grub.info,  Node: vga_text_module,  Next: video_module,  Prev: vga_module,  Up: Modules
 
-16.287 vga_text
+16.302 vga_text
 ===============
 
 This module provides support for the Video Graphics Array (VGA) terminal
@@ -7062,7 +7379,7 @@ output device.
 
 File: grub.info,  Node: video_module,  Next: video_bochs_module,  Prev: vga_text_module,  Up: Modules
 
-16.288 video
+16.303 video
 ============
 
 This module provides support for video output support functions within
@@ -7071,7 +7388,7 @@ GRUB.
 
 File: grub.info,  Node: video_bochs_module,  Next: video_cirrus_module,  Prev: video_module,  Up: Modules
 
-16.289 video_bochs
+16.304 video_bochs
 ==================
 
 This module provides support for the Bochs PCI Video Driver (also known
@@ -7080,7 +7397,7 @@ as Bochs Graphics Adapter / BGA) in GRUB.
 
 File: grub.info,  Node: video_cirrus_module,  Next: video_colors_module,  Prev: video_bochs_module,  Up: Modules
 
-16.290 video_cirrus
+16.305 video_cirrus
 ===================
 
 This module provides support for the Cirrus CLGD 5446 PCI Video Driver
@@ -7089,7 +7406,7 @@ This module provides support for the Cirrus CLGD 5446 PCI Video Driver
 
 File: grub.info,  Node: video_colors_module,  Next: video_fb_module,  Prev: video_cirrus_module,  Up: Modules
 
-16.291 video_colors
+16.306 video_colors
 ===================
 
 This module provides support for interpreting named colors and parsing
@@ -7098,7 +7415,7 @@ RBG hexadecimal values.
 
 File: grub.info,  Node: video_fb_module,  Next: videoinfo_module,  Prev: video_colors_module,  Up: Modules
 
-16.292 video_fb
+16.307 video_fb
 ===============
 
 This module provides support for video frame buffer (FB) support in
@@ -7107,7 +7424,7 @@ GRUB.
 
 File: grub.info,  Node: videoinfo_module,  Next: videotest_module,  Prev: video_fb_module,  Up: Modules
 
-16.293 videoinfo
+16.308 videoinfo
 ================
 
 This module provides support for the 'videoinfo' command and (depending
@@ -7117,7 +7434,7 @@ information.
 
 File: grub.info,  Node: videotest_module,  Next: videotest_checksum_module,  Prev: videoinfo_module,  Up: Modules
 
-16.294 videotest
+16.309 videotest
 ================
 
 This module provides support for the 'videotest' command and (depending
@@ -7127,7 +7444,7 @@ specified width and height.
 
 File: grub.info,  Node: videotest_checksum_module,  Next: wrmsr_module,  Prev: videotest_module,  Up: Modules
 
-16.295 videotest_checksum
+16.310 videotest_checksum
 =========================
 
 This module is intended for performing a functional test of the video
@@ -7136,7 +7453,7 @@ functions in GRUB by displaying a test image and capturing a checksum.
 
 File: grub.info,  Node: wrmsr_module,  Next: xen_boot_module,  Prev: videotest_checksum_module,  Up: Modules
 
-16.296 wrmsr
+16.311 wrmsr
 ============
 
 This module provides support for the 'wrmsr' command to write to CPU
@@ -7145,7 +7462,7 @@ model-specific registers.  *Note wrmsr:: for more information.
 
 File: grub.info,  Node: xen_boot_module,  Next: xfs_module,  Prev: wrmsr_module,  Up: Modules
 
-16.297 xen_boot
+16.312 xen_boot
 ===============
 
 This module provides support for the commands 'xen_hypervisor' and
@@ -7154,7 +7471,7 @@ This module provides support for the commands 'xen_hypervisor' and
 
 File: grub.info,  Node: xfs_module,  Next: xnu_module,  Prev: xen_boot_module,  Up: Modules
 
-16.298 xfs
+16.313 xfs
 ==========
 
 This module provides support for the XFS file system in GRUB.
@@ -7162,7 +7479,7 @@ This module provides support for the XFS file system in GRUB.
 
 File: grub.info,  Node: xnu_module,  Next: xnu_uuid_module,  Prev: xfs_module,  Up: Modules
 
-16.299 xnu
+16.314 xnu
 ==========
 
 This module provides support for the commands: 'xnu_devprop_load',
@@ -7174,7 +7491,7 @@ machine).  These commands support loading and interacting with a XNU
 
 File: grub.info,  Node: xnu_uuid_module,  Next: xnu_uuid_test_module,  Prev: xnu_module,  Up: Modules
 
-16.300 xnu_uuid
+16.315 xnu_uuid
 ===============
 
 This module provides support for the 'xnu_uuid' command to transform a
@@ -7183,7 +7500,7 @@ This module provides support for the 'xnu_uuid' command to transform a
 
 File: grub.info,  Node: xnu_uuid_test_module,  Next: xzio_module,  Prev: xnu_uuid_module,  Up: Modules
 
-16.301 xnu_uuid_test
+16.316 xnu_uuid_test
 ====================
 
 This module is intended for performing a functional test of the XNU UUID
@@ -7192,7 +7509,7 @@ conversion function.
 
 File: grub.info,  Node: xzio_module,  Next: zfs_module,  Prev: xnu_uuid_test_module,  Up: Modules
 
-16.302 xzio
+16.317 xzio
 ===========
 
 This module provides support for decompression of XZ compressed data.
@@ -7200,7 +7517,7 @@ This module provides support for decompression of XZ compressed data.
 
 File: grub.info,  Node: zfs_module,  Next: zfscrypt_module,  Prev: xzio_module,  Up: Modules
 
-16.303 zfs
+16.318 zfs
 ==========
 
 This module provides support for the ZFS file system in GRUB.
@@ -7208,7 +7525,7 @@ This module provides support for the ZFS file system in GRUB.
 
 File: grub.info,  Node: zfscrypt_module,  Next: zfsinfo_module,  Prev: zfs_module,  Up: Modules
 
-16.304 zfscrypt
+16.319 zfscrypt
 ===============
 
 This module provides support for the 'zfskey' to import a decryption key
@@ -7217,7 +7534,7 @@ as well as decryption support for encrypted ZFS file systems.
 
 File: grub.info,  Node: zfsinfo_module,  Next: zstd_module,  Prev: zfscrypt_module,  Up: Modules
 
-16.305 zfsinfo
+16.320 zfsinfo
 ==============
 
 This module provides support for the commands 'zfsinfo' to output ZFS
@@ -7227,7 +7544,7 @@ into a variable.
 
 File: grub.info,  Node: zstd_module,  Prev: zfsinfo_module,  Up: Modules
 
-16.306 zstd
+16.321 zstd
 ===========
 
 This module provides support for the Zstandard (zstd) decompression
@@ -7680,11 +7997,19 @@ you forget a command, you can run the command 'help' (*note help::).
 
 * [::                           Check file types and compare values
 * acpi::                        Load ACPI tables
+* append_add_db_cert::          Add trusted certificate to the db list
+* append_add_db_hash::          Add trusted certificate/binary hash to the db list
+* append_add_dbx_cert::         Add distrusted certificate to the dbx list
+* append_add_dbx_hash::         Add distrusted certificate/binary hash to the dbx list
+* append_list_db::              List all trusted certificates from the db list
+* append_list_dbx::             List all distrusted certificates and binary/certificate hashes from the dbx list
+* append_verify::               Verify appended digital signature using db and dbx lists
 * authenticate::                Check whether user is in user list
 * background_color::            Set background color for active terminal
 * background_image::            Load background image for active terminal
 * badram::                      Filter out bad regions of RAM
 * blocklist::                   Print a block list
+* blscfg::                      Load Boot Loader Specification menu entries
 * boot::                        Start up your operating system
 * cat::                         Show the contents of a file
 * clear::                       Clear the screen
@@ -7726,7 +8051,10 @@ you forget a command, you can run the command 'help' (*note help::).
 * loopback::                    Make a device from a filesystem image
 * ls::                          List devices or files
 * lsfonts::                     List loaded fonts
+* lsfreemem::                   List free memory blocks
 * lsmod::                       Show loaded modules
+* lsmem::                       List free and allocated memory blocks
+* lsmemregions::                List memory regions
 * md5sum::                      Compute or check MD5 hash
 * module::                      Load module for multiboot kernel
 * multiboot::                   Load multiboot compliant kernel
@@ -7754,12 +8082,14 @@ you forget a command, you can run the command 'help' (*note help::).
 * sleep::                       Wait for a specified number of seconds
 * smbios::                      Retrieve SMBIOS information
 * source::                      Read a configuration file in same context
+* stress_big_allocs::           Stress test large memory allocations
 * test::                        Check file types and compare values
 * tpm2_key_protector_init::     Initialize the TPM2 key protector
 * tpm2_key_protector_clear::    Clear the TPM2 key protector
 * tpm2_dump_pcr::               Dump TPM2 PCRs
 * true::                        Do nothing, successfully
 * trust::                       Add public key to list of trusted keys
+* uki::                         Load Unified Kernel Image menu entries
 * unset::                       Unset an environment variable
 * verify_detached::             Verify detached digital signature
 * videoinfo::                   List available video modes
@@ -7775,7 +8105,7 @@ File: grub.info,  Node: [,  Next: acpi,  Up: Command-line commands
      Alias for 'test EXPRESSION' (*note test::).
 
 
-File: grub.info,  Node: acpi,  Next: authenticate,  Prev: [,  Up: Command-line commands
+File: grub.info,  Node: acpi,  Next: append_add_db_cert,  Prev: [,  Up: Command-line commands
 
 17.4.2 acpi
 -----------
@@ -7802,10 +8132,161 @@ File: grub.info,  Node: acpi,  Next: authenticate,  Prev: [,  Up: Command-line c
      later load and execute unsigned code.
 
 
-File: grub.info,  Node: authenticate,  Next: background_color,  Prev: acpi,  Up: Command-line commands
+File: grub.info,  Node: append_add_db_cert,  Next: append_add_db_hash,  Prev: acpi,  Up: Command-line commands
 
-17.4.3 authenticate
--------------------
+17.4.3 append_add_db_cert
+-------------------------
+
+ -- Command: append_add_db_cert <X509_certificate>
+     Read an X.509 certificate from the file X509_CERTIFICATE and add it
+     to GRUB's internal db list of trusted certificates.  These
+     certificates are used to validate appended signatures when the
+     environment variable 'check_appended_signatures' (*note
+     check_appended_signatures::) is set to 'yes' or the 'append_verify'
+     (*note append_verify::) command is executed from the GRUB console.
+
+     *Note Using appended signatures:: for more information.
+
+
+File: grub.info,  Node: append_add_db_hash,  Next: append_add_dbx_cert,  Prev: append_add_db_cert,  Up: Command-line commands
+
+17.4.4 append_add_db_hash
+-------------------------
+
+ -- Command: append_add_db_hash <hash_file>
+     Read a binary hash from the file HASH_FILE and add it to GRUB's
+     internal db list of trusted binary hashes.  These hashes are used
+     to validate the Linux kernel/GRUB module binary hashes when the
+     environment variable 'check_appended_signatures' (*note
+     check_appended_signatures::) is set to 'yes' or the 'append_verify'
+     (*note append_verify::) command is executed from the GRUB console.
+
+     Here is an example for how to generate a SHA-256 hash for a file.
+     The hash will be in binary format:
+
+
+          # The vmlinux (kernel image) file is your binary file, and
+          # it should be unsigned.
+          #
+          # Generate the binary_hash.bin file from the vmlinux file
+          # using OpenSSL command
+
+          openssl dgst -binary -sha256 -out binary_hash.bin vmlinux
+
+
+     *Note Using appended signatures:: for more information.
+
+
+File: grub.info,  Node: append_add_dbx_cert,  Next: append_add_dbx_hash,  Prev: append_add_db_hash,  Up: Command-line commands
+
+17.4.5 append_add_dbx_cert
+--------------------------
+
+ -- Command: append_add_dbx_cert <X509_certificate>
+     Read an X.509 certificate from the file X509_CERTIFICATE and add it
+     to GRUB's internal dbx list of distrusted certificates.  These
+     certificates are used to ensure that the distrusted certificates
+     are rejected during appended signatures validation when the
+     environment variable 'check_appended_signatures' is set to 'yes'
+     (*note check_appended_signatures::) or the 'append_verify' (*note
+     append_verify::) command is executed from the GRUB console.  Also,
+     these certificates are used to prevent distrusted certificates from
+     being added to the db list later on.
+
+     *Note Using appended signatures:: for more information.
+
+
+File: grub.info,  Node: append_add_dbx_hash,  Next: append_list_db,  Prev: append_add_dbx_cert,  Up: Command-line commands
+
+17.4.6 append_add_dbx_hash
+--------------------------
+
+ -- Command: append_add_dbx_hash [-b|-c] <hash_file>
+     Read a binary/certificate hash from the file HASH_FILE and add it
+     to GRUB's internal dbx list of distrusted binary/certificate
+     hashes.  When the environment variable 'check_appended_signatures'
+     (*note check_appended_signatures::) is set to 'yes' or the
+     'append_verify' (*note append_verify::) command is executed from
+     the GRUB console, then matching distrusted binary hashes or the
+     signature validation with distrusted certificates may lead to the
+     rejection of the Linux kernel or GRUB modules.  Also, these hashes
+     are used to prevent distrusted certificates and binary hashes from
+     being added to the db list later on.
+
+     The '-b' ('--binary-hash') can be used to specify a binary hash
+     file and '-c' ('--cert-hash') can be used to specify a certificate
+     hash file.
+
+     Here is an example for how to generate a SHA-256 hash for a binary
+     and a certificate file.  The hash will be in binary format:
+
+
+          # The vmlinux (kernel image) file is your binary file, and
+          # it should be unsigned. The kernel.der is your certificate file.
+          #
+          # Generate the cert_hash.bin file from the kernel.der file
+
+          openssl dgst -binary -sha256 -out cert_hash.bin kernel.der
+
+          # Generate the binary_hash.bin file from the vmlinux file
+
+          openssl dgst -binary -sha256 -out binary_hash.bin vmlinux
+
+
+     *Note Using appended signatures:: for more information.
+
+
+File: grub.info,  Node: append_list_db,  Next: append_list_dbx,  Prev: append_add_dbx_hash,  Up: Command-line commands
+
+17.4.7 append_list_db
+---------------------
+
+ -- Command: append_list_db
+     List all X.509 certificates and binary hashes trusted by GRUB for
+     validating appended signatures.  The output is a numbered list of
+     certificates and binary hashes, showing the certificate's version,
+     serial number, issuer, subject, public key algorithm, RSA public
+     key size, and certificate fingerprint.
+
+     *Note Using appended signatures:: for more information.
+
+
+File: grub.info,  Node: append_list_dbx,  Next: append_verify,  Prev: append_list_db,  Up: Command-line commands
+
+17.4.8 append_list_dbx
+----------------------
+
+ -- Command: append_list_dbx
+     List all the distrusted X.509 certificates and binary/certificate
+     hashes.  The output is a numbered list of certificates and
+     binary/certificate hashes, showing the certificate's version,
+     serial number, issuer, subject, public key algorithm, RSA public
+     key size, and certificate fingerprint.
+
+     *Note Using appended signatures:: for more information.
+
+
+File: grub.info,  Node: append_verify,  Next: authenticate,  Prev: append_list_dbx,  Up: Command-line commands
+
+17.4.9 append_verify
+--------------------
+
+ -- Command: append_verify <signed_file>
+     Verifies an appended signature on SIGNED_FILE against the trusted
+     X.509 certificates and hashes known to GRUB (*note
+     append_list_db::,*note append_list_dbx::, *note
+     append_add_db_cert::, *note append_add_db_hash::, *note
+     append_add_dbx_hash:: and *note append_add_dbx_cert::).  Exit code
+     '$?' is set to 0 if the signature validates successfully.  If
+     validation fails, it is set to a non-zero value.
+
+     *Note Using appended signatures:: for more information.
+
+
+File: grub.info,  Node: authenticate,  Next: background_color,  Prev: append_verify,  Up: Command-line commands
+
+17.4.10 authenticate
+--------------------
 
  -- Command: authenticate [userlist]
      Check whether user is in USERLIST or listed in the value of
@@ -7816,8 +8297,8 @@ File: grub.info,  Node: authenticate,  Next: background_color,  Prev: acpi,  Up:
 
 File: grub.info,  Node: background_color,  Next: background_image,  Prev: authenticate,  Up: Command-line commands
 
-17.4.4 background_color
------------------------
+17.4.11 background_color
+------------------------
 
  -- Command: background_color color
      Set background color for active terminal.  For valid color
@@ -7832,8 +8313,8 @@ File: grub.info,  Node: background_color,  Next: background_image,  Prev: authen
 
 File: grub.info,  Node: background_image,  Next: badram,  Prev: background_color,  Up: Command-line commands
 
-17.4.5 background_image
------------------------
+17.4.12 background_image
+------------------------
 
  -- Command: background_image [[--mode stretch|normal] file]
      Load background image for active terminal from FILE.  Image is
@@ -7845,8 +8326,8 @@ File: grub.info,  Node: background_image,  Next: badram,  Prev: background_color
 
 File: grub.info,  Node: badram,  Next: blocklist,  Prev: background_image,  Up: Command-line commands
 
-17.4.6 badram
--------------
+17.4.13 badram
+--------------
 
  -- Command: badram addr,mask[,addr,mask...]
      Filter out bad RAM.
@@ -7872,512 +8353,4 @@ File: grub.info,  Node: badram,  Next: blocklist,  Prev: background_image,  Up: 
      Lockdown::).  This prevents removing EFI memory regions to
      potentially subvert the security mechanisms provided by the UEFI
      secure boot.
-
-
-File: grub.info,  Node: blocklist,  Next: boot,  Prev: badram,  Up: Command-line commands
-
-17.4.7 blocklist
-----------------
-
- -- Command: blocklist file
-     Print a block list (*note Block list syntax::) for FILE.
-
-
-File: grub.info,  Node: boot,  Next: cat,  Prev: blocklist,  Up: Command-line commands
-
-17.4.8 boot
------------
-
- -- Command: boot
-     Boot the OS or chain-loader which has been loaded.  Only necessary
-     if running the fully interactive command-line (it is implicit at
-     the end of a menu entry).
-
-
-File: grub.info,  Node: cat,  Next: clear,  Prev: boot,  Up: Command-line commands
-
-17.4.9 cat
-----------
-
- -- Command: cat [--dos] file
-     Display the contents of the file FILE.  This command may be useful
-     to remind you of your OS's root partition:
-
-          grub> cat /etc/fstab
-
-     If the '--dos' option is used, then carriage return / new line
-     pairs will be displayed as a simple new line.  Otherwise, the
-     carriage return will be displayed as a control character ('<d>') to
-     make it easier to see when boot problems are caused by a file
-     formatted using DOS-style line endings.
-
-     Note: 'cat' can be used to view the contents of devices using the
-     block list syntax (*note Block list syntax::).  However, it is not
-     advised to view binary data because it will try to decode UTF-8
-     strings, which can lead to some bytes missing or added in the
-     output.  Instead, use the 'hexdump' command (*note hexdump::).
-
-
-File: grub.info,  Node: clear,  Next: cmosclean,  Prev: cat,  Up: Command-line commands
-
-17.4.10 clear
--------------
-
- -- Command: clear
-     Clear the screen.
-
-
-File: grub.info,  Node: cmosclean,  Next: cmosdump,  Prev: clear,  Up: Command-line commands
-
-17.4.11 cmosclean
------------------
-
- -- Command: cmosclean byte:bit
-     Clear value of bit in CMOS at location BYTE:BIT.  This command is
-     available only on platforms that support CMOS.
-
-
-File: grub.info,  Node: cmosdump,  Next: cmostest,  Prev: cmosclean,  Up: Command-line commands
-
-17.4.12 cmosdump
-----------------
-
- -- Dump: CMOS contents
-     Dump full CMOS contents as hexadecimal values.  This command is
-     available only on platforms that support CMOS.
-
-
-File: grub.info,  Node: cmostest,  Next: cmp,  Prev: cmosdump,  Up: Command-line commands
-
-17.4.13 cmostest
-----------------
-
- -- Command: cmostest byte:bit
-     Test value of bit in CMOS at location BYTE:BIT.  Exit status is
-     zero if bit is set, non zero otherwise.  This command is available
-     only on platforms that support CMOS.
-
-
-File: grub.info,  Node: cmp,  Next: configfile,  Prev: cmostest,  Up: Command-line commands
-
-17.4.14 cmp
------------
-
- -- Command: cmp [-v] file1 file2
-     Compare the file FILE1 with the file FILE2.  If they are completely
-     identical, '$?' will be set to 0.  Otherwise, if the files are not
-     identical, '$?' will be set to a nonzero value.
-
-     By default nothing will be output.  If the '-v' is used, verbose
-     mode is enabled.  In this mode when when the files differ in size,
-     print the sizes like this:
-
-          Differ in size: 0x1234 [foo], 0x4321 [bar]
-
-     If the sizes are equal but the bytes at an offset differ, then
-     print the bytes like this:
-
-          Differ at the offset 777: 0xbe [foo], 0xef [bar]
-
-
-File: grub.info,  Node: configfile,  Next: cpuid,  Prev: cmp,  Up: Command-line commands
-
-17.4.15 configfile
-------------------
-
- -- Command: configfile file
-     Load FILE as a configuration file.  If FILE defines any menu
-     entries, then show a menu containing them immediately.  Any
-     environment variable changes made by the commands in FILE will not
-     be preserved after 'configfile' returns.
-
-
-File: grub.info,  Node: cpuid,  Next: crc,  Prev: configfile,  Up: Command-line commands
-
-17.4.16 cpuid
--------------
-
- -- Command: cpuid [-l] [-p]
-     Check for CPU features.  This command is only available on x86
-     systems.
-
-     With the '-l' option, return true if the CPU supports long mode
-     (64-bit).
-
-     With the '-p' option, return true if the CPU supports Physical
-     Address Extension (PAE).
-
-     If invoked without options, this command currently behaves as if it
-     had been invoked with '-l'.  This may change in the future.
-
-
-File: grub.info,  Node: crc,  Next: cryptocheck,  Prev: cpuid,  Up: Command-line commands
-
-17.4.17 crc
------------
-
- -- Command: crc arg ...
-     Alias for 'hashsum --hash crc32 arg ...'.  See command 'hashsum'
-     (*note hashsum::) for full description.
-
-
-File: grub.info,  Node: cryptocheck,  Next: cryptomount,  Prev: crc,  Up: Command-line commands
-
-17.4.18 cryptocheck
--------------------
-
- -- Command: cryptocheck [ --quiet ] device
-     Check if a given diskfilter device is backed by encrypted devices
-     (*note cryptomount:: for additional information).
-
-     The command examines all backing devices, physical volumes, of a
-     specified logical volume, like LVM2, and fails when at least one of
-     them is unencrypted.
-
-     The option '--quiet' can be given to suppress the output.
-
-
-File: grub.info,  Node: cryptomount,  Next: cutmem,  Prev: cryptocheck,  Up: Command-line commands
-
-17.4.19 cryptomount
--------------------
-
- -- Command: cryptomount [ [-p password] | [-k keyfile [-O keyoffset]
-          [-S keysize] ] | [-P protector] ] [-H file] device|-u
-          uuid|-a|-b
-     Setup access to encrypted device.  A passphrase will be requested
-     interactively, if neither the '-p' nor '-k' options are given.  The
-     option '-p' can be used to supply a passphrase (useful for
-     scripts).  Alternatively the '-k' option can be used to supply a
-     keyfile with options '-O' and '-S' optionally supplying the offset
-     and size, respectively, of the key data in the given key file.
-     Besides the keyfile, the key can be stored in a key protector, and
-     option '-P' configures specific key protector, e.g.  tpm2, to
-     retrieve the key from.  The '-H' options can be used to supply
-     cryptomount backends with an alternative header file (aka detached
-     header).  Not all backends have headers nor support alternative
-     header files (currently only LUKS1 and LUKS2 support them).
-     Argument DEVICE configures specific grub device (*note Naming
-     convention::); option '-u' UUID configures device with specified
-     UUID; option '-a' configures all detected encrypted devices; option
-     '-b' configures all geli containers that have boot flag set.
-
-     Devices are not allowed to be given as key files nor as detached
-     header files.  However, this limitation can be worked around by
-     using blocklist syntax.  So for instance, '(hd1,gpt2)' can not be
-     used, but '(hd1,gpt2)0+' will achieve the desired result.
-
-     GRUB supports devices encrypted using LUKS, LUKS2 and geli.  Note
-     that necessary modules (LUKS, LUKS2 and GELI) have to be loaded
-     manually before this command can be used.  For LUKS2 only the
-     PBKDF2 key derivation function is supported, as Argon2 is not yet
-     supported.
-
-     Successfully decrypted disks are named as (cryptoX) and have
-     increasing numeration suffix for each new decrypted disk.  If the
-     encrypted disk hosts some higher level of abstraction (like LVM2 or
-     MDRAID) it will be created under a separate device namespace in
-     addition to the cryptodisk namespace.
-
-     Support for plain encryption mode (plain dm-crypt) is provided via
-     separate '*note plainmount::' command.
-
-     On the EFI platform, GRUB tries to erase master keys from memory
-     when the cryptodisk module is unloaded or the command 'exit' is
-     executed.  All secrets remain in memory when the command
-     'chainloader' is issued, because execution can return to GRUB on
-     the EFI platform.
-
-
-File: grub.info,  Node: cutmem,  Next: date,  Prev: cryptomount,  Up: Command-line commands
-
-17.4.20 cutmem
---------------
-
- -- Command: cutmem from[K|M|G] to[K|M|G]
-     Remove any memory regions in specified range.
-
-     This command notifies the memory manager that specified regions of
-     RAM ought to be filtered out.  This remains in effect after a
-     payload kernel has been loaded by GRUB, as long as the loaded
-     kernel obtains its memory map from GRUB. Kernels that support this
-     include Linux, GNU Mach, the kernel of FreeBSD and Multiboot
-     kernels in general.
-
-     The command is similar to 'badram' command.
-
-     Note: The command is not allowed when lockdown is enforced (*note
-     Lockdown::).  This prevents removing EFI memory regions to
-     potentially subvert the security mechanisms provided by the UEFI
-     secure boot.
-
-
-File: grub.info,  Node: date,  Next: devicetree,  Prev: cutmem,  Up: Command-line commands
-
-17.4.21 date
-------------
-
- -- Command: date [[year-]month-day] [hour:minute[:second]]
-     With no arguments, print the current date and time.
-
-     Otherwise, take the current date and time, change any elements
-     specified as arguments, and set the result as the new date and
-     time.  For example, 'date 01-01' will set the current month and day
-     to January 1, but leave the year, hour, minute, and second
-     unchanged.
-
-
-File: grub.info,  Node: devicetree,  Next: distrust,  Prev: date,  Up: Command-line commands
-
-17.4.22 devicetree
-------------------
-
- -- Command: devicetree file
-     Load a device tree blob (.dtb) from a filesystem, for later use by
-     a Linux kernel.  Does not perform merging with any device tree
-     supplied by firmware, but rather replaces it completely.
-
-     Note: The command is not allowed when lockdown is enforced (*note
-     Lockdown::).  This is done to prevent subverting various security
-     mechanisms.
-
-
-File: grub.info,  Node: distrust,  Next: drivemap,  Prev: devicetree,  Up: Command-line commands
-
-17.4.23 distrust
-----------------
-
- -- Command: distrust pubkey_id
-     Remove public key PUBKEY_ID from GRUB's keyring of trusted keys.
-     PUBKEY_ID is the last four bytes (eight hexadecimal digits) of the
-     GPG v4 key id, which is also the output of 'list_trusted' (*note
-     list_trusted::).  Outside of GRUB, the key id can be obtained using
-     'gpg --fingerprint').  These keys are used to validate signatures
-     when environment variable 'check_signatures' is set to 'enforce'
-     (*note check_signatures::), and by some invocations of
-     'verify_detached' (*note verify_detached::).  *Note Using digital
-     signatures::, for more information.
-
-
-File: grub.info,  Node: drivemap,  Next: echo,  Prev: distrust,  Up: Command-line commands
-
-17.4.24 drivemap
-----------------
-
- -- Command: drivemap -l|-r|[-s] from_drive to_drive
-     Without options, map the drive FROM_DRIVE to the drive TO_DRIVE.
-     This is necessary when you chain-load some operating systems, such
-     as DOS, if such an OS resides at a non-first drive.  For
-     convenience, any partition suffix on the drive is ignored, so you
-     can safely use ${root} as a drive specification.
-
-     With the '-s' option, perform the reverse mapping as well, swapping
-     the two drives.
-
-     With the '-l' option, list the current mappings.
-
-     With the '-r' option, reset all mappings to the default values.
-
-     For example:
-
-          drivemap -s (hd0) (hd1)
-
-     NOTE: Only available on i386-pc.
-
-
-File: grub.info,  Node: echo,  Next: efitextmode,  Prev: drivemap,  Up: Command-line commands
-
-17.4.25 echo
-------------
-
- -- Command: echo [-n] [-e] string ...
-     Display the requested text and, unless the '-n' option is used, a
-     trailing new line.  If there is more than one string, they are
-     separated by spaces in the output.  As usual in GRUB commands,
-     variables may be substituted using '${var}'.
-
-     The '-e' option enables interpretation of backslash escapes.  The
-     following sequences are recognised:
-
-     '\\'
-          backslash
-
-     '\a'
-          alert (BEL)
-
-     '\c'
-          suppress trailing new line
-
-     '\f'
-          form feed
-
-     '\n'
-          new line
-
-     '\r'
-          carriage return
-
-     '\t'
-          horizontal tab
-
-     '\v'
-          vertical tab
-
-     When interpreting backslash escapes, backslash followed by any
-     other character will print that character.
-
-
-File: grub.info,  Node: efitextmode,  Next: eval,  Prev: echo,  Up: Command-line commands
-
-17.4.26 efitextmode
--------------------
-
- -- Command: efitextmode [min | max | <mode_num> | <cols> <rows>]
-     When used with no arguments displays all available text output
-     modes.  The set mode determines the columns and rows of the text
-     display when in text mode.  An asterisk, '*', will be at the end of
-     the line of the currently set mode.
-
-     If given a single parameter, it must be 'min', 'max', or a mode
-     number given by the listing when run with no arguments.  These
-     arguments set the mode to the minimum, maximum, and particular mode
-     respectively.
-
-     Otherwise, the command must be given two numerical arguments
-     specifying the columns and rows of the desired mode.  Specifying a
-     columns and rows combination that corresponds to no supported mode,
-     will return error, but otherwise have no effect.
-
-     By default GRUB will start in whatever mode the EFI firmware
-     defaults to.  There are firmwares known to set up the default mode
-     such that output behaves strangely, for example the cursor in the
-     GRUB shell never reaches the bottom of the screen or, when typing
-     characters at the prompt, characters from previous command output
-     are overwritten.  Setting the mode may fix this.
-
-     The EFI specification says that mode 0 must be available and have
-     columns and rows of 80 and 25 respectively.  Mode 1 may be defined
-     and if so must have columns and rows of 80 and 50 respectively.
-     Any other modes may have columns and rows arbitrarily defined by
-     the firmware.  This means that a mode with columns and rows of 100
-     and 31 on one firmware may be a different mode number on a
-     different firmware or not exist at all.  Likewise, mode number 2 on
-     one firmware may have a different number of columns and rows than
-     mode 2 on a different firmware.  So one should not rely on a
-     particular mode number or a mode of a certain number of columns and
-     rows existing on all firmwares, except for mode 0.
-
-     Note: This command is only available on EFI platforms and is
-     similar to EFI shell "mode" command.
-
-
-File: grub.info,  Node: eval,  Next: export,  Prev: efitextmode,  Up: Command-line commands
-
-17.4.27 eval
-------------
-
- -- Command: eval string ...
-     Concatenate arguments together using single space as separator and
-     evaluate result as sequence of GRUB commands.
-
-
-File: grub.info,  Node: export,  Next: false,  Prev: eval,  Up: Command-line commands
-
-17.4.28 export
---------------
-
- -- Command: export envvar
-     Export the environment variable ENVVAR.  Exported variables are
-     visible to subsidiary configuration files loaded using
-     'configfile'.
-
-
-File: grub.info,  Node: false,  Next: fdtdump,  Prev: export,  Up: Command-line commands
-
-17.4.29 false
--------------
-
- -- Command: false
-     Do nothing, unsuccessfully.  This is mainly useful in control
-     constructs such as 'if' and 'while' (*note Shell-like scripting::).
-
-
-File: grub.info,  Node: fdtdump,  Next: file,  Prev: false,  Up: Command-line commands
-
-17.4.30 fdtdump
----------------
-
- -- Command: fdtdump [--prop PROP] [--set VARIABLE]
-     Retrieve device tree information.
-
-     The 'fdtdump' command returns the value of a property in the device
-     tree provided by the firmware.  The '--prop' option determines
-     which property to select.
-
-     The default action is to print the value of the requested field to
-     the console, but a variable name can be specified with '--set' to
-     store the value instead of printing it.
-
-     For example, this will store and then display the model string.
-
-          fdtdump --prop model --set machine_model
-          echo $machine_model
-
-
-File: grub.info,  Node: file,  Next: fwsetup,  Prev: fdtdump,  Up: Command-line commands
-
-17.4.31 file
-------------
-
- -- Command: file is_file_type filename
-
-     The 'file' command tests whether the provided FILENAME is the type
-     provided by IS_FILE_TYPE.  When the 'file' is of type IS_FILE_TYPE
-     this command will return 0, otherwise it will return non-zero (no
-     output is provided to the terminal).
-
-     IS_FILE_TYPE may be one of the following options:
-        * '--is-i386-xen-pae-domu' Check if FILENAME can be booted as
-          i386 PAE Xen unprivileged guest kernel
-        * '--is-x86_64-xen-domu' Check if FILENAME can be booted as
-          x86_64 Xen unprivileged guest kernel
-        * '--is-x86-xen-dom0' Check if FILENAME can be used as Xen x86
-          privileged guest kernel
-        * '--is-x86-multiboot' Check if FILENAME can be used as x86
-          multiboot kernel
-        * '--is-x86-multiboot2' Check if FILENAME can be used as x86
-          multiboot2 kernel
-        * '--is-arm-linux' Check if FILENAME is ARM Linux
-        * '--is-arm64-linux' Check if FILENAME is ARM64 Linux
-        * '--is-ia64-linux' Check if FILENAME is IA64 Linux
-        * '--is-mips-linux' Check if FILENAME is MIPS Linux
-        * '--is-mipsel-linux' Check if FILENAME is MIPSEL Linux
-        * '--is-sparc64-linux' Check if FILENAME is SPARC64 Linux
-        * '--is-powerpc-linux' Check if FILENAME is POWERPC Linux
-        * '--is-x86-linux' Check if FILENAME is x86 Linux
-        * '--is-x86-linux32' Check if FILENAME is x86 Linux supporting
-          32-bit protocol
-        * '--is-x86-kfreebsd' Check if FILENAME is x86 kFreeBSD
-        * '--is-i386-kfreebsd' Check if FILENAME is i386 kFreeBSD
-        * '--is-x86_64-kfreebsd' Check if FILENAME is x86_64 kFreeBSD
-        * '--is-x86-knetbsd' Check if FILENAME is x86 kNetBSD
-        * '--is-i386-knetbsd' Check if FILENAME is i386 kNetBSD
-        * '--is-x86_64-knetbsd' Check if FILENAME is x86_64 kNetBSD
-        * '--is-i386-efi' Check if FILENAME is i386 EFI file
-        * '--is-x86_64-efi' Check if FILENAME is x86_64 EFI file
-        * '--is-ia64-efi' Check if FILENAME is IA64 EFI file
-        * '--is-arm64-efi' Check if FILENAME is ARM64 EFI file
-        * '--is-arm-efi' Check if FILENAME is ARM EFI file
-        * '--is-riscv32-efi' Check if FILENAME is RISC-V 32bit EFI file
-        * '--is-riscv64-efi' Check if FILENAME is RISC-V 64bit EFI file
-        * '--is-hibernated-hiberfil' Check if FILENAME is hiberfil.sys
-          in hibernated state
-        * '--is-x86_64-xnu' Check if FILENAME is x86_64 XNU (Mac OS X
-          kernel)
-        * '--is-i386-xnu' Check if FILENAME is i386 XNU (Mac OS X
-          kernel)
-        * '--is-xnu-hibr' Check if FILENAME is XNU (Mac OS X kernel)
-          hibernated image
-        * '--is-x86-bios-bootsector' Check if FILENAME is BIOS
-          bootsector
 

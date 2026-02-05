@@ -20,6 +20,7 @@ library = {
   common = grub-core/lib/libgcrypt-grub/cipher/gost28147.c;
   common = grub-core/lib/libgcrypt-grub/cipher/gostr3411-94.c;
   common = grub-core/lib/libgcrypt-grub/cipher/idea.c;
+  common = grub-core/lib/libgcrypt-grub/cipher/kdf.c;
   common = grub-core/lib/libgcrypt-grub/cipher/keccak.c;
   common = grub-core/lib/libgcrypt-grub/cipher/md4.c;
   common = grub-core/lib/libgcrypt-grub/cipher/md5.c;

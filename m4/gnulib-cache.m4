@@ -41,6 +41,7 @@
 #  argp \
 #  base64 \
 #  error \
+#  filevercmp \
 #  fnmatch \
 #  getdelim \
 #  getline \
@@ -59,6 +60,7 @@ gl_MODULES([
   argp
   base64
   error
+  filevercmp
   fnmatch
   getdelim
   getline

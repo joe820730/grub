@@ -50,6 +50,7 @@
 #  argp \
 #  base64 \
 #  error \
+#  filevercmp \
 #  fnmatch \
 #  getdelim \
 #  getline \
@@ -298,28 +299,29 @@ am__libgnu_a_SOURCES_DIST = argp.h argp-ba.c argp-eexst.c \
 	argp-fmtstream.c argp-fmtstream.h argp-fs-xinl.c argp-help.c \
 	argp-namefrob.h argp-parse.c argp-pin.c argp-pv.c argp-pvh.c \
 	argp-xinl.c openat-priv.h openat-proc.c base64.h base64.c \
-	basename-lgpl.c btowc.c chdir-long.c cloexec.c close.c dirfd.c \
-	dup2.c malloc/dynarray_at_failure.c \
+	basename-lgpl.c btowc.c c-ctype.h c-ctype.c chdir-long.c \
+	cloexec.c close.c dirfd.c dup2.c malloc/dynarray_at_failure.c \
 	malloc/dynarray_emplace_enlarge.c malloc/dynarray_finalize.c \
 	malloc/dynarray_resize.c malloc/dynarray_resize_clear.c \
 	error.c exitfail.c fchdir.c fcntl.c fd-hook.c fd-safer-flag.c \
-	dup-safer-flag.c filenamecat-lgpl.c float.c itold.c free.c \
-	fstat.c getcwd-lgpl.c getdelim.c getdtablesize.c getline.c \
-	getopt.c getopt1.c getprogname.h getprogname.c gettext.h \
-	hard-locale.c ialloc.c idx.h isblank.c localcharset.c \
-	localeconv.c glthread/lock.h glthread/lock.c malloca.c \
-	mbrtowc.c mbsinit.c mbsrtowcs.c mbswidth.h mbswidth.c mbtowc.c \
-	memchr.c mempcpy.c memrchr.c msvc-inval.c msvc-nothrow.c \
-	nl_langinfo.c nl_langinfo-lock.c open.c openat.c openat-die.c \
-	pipe.c progname.h progname.c rawmemchr.c reallocarray.c \
-	regex.c save-cwd.c setlocale_null.c setlocale-lock.c \
-	size_max.h sleep.c stat.c stat-time.c stdio-read.c \
-	stdio-write.c strcasecmp.c strncasecmp.c strchrnul.c strdup.c \
-	strerror.c strerror-override.c strndup.c strnlen.c strnlen1.h \
-	strnlen1.c glthread/threadlib.c unistd.c dup-safer.c \
-	fd-safer.c pipe-safer.c uniwidth/width.c wcrtomb.c wctype-h.c \
-	wcwidth.c windows-mutex.c windows-once.c windows-recmutex.c \
-	windows-rwlock.c wmemchr.c wmempcpy.c xsize.h xsize.c
+	dup-safer-flag.c filenamecat-lgpl.c filevercmp.c float.c \
+	itold.c free.c fstat.c getcwd-lgpl.c getdelim.c \
+	getdtablesize.c getline.c getopt.c getopt1.c getprogname.h \
+	getprogname.c gettext.h hard-locale.c ialloc.c idx.h isblank.c \
+	localcharset.c localeconv.c glthread/lock.h glthread/lock.c \
+	malloca.c mbrtowc.c mbsinit.c mbsrtowcs.c mbswidth.h \
+	mbswidth.c mbtowc.c memchr.c mempcpy.c memrchr.c msvc-inval.c \
+	msvc-nothrow.c nl_langinfo.c nl_langinfo-lock.c open.c \
+	openat.c openat-die.c pipe.c progname.h progname.c rawmemchr.c \
+	reallocarray.c regex.c save-cwd.c setlocale_null.c \
+	setlocale-lock.c size_max.h sleep.c stat.c stat-time.c \
+	stdio-read.c stdio-write.c strcasecmp.c strncasecmp.c \
+	strchrnul.c strdup.c strerror.c strerror-override.c strndup.c \
+	strnlen.c strnlen1.h strnlen1.c glthread/threadlib.c unistd.c \
+	dup-safer.c fd-safer.c pipe-safer.c uniwidth/width.c wcrtomb.c \
+	wctype-h.c wcwidth.c windows-mutex.c windows-once.c \
+	windows-recmutex.c windows-rwlock.c wmemchr.c wmempcpy.c \
+	xsize.h xsize.c
 @GL_COND_OBJ_BTOWC_TRUE@am__objects_1 = libgnu_a-btowc.$(OBJEXT)
 @GL_COND_OBJ_CHDIR_LONG_TRUE@am__objects_2 =  \
 @GL_COND_OBJ_CHDIR_LONG_TRUE@	libgnu_a-chdir-long.$(OBJEXT)
@@ -403,9 +405,9 @@ am_libgnu_a_OBJECTS = libgnu_a-argp-ba.$(OBJEXT) \
 	libgnu_a-argp-pv.$(OBJEXT) libgnu_a-argp-pvh.$(OBJEXT) \
 	libgnu_a-argp-xinl.$(OBJEXT) libgnu_a-openat-proc.$(OBJEXT) \
 	libgnu_a-base64.$(OBJEXT) libgnu_a-basename-lgpl.$(OBJEXT) \
-	$(am__objects_1) $(am__objects_2) libgnu_a-cloexec.$(OBJEXT) \
-	$(am__objects_3) $(am__objects_4) $(am__objects_5) \
-	malloc/libgnu_a-dynarray_at_failure.$(OBJEXT) \
+	$(am__objects_1) libgnu_a-c-ctype.$(OBJEXT) $(am__objects_2) \
+	libgnu_a-cloexec.$(OBJEXT) $(am__objects_3) $(am__objects_4) \
+	$(am__objects_5) malloc/libgnu_a-dynarray_at_failure.$(OBJEXT) \
 	malloc/libgnu_a-dynarray_emplace_enlarge.$(OBJEXT) \
 	malloc/libgnu_a-dynarray_finalize.$(OBJEXT) \
 	malloc/libgnu_a-dynarray_resize.$(OBJEXT) \
@@ -414,7 +416,8 @@ am_libgnu_a_OBJECTS = libgnu_a-argp-ba.$(OBJEXT) \
 	$(am__objects_8) libgnu_a-fd-hook.$(OBJEXT) \
 	libgnu_a-fd-safer-flag.$(OBJEXT) \
 	libgnu_a-dup-safer-flag.$(OBJEXT) \
-	libgnu_a-filenamecat-lgpl.$(OBJEXT) $(am__objects_9) \
+	libgnu_a-filenamecat-lgpl.$(OBJEXT) \
+	libgnu_a-filevercmp.$(OBJEXT) $(am__objects_9) \
 	$(am__objects_10) $(am__objects_11) $(am__objects_12) \
 	$(am__objects_13) $(am__objects_14) $(am__objects_15) \
 	$(am__objects_16) $(am__objects_17) \
@@ -475,7 +478,8 @@ am__depfiles_remade = ./$(DEPDIR)/alloca.Po \
 	./$(DEPDIR)/libgnu_a-asnprintf.Po \
 	./$(DEPDIR)/libgnu_a-base64.Po \
 	./$(DEPDIR)/libgnu_a-basename-lgpl.Po \
-	./$(DEPDIR)/libgnu_a-btowc.Po ./$(DEPDIR)/libgnu_a-calloc.Po \
+	./$(DEPDIR)/libgnu_a-btowc.Po ./$(DEPDIR)/libgnu_a-c-ctype.Po \
+	./$(DEPDIR)/libgnu_a-calloc.Po \
 	./$(DEPDIR)/libgnu_a-chdir-long.Po \
 	./$(DEPDIR)/libgnu_a-cloexec.Po ./$(DEPDIR)/libgnu_a-close.Po \
 	./$(DEPDIR)/libgnu_a-dirfd.Po \
@@ -487,6 +491,7 @@ am__depfiles_remade = ./$(DEPDIR)/alloca.Po \
 	./$(DEPDIR)/libgnu_a-fd-safer-flag.Po \
 	./$(DEPDIR)/libgnu_a-fd-safer.Po \
 	./$(DEPDIR)/libgnu_a-filenamecat-lgpl.Po \
+	./$(DEPDIR)/libgnu_a-filevercmp.Po \
 	./$(DEPDIR)/libgnu_a-float.Po ./$(DEPDIR)/libgnu_a-fnmatch.Po \
 	./$(DEPDIR)/libgnu_a-fnmatch_loop.Po \
 	./$(DEPDIR)/libgnu_a-free.Po ./$(DEPDIR)/libgnu_a-fstat.Po \
@@ -697,6 +702,7 @@ CFLAG_VISIBILITY = @CFLAG_VISIBILITY@
 CMP = @CMP@
 CPP = @CPP@
 CPPFLAGS = @CPPFLAGS@
+CPPFLAGS_GCRY_ASM = @CPPFLAGS_GCRY_ASM@
 CSCOPE = @CSCOPE@
 CTAGS = @CTAGS@
 CXX = @CXX@
@@ -1840,10 +1846,10 @@ EXTRA_DIST = alloca.c alloca.in.h assure.h attribute.h basename-lgpl.h \
 	calloc.c calloc.c chdir-long.h cloexec.h ctype.in.h \
 	dirent.in.h dynarray.h malloc/dynarray-skeleton.c \
 	malloc/dynarray.h errno.in.h error.h exitfail.h fcntl.in.h \
-	fd-hook.h filename.h filenamecat.h flexmember.h float.in.h \
-	fnmatch.c fnmatch_loop.c fnmatch.in.h stat-w32.c stat-w32.h \
-	getopt-cdefs.in.h getopt-core.h getopt-ext.h getopt-pfx-core.h \
-	getopt-pfx-ext.h getopt.in.h getopt_int.h \
+	fd-hook.h filename.h filenamecat.h filevercmp.h flexmember.h \
+	float.in.h fnmatch.c fnmatch_loop.c fnmatch.in.h stat-w32.c \
+	stat-w32.h getopt-cdefs.in.h getopt-core.h getopt-ext.h \
+	getopt-pfx-core.h getopt-pfx-ext.h getopt.in.h getopt_int.h \
 	$(top_srcdir)/build-aux/gitlog-to-changelog hard-locale.h \
 	ialloc.h intprops.h inttypes.in.h langinfo.in.h cdefs.h \
 	libc-config.h limits.in.h localcharset.h locale.in.h malloc.c \
@@ -1901,12 +1907,13 @@ libgnu_a_SOURCES = argp.h argp-ba.c argp-eexst.c argp-fmtstream.c \
 	argp-fmtstream.h argp-fs-xinl.c argp-help.c argp-namefrob.h \
 	argp-parse.c argp-pin.c argp-pv.c argp-pvh.c argp-xinl.c \
 	openat-priv.h openat-proc.c base64.h base64.c basename-lgpl.c \
-	$(am__append_1) $(am__append_2) cloexec.c $(am__append_3) \
-	$(am__append_4) $(am__append_5) malloc/dynarray_at_failure.c \
-	malloc/dynarray_emplace_enlarge.c malloc/dynarray_finalize.c \
-	malloc/dynarray_resize.c malloc/dynarray_resize_clear.c \
-	$(am__append_6) exitfail.c $(am__append_7) $(am__append_8) \
-	fd-hook.c fd-safer-flag.c dup-safer-flag.c filenamecat-lgpl.c \
+	$(am__append_1) c-ctype.h c-ctype.c $(am__append_2) cloexec.c \
+	$(am__append_3) $(am__append_4) $(am__append_5) \
+	malloc/dynarray_at_failure.c malloc/dynarray_emplace_enlarge.c \
+	malloc/dynarray_finalize.c malloc/dynarray_resize.c \
+	malloc/dynarray_resize_clear.c $(am__append_6) exitfail.c \
+	$(am__append_7) $(am__append_8) fd-hook.c fd-safer-flag.c \
+	dup-safer-flag.c filenamecat-lgpl.c filevercmp.c \
 	$(am__append_9) $(am__append_10) $(am__append_11) \
 	$(am__append_12) $(am__append_13) $(am__append_14) \
 	$(am__append_15) $(am__append_16) $(am__append_17) \
@@ -2093,6 +2100,7 @@ distclean-compile:
 @AMDEP_TRUE@@am__include@ @am__quote@./$(DEPDIR)/libgnu_a-base64.Po@am__quote@ # am--include-marker
 @AMDEP_TRUE@@am__include@ @am__quote@./$(DEPDIR)/libgnu_a-basename-lgpl.Po@am__quote@ # am--include-marker
 @AMDEP_TRUE@@am__include@ @am__quote@./$(DEPDIR)/libgnu_a-btowc.Po@am__quote@ # am--include-marker
+@AMDEP_TRUE@@am__include@ @am__quote@./$(DEPDIR)/libgnu_a-c-ctype.Po@am__quote@ # am--include-marker
 @AMDEP_TRUE@@am__include@ @am__quote@./$(DEPDIR)/libgnu_a-calloc.Po@am__quote@ # am--include-marker
 @AMDEP_TRUE@@am__include@ @am__quote@./$(DEPDIR)/libgnu_a-chdir-long.Po@am__quote@ # am--include-marker
 @AMDEP_TRUE@@am__include@ @am__quote@./$(DEPDIR)/libgnu_a-cloexec.Po@am__quote@ # am--include-marker
@@ -2109,6 +2117,7 @@ distclean-compile:
 @AMDEP_TRUE@@am__include@ @am__quote@./$(DEPDIR)/libgnu_a-fd-safer-flag.Po@am__quote@ # am--include-marker
 @AMDEP_TRUE@@am__include@ @am__quote@./$(DEPDIR)/libgnu_a-fd-safer.Po@am__quote@ # am--include-marker
 @AMDEP_TRUE@@am__include@ @am__quote@./$(DEPDIR)/libgnu_a-filenamecat-lgpl.Po@am__quote@ # am--include-marker
+@AMDEP_TRUE@@am__include@ @am__quote@./$(DEPDIR)/libgnu_a-filevercmp.Po@am__quote@ # am--include-marker
 @AMDEP_TRUE@@am__include@ @am__quote@./$(DEPDIR)/libgnu_a-float.Po@am__quote@ # am--include-marker
 @AMDEP_TRUE@@am__include@ @am__quote@./$(DEPDIR)/libgnu_a-fnmatch.Po@am__quote@ # am--include-marker
 @AMDEP_TRUE@@am__include@ @am__quote@./$(DEPDIR)/libgnu_a-fnmatch_loop.Po@am__quote@ # am--include-marker
@@ -2419,6 +2428,20 @@ libgnu_a-btowc.obj: btowc.c
 @AMDEP_TRUE@@am__fastdepCC_FALSE@	DEPDIR=$(DEPDIR) $(CCDEPMODE) $(depcomp) @AMDEPBACKSLASH@
 @am__fastdepCC_FALSE@	$(AM_V_CC@am__nodep@)$(CC) $(DEFS) $(DEFAULT_INCLUDES) $(INCLUDES) $(AM_CPPFLAGS) $(CPPFLAGS) $(libgnu_a_CFLAGS) $(CFLAGS) -c -o libgnu_a-btowc.obj `if test -f 'btowc.c'; then $(CYGPATH_W) 'btowc.c'; else $(CYGPATH_W) '$(srcdir)/btowc.c'; fi`
 
+libgnu_a-c-ctype.o: c-ctype.c
+@am__fastdepCC_TRUE@	$(AM_V_CC)$(CC) $(DEFS) $(DEFAULT_INCLUDES) $(INCLUDES) $(AM_CPPFLAGS) $(CPPFLAGS) $(libgnu_a_CFLAGS) $(CFLAGS) -MT libgnu_a-c-ctype.o -MD -MP -MF $(DEPDIR)/libgnu_a-c-ctype.Tpo -c -o libgnu_a-c-ctype.o `test -f 'c-ctype.c' || echo '$(srcdir)/'`c-ctype.c
+@am__fastdepCC_TRUE@	$(AM_V_at)$(am__mv) $(DEPDIR)/libgnu_a-c-ctype.Tpo $(DEPDIR)/libgnu_a-c-ctype.Po
+@AMDEP_TRUE@@am__fastdepCC_FALSE@	$(AM_V_CC)source='c-ctype.c' object='libgnu_a-c-ctype.o' libtool=no @AMDEPBACKSLASH@
+@AMDEP_TRUE@@am__fastdepCC_FALSE@	DEPDIR=$(DEPDIR) $(CCDEPMODE) $(depcomp) @AMDEPBACKSLASH@
+@am__fastdepCC_FALSE@	$(AM_V_CC@am__nodep@)$(CC) $(DEFS) $(DEFAULT_INCLUDES) $(INCLUDES) $(AM_CPPFLAGS) $(CPPFLAGS) $(libgnu_a_CFLAGS) $(CFLAGS) -c -o libgnu_a-c-ctype.o `test -f 'c-ctype.c' || echo '$(srcdir)/'`c-ctype.c
+
+libgnu_a-c-ctype.obj: c-ctype.c
+@am__fastdepCC_TRUE@	$(AM_V_CC)$(CC) $(DEFS) $(DEFAULT_INCLUDES) $(INCLUDES) $(AM_CPPFLAGS) $(CPPFLAGS) $(libgnu_a_CFLAGS) $(CFLAGS) -MT libgnu_a-c-ctype.obj -MD -MP -MF $(DEPDIR)/libgnu_a-c-ctype.Tpo -c -o libgnu_a-c-ctype.obj `if test -f 'c-ctype.c'; then $(CYGPATH_W) 'c-ctype.c'; else $(CYGPATH_W) '$(srcdir)/c-ctype.c'; fi`
+@am__fastdepCC_TRUE@	$(AM_V_at)$(am__mv) $(DEPDIR)/libgnu_a-c-ctype.Tpo $(DEPDIR)/libgnu_a-c-ctype.Po
+@AMDEP_TRUE@@am__fastdepCC_FALSE@	$(AM_V_CC)source='c-ctype.c' object='libgnu_a-c-ctype.obj' libtool=no @AMDEPBACKSLASH@
+@AMDEP_TRUE@@am__fastdepCC_FALSE@	DEPDIR=$(DEPDIR) $(CCDEPMODE) $(depcomp) @AMDEPBACKSLASH@
+@am__fastdepCC_FALSE@	$(AM_V_CC@am__nodep@)$(CC) $(DEFS) $(DEFAULT_INCLUDES) $(INCLUDES) $(AM_CPPFLAGS) $(CPPFLAGS) $(libgnu_a_CFLAGS) $(CFLAGS) -c -o libgnu_a-c-ctype.obj `if test -f 'c-ctype.c'; then $(CYGPATH_W) 'c-ctype.c'; else $(CYGPATH_W) '$(srcdir)/c-ctype.c'; fi`
+
 libgnu_a-chdir-long.o: chdir-long.c
 @am__fastdepCC_TRUE@	$(AM_V_CC)$(CC) $(DEFS) $(DEFAULT_INCLUDES) $(INCLUDES) $(AM_CPPFLAGS) $(CPPFLAGS) $(libgnu_a_CFLAGS) $(CFLAGS) -MT libgnu_a-chdir-long.o -MD -MP -MF $(DEPDIR)/libgnu_a-chdir-long.Tpo -c -o libgnu_a-chdir-long.o `test -f 'chdir-long.c' || echo '$(srcdir)/'`chdir-long.c
 @am__fastdepCC_TRUE@	$(AM_V_at)$(am__mv) $(DEPDIR)/libgnu_a-chdir-long.Tpo $(DEPDIR)/libgnu_a-chdir-long.Po
@@ -2670,6 +2693,20 @@ libgnu_a-filenamecat-lgpl.obj: filenamecat-lgpl.c
 @AMDEP_TRUE@@am__fastdepCC_FALSE@	$(AM_V_CC)source='filenamecat-lgpl.c' object='libgnu_a-filenamecat-lgpl.obj' libtool=no @AMDEPBACKSLASH@
 @AMDEP_TRUE@@am__fastdepCC_FALSE@	DEPDIR=$(DEPDIR) $(CCDEPMODE) $(depcomp) @AMDEPBACKSLASH@
 @am__fastdepCC_FALSE@	$(AM_V_CC@am__nodep@)$(CC) $(DEFS) $(DEFAULT_INCLUDES) $(INCLUDES) $(AM_CPPFLAGS) $(CPPFLAGS) $(libgnu_a_CFLAGS) $(CFLAGS) -c -o libgnu_a-filenamecat-lgpl.obj `if test -f 'filenamecat-lgpl.c'; then $(CYGPATH_W) 'filenamecat-lgpl.c'; else $(CYGPATH_W) '$(srcdir)/filenamecat-lgpl.c'; fi`
+
+libgnu_a-filevercmp.o: filevercmp.c
+@am__fastdepCC_TRUE@	$(AM_V_CC)$(CC) $(DEFS) $(DEFAULT_INCLUDES) $(INCLUDES) $(AM_CPPFLAGS) $(CPPFLAGS) $(libgnu_a_CFLAGS) $(CFLAGS) -MT libgnu_a-filevercmp.o -MD -MP -MF $(DEPDIR)/libgnu_a-filevercmp.Tpo -c -o libgnu_a-filevercmp.o `test -f 'filevercmp.c' || echo '$(srcdir)/'`filevercmp.c
+@am__fastdepCC_TRUE@	$(AM_V_at)$(am__mv) $(DEPDIR)/libgnu_a-filevercmp.Tpo $(DEPDIR)/libgnu_a-filevercmp.Po
+@AMDEP_TRUE@@am__fastdepCC_FALSE@	$(AM_V_CC)source='filevercmp.c' object='libgnu_a-filevercmp.o' libtool=no @AMDEPBACKSLASH@
+@AMDEP_TRUE@@am__fastdepCC_FALSE@	DEPDIR=$(DEPDIR) $(CCDEPMODE) $(depcomp) @AMDEPBACKSLASH@
+@am__fastdepCC_FALSE@	$(AM_V_CC@am__nodep@)$(CC) $(DEFS) $(DEFAULT_INCLUDES) $(INCLUDES) $(AM_CPPFLAGS) $(CPPFLAGS) $(libgnu_a_CFLAGS) $(CFLAGS) -c -o libgnu_a-filevercmp.o `test -f 'filevercmp.c' || echo '$(srcdir)/'`filevercmp.c
+
+libgnu_a-filevercmp.obj: filevercmp.c
+@am__fastdepCC_TRUE@	$(AM_V_CC)$(CC) $(DEFS) $(DEFAULT_INCLUDES) $(INCLUDES) $(AM_CPPFLAGS) $(CPPFLAGS) $(libgnu_a_CFLAGS) $(CFLAGS) -MT libgnu_a-filevercmp.obj -MD -MP -MF $(DEPDIR)/libgnu_a-filevercmp.Tpo -c -o libgnu_a-filevercmp.obj `if test -f 'filevercmp.c'; then $(CYGPATH_W) 'filevercmp.c'; else $(CYGPATH_W) '$(srcdir)/filevercmp.c'; fi`
+@am__fastdepCC_TRUE@	$(AM_V_at)$(am__mv) $(DEPDIR)/libgnu_a-filevercmp.Tpo $(DEPDIR)/libgnu_a-filevercmp.Po
+@AMDEP_TRUE@@am__fastdepCC_FALSE@	$(AM_V_CC)source='filevercmp.c' object='libgnu_a-filevercmp.obj' libtool=no @AMDEPBACKSLASH@
+@AMDEP_TRUE@@am__fastdepCC_FALSE@	DEPDIR=$(DEPDIR) $(CCDEPMODE) $(depcomp) @AMDEPBACKSLASH@
+@am__fastdepCC_FALSE@	$(AM_V_CC@am__nodep@)$(CC) $(DEFS) $(DEFAULT_INCLUDES) $(INCLUDES) $(AM_CPPFLAGS) $(CPPFLAGS) $(libgnu_a_CFLAGS) $(CFLAGS) -c -o libgnu_a-filevercmp.obj `if test -f 'filevercmp.c'; then $(CYGPATH_W) 'filevercmp.c'; else $(CYGPATH_W) '$(srcdir)/filevercmp.c'; fi`
 
 libgnu_a-float.o: float.c
 @am__fastdepCC_TRUE@	$(AM_V_CC)$(CC) $(DEFS) $(DEFAULT_INCLUDES) $(INCLUDES) $(AM_CPPFLAGS) $(CPPFLAGS) $(libgnu_a_CFLAGS) $(CFLAGS) -MT libgnu_a-float.o -MD -MP -MF $(DEPDIR)/libgnu_a-float.Tpo -c -o libgnu_a-float.o `test -f 'float.c' || echo '$(srcdir)/'`float.c
@@ -4158,6 +4195,7 @@ distclean: distclean-recursive
 	-rm -f ./$(DEPDIR)/libgnu_a-base64.Po
 	-rm -f ./$(DEPDIR)/libgnu_a-basename-lgpl.Po
 	-rm -f ./$(DEPDIR)/libgnu_a-btowc.Po
+	-rm -f ./$(DEPDIR)/libgnu_a-c-ctype.Po
 	-rm -f ./$(DEPDIR)/libgnu_a-calloc.Po
 	-rm -f ./$(DEPDIR)/libgnu_a-chdir-long.Po
 	-rm -f ./$(DEPDIR)/libgnu_a-cloexec.Po
@@ -4174,6 +4212,7 @@ distclean: distclean-recursive
 	-rm -f ./$(DEPDIR)/libgnu_a-fd-safer-flag.Po
 	-rm -f ./$(DEPDIR)/libgnu_a-fd-safer.Po
 	-rm -f ./$(DEPDIR)/libgnu_a-filenamecat-lgpl.Po
+	-rm -f ./$(DEPDIR)/libgnu_a-filevercmp.Po
 	-rm -f ./$(DEPDIR)/libgnu_a-float.Po
 	-rm -f ./$(DEPDIR)/libgnu_a-fnmatch.Po
 	-rm -f ./$(DEPDIR)/libgnu_a-fnmatch_loop.Po
@@ -4326,6 +4365,7 @@ maintainer-clean: maintainer-clean-recursive
 	-rm -f ./$(DEPDIR)/libgnu_a-base64.Po
 	-rm -f ./$(DEPDIR)/libgnu_a-basename-lgpl.Po
 	-rm -f ./$(DEPDIR)/libgnu_a-btowc.Po
+	-rm -f ./$(DEPDIR)/libgnu_a-c-ctype.Po
 	-rm -f ./$(DEPDIR)/libgnu_a-calloc.Po
 	-rm -f ./$(DEPDIR)/libgnu_a-chdir-long.Po
 	-rm -f ./$(DEPDIR)/libgnu_a-cloexec.Po
@@ -4342,6 +4382,7 @@ maintainer-clean: maintainer-clean-recursive
 	-rm -f ./$(DEPDIR)/libgnu_a-fd-safer-flag.Po
 	-rm -f ./$(DEPDIR)/libgnu_a-fd-safer.Po
 	-rm -f ./$(DEPDIR)/libgnu_a-filenamecat-lgpl.Po
+	-rm -f ./$(DEPDIR)/libgnu_a-filevercmp.Po
 	-rm -f ./$(DEPDIR)/libgnu_a-float.Po
 	-rm -f ./$(DEPDIR)/libgnu_a-fnmatch.Po
 	-rm -f ./$(DEPDIR)/libgnu_a-fnmatch_loop.Po

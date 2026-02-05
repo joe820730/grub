@@ -11,12 +11,12 @@ Patch-Name: skip-grub_cmd_set_date.patch
  1 file changed, 3 insertions(+)
 
 diff --git a/tests/grub_cmd_set_date.in b/tests/grub_cmd_set_date.in
-index 17673cd..3f96be5 100644
+index 5572535..80cfc62 100644
 --- a/tests/grub_cmd_set_date.in
 +++ b/tests/grub_cmd_set_date.in
 @@ -1,6 +1,9 @@
  #! @BUILD_SHEBANG@
- set -e
+ set -ex
  
 +echo "Skipping flaky test."
 +exit 77

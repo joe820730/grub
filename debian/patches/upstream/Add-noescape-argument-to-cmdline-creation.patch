@@ -126,7 +126,7 @@ index 19ddedb..6a052a0 100644
      goto fail;
  
 diff --git a/grub-core/loader/arm64/xen_boot.c b/grub-core/loader/arm64/xen_boot.c
-index 14afec1..c09e45e 100644
+index ed22b49..295de7e 100644
 --- a/grub-core/loader/arm64/xen_boot.c
 +++ b/grub-core/loader/arm64/xen_boot.c
 @@ -349,7 +349,7 @@ xen_boot_binary_load (struct xen_boot_binary *binary, grub_file_t file,
@@ -148,10 +148,10 @@ index 14afec1..c09e45e 100644
  		    "Xen_boot cmdline @ %p %s, size: %d\n",
  		    binary->cmdline, binary->cmdline, binary->cmdline_size);
 diff --git a/grub-core/loader/efi/linux.c b/grub-core/loader/efi/linux.c
-index 41d1728..bc385f2 100644
+index bd38f20..adf8b9e 100644
 --- a/grub-core/loader/efi/linux.c
 +++ b/grub-core/loader/efi/linux.c
-@@ -528,7 +528,7 @@ fallback:
+@@ -538,7 +538,7 @@ fallback:
  
    grub_dprintf ("linux", "kernel @ %p\n", kernel_addr);
  
@@ -160,7 +160,7 @@ index 41d1728..bc385f2 100644
    linux_args = grub_malloc (cmdline_size);
    if (!linux_args)
      {
-@@ -539,7 +539,7 @@ fallback:
+@@ -549,7 +549,7 @@ fallback:
    err = grub_create_loader_cmdline (argc, argv,
  				    linux_args + sizeof (LINUX_IMAGE) - 1,
  				    cmdline_size,
@@ -170,10 +170,10 @@ index 41d1728..bc385f2 100644
      goto fail;
  
 diff --git a/grub-core/loader/i386/linux.c b/grub-core/loader/i386/linux.c
-index 12731fe..9d77f64 100644
+index d6e291b..df21021 100644
 --- a/grub-core/loader/i386/linux.c
 +++ b/grub-core/loader/i386/linux.c
-@@ -1014,7 +1014,7 @@ grub_cmd_linux (grub_command_t cmd __attribute__ ((unused)),
+@@ -1030,7 +1030,7 @@ grub_cmd_linux (grub_command_t cmd __attribute__ ((unused)),
  				      + sizeof (LINUX_IMAGE) - 1,
  				      maximal_cmdline_size
  				      - (sizeof (LINUX_IMAGE) - 1),

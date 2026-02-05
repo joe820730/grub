@@ -359,6 +359,7 @@ am_libgrubgcry_a_OBJECTS = grub-core/lib/libgcrypt-grub/cipher/libgrubgcry_a-arc
 	grub-core/lib/libgcrypt-grub/cipher/libgrubgcry_a-hash-common.$(OBJEXT) \
 	grub-core/lib/libgcrypt-grub/cipher/libgrubgcry_a-idea.$(OBJEXT) \
 	grub-core/lib/libgcrypt-grub/cipher/libgrubgcry_a-init.$(OBJEXT) \
+	grub-core/lib/libgcrypt-grub/cipher/libgrubgcry_a-kdf.$(OBJEXT) \
 	grub-core/lib/libgcrypt-grub/cipher/libgrubgcry_a-keccak.$(OBJEXT) \
 	grub-core/lib/libgcrypt-grub/cipher/libgrubgcry_a-md4.$(OBJEXT) \
 	grub-core/lib/libgcrypt-grub/cipher/libgrubgcry_a-md5.$(OBJEXT) \
@@ -409,8 +410,10 @@ am_libgrubkern_a_OBJECTS =  \
 	grub-core/kern/libgrubkern_a-misc.$(OBJEXT) \
 	grub-core/kern/libgrubkern_a-partition.$(OBJEXT) \
 	grub-core/lib/libgrubkern_a-arg.$(OBJEXT) \
+	grub-core/lib/libgrubkern_a-argon2.$(OBJEXT) \
 	grub-core/lib/libgrubkern_a-crypto.$(OBJEXT) \
 	grub-core/lib/libgrubkern_a-disk.$(OBJEXT) \
+	grub-core/lib/libgrubkern_a-hwfeatures-gcry.$(OBJEXT) \
 	grub-core/lib/json/libgrubkern_a-json.$(OBJEXT) \
 	grub-core/lib/libgrubkern_a-pbkdf2.$(OBJEXT) \
 	grub-core/osdep/devmapper/libgrubkern_a-getroot.$(OBJEXT) \
@@ -498,6 +501,7 @@ am_libgrubmods_a_OBJECTS =  \
 	grub-core/io/libgrubmods_a-gzio.$(OBJEXT) \
 	grub-core/io/libgrubmods_a-lzopio.$(OBJEXT) \
 	grub-core/io/libgrubmods_a-xzio.$(OBJEXT) \
+	grub-core/io/libgrubmods_a-zstdio.$(OBJEXT) \
 	grub-core/kern/arm/libgrubmods_a-dl_helper.$(OBJEXT) \
 	grub-core/kern/arm64/libgrubmods_a-dl_helper.$(OBJEXT) \
 	grub-core/kern/ia64/libgrubmods_a-dl_helper.$(OBJEXT) \
@@ -561,7 +565,7 @@ am_cmp_test_OBJECTS = grub-core/kern/cmp_test-list.$(OBJEXT) \
 nodist_cmp_test_OBJECTS =
 cmp_test_OBJECTS = $(am_cmp_test_OBJECTS) $(nodist_cmp_test_OBJECTS)
 am__DEPENDENCIES_1 =
-cmp_test_DEPENDENCIES = libgrubmods.a libgrubgcry.a libgrubkern.a \
+cmp_test_DEPENDENCIES = libgrubmods.a libgrubkern.a libgrubgcry.a \
 	grub-core/lib/gnulib/libgnu.a $(am__DEPENDENCIES_1) \
 	$(am__DEPENDENCIES_1) $(am__DEPENDENCIES_1) \
 	$(am__DEPENDENCIES_1)
@@ -575,7 +579,7 @@ am_date_test_OBJECTS = grub-core/kern/date_test-list.$(OBJEXT) \
 nodist_date_test_OBJECTS =
 date_test_OBJECTS = $(am_date_test_OBJECTS) \
 	$(nodist_date_test_OBJECTS)
-date_test_DEPENDENCIES = libgrubmods.a libgrubgcry.a libgrubkern.a \
+date_test_DEPENDENCIES = libgrubmods.a libgrubkern.a libgrubgcry.a \
 	grub-core/lib/gnulib/libgnu.a $(am__DEPENDENCIES_1) \
 	$(am__DEPENDENCIES_1) $(am__DEPENDENCIES_1) \
 	$(am__DEPENDENCIES_1)
@@ -590,8 +594,8 @@ am_example_unit_test_OBJECTS =  \
 nodist_example_unit_test_OBJECTS =
 example_unit_test_OBJECTS = $(am_example_unit_test_OBJECTS) \
 	$(nodist_example_unit_test_OBJECTS)
-example_unit_test_DEPENDENCIES = libgrubmods.a libgrubgcry.a \
-	libgrubkern.a grub-core/lib/gnulib/libgnu.a \
+example_unit_test_DEPENDENCIES = libgrubmods.a libgrubkern.a \
+	libgrubgcry.a grub-core/lib/gnulib/libgnu.a \
 	$(am__DEPENDENCIES_1) $(am__DEPENDENCIES_1) \
 	$(am__DEPENDENCIES_1) $(am__DEPENDENCIES_1)
 example_unit_test_LINK = $(CCLD) $(example_unit_test_CFLAGS) $(CFLAGS) \
@@ -629,7 +633,7 @@ nodist_grub_editenv_OBJECTS =
 grub_editenv_OBJECTS = $(am_grub_editenv_OBJECTS) \
 	$(nodist_grub_editenv_OBJECTS)
 grub_editenv_DEPENDENCIES = $(am__DEPENDENCIES_1) libgrubmods.a \
-	libgrubgcry.a libgrubkern.a grub-core/lib/gnulib/libgnu.a \
+	libgrubkern.a libgrubgcry.a grub-core/lib/gnulib/libgnu.a \
 	$(am__DEPENDENCIES_1) $(am__DEPENDENCIES_1) \
 	$(am__DEPENDENCIES_1) $(am__DEPENDENCIES_1) \
 	$(am__DEPENDENCIES_1)
@@ -655,7 +659,7 @@ am_grub_file_OBJECTS = grub-core/commands/grub_file-file.$(OBJEXT) \
 nodist_grub_file_OBJECTS =
 grub_file_OBJECTS = $(am_grub_file_OBJECTS) \
 	$(nodist_grub_file_OBJECTS)
-grub_file_DEPENDENCIES = libgrubmods.a libgrubgcry.a libgrubkern.a \
+grub_file_DEPENDENCIES = libgrubmods.a libgrubkern.a libgrubgcry.a \
 	grub-core/lib/gnulib/libgnu.a $(am__DEPENDENCIES_1) \
 	$(am__DEPENDENCIES_1) $(am__DEPENDENCIES_1) \
 	$(am__DEPENDENCIES_1) $(am__DEPENDENCIES_1)
@@ -668,7 +672,7 @@ am_grub_fstest_OBJECTS = grub-core/disk/grub_fstest-host.$(OBJEXT) \
 nodist_grub_fstest_OBJECTS = grub_fstest-grub_fstest_init.$(OBJEXT)
 grub_fstest_OBJECTS = $(am_grub_fstest_OBJECTS) \
 	$(nodist_grub_fstest_OBJECTS)
-grub_fstest_DEPENDENCIES = libgrubmods.a libgrubgcry.a libgrubkern.a \
+grub_fstest_DEPENDENCIES = libgrubmods.a libgrubkern.a libgrubgcry.a \
 	grub-core/lib/gnulib/libgnu.a $(am__DEPENDENCIES_1) \
 	$(am__DEPENDENCIES_1) $(am__DEPENDENCIES_1) \
 	$(am__DEPENDENCIES_1) $(am__DEPENDENCIES_1) \
@@ -683,7 +687,7 @@ am_grub_glue_efi_OBJECTS =  \
 nodist_grub_glue_efi_OBJECTS =
 grub_glue_efi_OBJECTS = $(am_grub_glue_efi_OBJECTS) \
 	$(nodist_grub_glue_efi_OBJECTS)
-grub_glue_efi_DEPENDENCIES = libgrubmods.a libgrubgcry.a libgrubkern.a \
+grub_glue_efi_DEPENDENCIES = libgrubmods.a libgrubkern.a libgrubgcry.a \
 	grub-core/lib/gnulib/libgnu.a $(am__DEPENDENCIES_1) \
 	$(am__DEPENDENCIES_1) $(am__DEPENDENCIES_1) \
 	$(am__DEPENDENCIES_1) $(am__DEPENDENCIES_1)
@@ -717,7 +721,7 @@ nodist_grub_install_OBJECTS =
 grub_install_OBJECTS = $(am_grub_install_OBJECTS) \
 	$(nodist_grub_install_OBJECTS)
 grub_install_DEPENDENCIES = $(am__DEPENDENCIES_1) libgrubmods.a \
-	libgrubgcry.a libgrubkern.a grub-core/lib/gnulib/libgnu.a \
+	libgrubkern.a libgrubgcry.a grub-core/lib/gnulib/libgnu.a \
 	$(am__DEPENDENCIES_1) $(am__DEPENDENCIES_1) \
 	$(am__DEPENDENCIES_1) $(am__DEPENDENCIES_1) \
 	$(am__DEPENDENCIES_1) $(am__DEPENDENCIES_1)
@@ -730,7 +734,7 @@ am_grub_macbless_OBJECTS =  \
 nodist_grub_macbless_OBJECTS =
 grub_macbless_OBJECTS = $(am_grub_macbless_OBJECTS) \
 	$(nodist_grub_macbless_OBJECTS)
-grub_macbless_DEPENDENCIES = libgrubmods.a libgrubgcry.a libgrubkern.a \
+grub_macbless_DEPENDENCIES = libgrubmods.a libgrubkern.a libgrubgcry.a \
 	grub-core/lib/gnulib/libgnu.a $(am__DEPENDENCIES_1) \
 	$(am__DEPENDENCIES_1) $(am__DEPENDENCIES_1) \
 	$(am__DEPENDENCIES_1) $(am__DEPENDENCIES_1) \
@@ -752,8 +756,8 @@ am_grub_menulst2cfg_OBJECTS = grub-core/lib/i386/pc/grub_menulst2cfg-vesa_modes_
 nodist_grub_menulst2cfg_OBJECTS =
 grub_menulst2cfg_OBJECTS = $(am_grub_menulst2cfg_OBJECTS) \
 	$(nodist_grub_menulst2cfg_OBJECTS)
-grub_menulst2cfg_DEPENDENCIES = libgrubmods.a libgrubgcry.a \
-	libgrubkern.a grub-core/lib/gnulib/libgnu.a \
+grub_menulst2cfg_DEPENDENCIES = libgrubmods.a libgrubkern.a \
+	libgrubgcry.a grub-core/lib/gnulib/libgnu.a \
 	$(am__DEPENDENCIES_1) $(am__DEPENDENCIES_1) \
 	$(am__DEPENDENCIES_1) $(am__DEPENDENCIES_1) \
 	$(am__DEPENDENCIES_1)
@@ -768,7 +772,7 @@ nodist_grub_mkfont_OBJECTS =
 grub_mkfont_OBJECTS = $(am_grub_mkfont_OBJECTS) \
 	$(nodist_grub_mkfont_OBJECTS)
 @COND_GRUB_MKFONT_TRUE@grub_mkfont_DEPENDENCIES = libgrubmods.a \
-@COND_GRUB_MKFONT_TRUE@	libgrubgcry.a libgrubkern.a \
+@COND_GRUB_MKFONT_TRUE@	libgrubkern.a libgrubgcry.a \
 @COND_GRUB_MKFONT_TRUE@	grub-core/lib/gnulib/libgnu.a \
 @COND_GRUB_MKFONT_TRUE@	$(am__DEPENDENCIES_1) \
 @COND_GRUB_MKFONT_TRUE@	$(am__DEPENDENCIES_1) \
@@ -791,7 +795,7 @@ am_grub_mkimage_OBJECTS =  \
 nodist_grub_mkimage_OBJECTS =
 grub_mkimage_OBJECTS = $(am_grub_mkimage_OBJECTS) \
 	$(nodist_grub_mkimage_OBJECTS)
-grub_mkimage_DEPENDENCIES = libgrubmods.a libgrubgcry.a libgrubkern.a \
+grub_mkimage_DEPENDENCIES = libgrubmods.a libgrubkern.a libgrubgcry.a \
 	grub-core/lib/gnulib/libgnu.a $(am__DEPENDENCIES_1) \
 	$(am__DEPENDENCIES_1) $(am__DEPENDENCIES_1) \
 	$(am__DEPENDENCIES_1) $(am__DEPENDENCIES_1) \
@@ -805,7 +809,7 @@ am_grub_mklayout_OBJECTS =  \
 nodist_grub_mklayout_OBJECTS =
 grub_mklayout_OBJECTS = $(am_grub_mklayout_OBJECTS) \
 	$(nodist_grub_mklayout_OBJECTS)
-grub_mklayout_DEPENDENCIES = libgrubmods.a libgrubgcry.a libgrubkern.a \
+grub_mklayout_DEPENDENCIES = libgrubmods.a libgrubkern.a libgrubgcry.a \
 	grub-core/lib/gnulib/libgnu.a $(am__DEPENDENCIES_1) \
 	$(am__DEPENDENCIES_1) $(am__DEPENDENCIES_1) \
 	$(am__DEPENDENCIES_1) $(am__DEPENDENCIES_1)
@@ -836,7 +840,7 @@ nodist_grub_mknetdir_OBJECTS =
 grub_mknetdir_OBJECTS = $(am_grub_mknetdir_OBJECTS) \
 	$(nodist_grub_mknetdir_OBJECTS)
 grub_mknetdir_DEPENDENCIES = $(am__DEPENDENCIES_1) libgrubmods.a \
-	libgrubgcry.a libgrubkern.a grub-core/lib/gnulib/libgnu.a \
+	libgrubkern.a libgrubgcry.a grub-core/lib/gnulib/libgnu.a \
 	$(am__DEPENDENCIES_1) $(am__DEPENDENCIES_1) \
 	$(am__DEPENDENCIES_1) $(am__DEPENDENCIES_1) \
 	$(am__DEPENDENCIES_1) $(am__DEPENDENCIES_1)
@@ -850,8 +854,8 @@ am_grub_mkpasswd_pbkdf2_OBJECTS =  \
 nodist_grub_mkpasswd_pbkdf2_OBJECTS =
 grub_mkpasswd_pbkdf2_OBJECTS = $(am_grub_mkpasswd_pbkdf2_OBJECTS) \
 	$(nodist_grub_mkpasswd_pbkdf2_OBJECTS)
-grub_mkpasswd_pbkdf2_DEPENDENCIES = libgrubmods.a libgrubgcry.a \
-	libgrubkern.a grub-core/lib/gnulib/libgnu.a \
+grub_mkpasswd_pbkdf2_DEPENDENCIES = libgrubmods.a libgrubkern.a \
+	libgrubgcry.a grub-core/lib/gnulib/libgnu.a \
 	$(am__DEPENDENCIES_1) $(am__DEPENDENCIES_1) \
 	$(am__DEPENDENCIES_1) $(am__DEPENDENCIES_1) \
 	$(am__DEPENDENCIES_1)
@@ -864,8 +868,8 @@ am_grub_mkrelpath_OBJECTS =  \
 nodist_grub_mkrelpath_OBJECTS =
 grub_mkrelpath_OBJECTS = $(am_grub_mkrelpath_OBJECTS) \
 	$(nodist_grub_mkrelpath_OBJECTS)
-grub_mkrelpath_DEPENDENCIES = libgrubmods.a libgrubgcry.a \
-	libgrubkern.a grub-core/lib/gnulib/libgnu.a \
+grub_mkrelpath_DEPENDENCIES = libgrubmods.a libgrubkern.a \
+	libgrubgcry.a grub-core/lib/gnulib/libgnu.a \
 	$(am__DEPENDENCIES_1) $(am__DEPENDENCIES_1) \
 	$(am__DEPENDENCIES_1) $(am__DEPENDENCIES_1) \
 	$(am__DEPENDENCIES_1) $(am__DEPENDENCIES_1)
@@ -911,7 +915,7 @@ grub_mkrescue_OBJECTS = $(am_grub_mkrescue_OBJECTS) \
 	$(nodist_grub_mkrescue_OBJECTS)
 @COND_HAVE_EXEC_TRUE@grub_mkrescue_DEPENDENCIES =  \
 @COND_HAVE_EXEC_TRUE@	$(am__DEPENDENCIES_1) libgrubmods.a \
-@COND_HAVE_EXEC_TRUE@	libgrubgcry.a libgrubkern.a \
+@COND_HAVE_EXEC_TRUE@	libgrubkern.a libgrubgcry.a \
 @COND_HAVE_EXEC_TRUE@	grub-core/lib/gnulib/libgnu.a \
 @COND_HAVE_EXEC_TRUE@	$(am__DEPENDENCIES_1) \
 @COND_HAVE_EXEC_TRUE@	$(am__DEPENDENCIES_1) \
@@ -950,7 +954,7 @@ nodist_grub_mkstandalone_OBJECTS =
 grub_mkstandalone_OBJECTS = $(am_grub_mkstandalone_OBJECTS) \
 	$(nodist_grub_mkstandalone_OBJECTS)
 grub_mkstandalone_DEPENDENCIES = $(am__DEPENDENCIES_1) libgrubmods.a \
-	libgrubgcry.a libgrubkern.a grub-core/lib/gnulib/libgnu.a \
+	libgrubkern.a libgrubgcry.a grub-core/lib/gnulib/libgnu.a \
 	$(am__DEPENDENCIES_1) $(am__DEPENDENCIES_1) \
 	$(am__DEPENDENCIES_1) $(am__DEPENDENCIES_1) \
 	$(am__DEPENDENCIES_1) $(am__DEPENDENCIES_1)
@@ -968,7 +972,7 @@ am__grub_mount_SOURCES_DIST = grub-core/disk/host.c \
 grub_mount_OBJECTS = $(am_grub_mount_OBJECTS) \
 	$(nodist_grub_mount_OBJECTS)
 @COND_GRUB_MOUNT_TRUE@grub_mount_DEPENDENCIES = libgrubmods.a \
-@COND_GRUB_MOUNT_TRUE@	libgrubgcry.a libgrubkern.a \
+@COND_GRUB_MOUNT_TRUE@	libgrubkern.a libgrubgcry.a \
 @COND_GRUB_MOUNT_TRUE@	grub-core/lib/gnulib/libgnu.a \
 @COND_GRUB_MOUNT_TRUE@	$(am__DEPENDENCIES_1) \
 @COND_GRUB_MOUNT_TRUE@	$(am__DEPENDENCIES_1) \
@@ -985,8 +989,8 @@ am_grub_ofpathname_OBJECTS =  \
 nodist_grub_ofpathname_OBJECTS =
 grub_ofpathname_OBJECTS = $(am_grub_ofpathname_OBJECTS) \
 	$(nodist_grub_ofpathname_OBJECTS)
-grub_ofpathname_DEPENDENCIES = libgrubmods.a libgrubgcry.a \
-	libgrubkern.a grub-core/lib/gnulib/libgnu.a \
+grub_ofpathname_DEPENDENCIES = libgrubmods.a libgrubkern.a \
+	libgrubgcry.a grub-core/lib/gnulib/libgnu.a \
 	$(am__DEPENDENCIES_1) $(am__DEPENDENCIES_1) \
 	$(am__DEPENDENCIES_1) $(am__DEPENDENCIES_1) \
 	$(am__DEPENDENCIES_1) $(am__DEPENDENCIES_1)
@@ -1001,7 +1005,7 @@ am_grub_probe_OBJECTS =  \
 nodist_grub_probe_OBJECTS =
 grub_probe_OBJECTS = $(am_grub_probe_OBJECTS) \
 	$(nodist_grub_probe_OBJECTS)
-grub_probe_DEPENDENCIES = libgrubmods.a libgrubgcry.a libgrubkern.a \
+grub_probe_DEPENDENCIES = libgrubmods.a libgrubkern.a libgrubgcry.a \
 	grub-core/lib/gnulib/libgnu.a $(am__DEPENDENCIES_1) \
 	$(am__DEPENDENCIES_1) $(am__DEPENDENCIES_1) \
 	$(am__DEPENDENCIES_1) $(am__DEPENDENCIES_1) \
@@ -1027,7 +1031,7 @@ nodist_grub_protect_OBJECTS =
 grub_protect_OBJECTS = $(am_grub_protect_OBJECTS) \
 	$(nodist_grub_protect_OBJECTS)
 @COND_GRUB_PROTECT_TRUE@grub_protect_DEPENDENCIES = libgrubmods.a \
-@COND_GRUB_PROTECT_TRUE@	libgrubgcry.a libgrubkern.a \
+@COND_GRUB_PROTECT_TRUE@	libgrubkern.a libgrubgcry.a \
 @COND_GRUB_PROTECT_TRUE@	grub-core/lib/gnulib/libgnu.a \
 @COND_GRUB_PROTECT_TRUE@	$(am__DEPENDENCIES_1) \
 @COND_GRUB_PROTECT_TRUE@	$(am__DEPENDENCIES_1) \
@@ -1048,8 +1052,8 @@ am_grub_render_label_OBJECTS =  \
 nodist_grub_render_label_OBJECTS =
 grub_render_label_OBJECTS = $(am_grub_render_label_OBJECTS) \
 	$(nodist_grub_render_label_OBJECTS)
-grub_render_label_DEPENDENCIES = libgrubmods.a libgrubgcry.a \
-	libgrubkern.a grub-core/lib/gnulib/libgnu.a \
+grub_render_label_DEPENDENCIES = libgrubmods.a libgrubkern.a \
+	libgrubgcry.a grub-core/lib/gnulib/libgnu.a \
 	$(am__DEPENDENCIES_1) $(am__DEPENDENCIES_1) \
 	$(am__DEPENDENCIES_1) $(am__DEPENDENCIES_1) \
 	$(am__DEPENDENCIES_1)
@@ -1062,8 +1066,8 @@ am_grub_script_check_OBJECTS =  \
 nodist_grub_script_check_OBJECTS =
 grub_script_check_OBJECTS = $(am_grub_script_check_OBJECTS) \
 	$(nodist_grub_script_check_OBJECTS)
-grub_script_check_DEPENDENCIES = libgrubmods.a libgrubgcry.a \
-	libgrubkern.a grub-core/lib/gnulib/libgnu.a \
+grub_script_check_DEPENDENCIES = libgrubmods.a libgrubkern.a \
+	libgrubgcry.a grub-core/lib/gnulib/libgnu.a \
 	$(am__DEPENDENCIES_1) $(am__DEPENDENCIES_1) \
 	$(am__DEPENDENCIES_1) $(am__DEPENDENCIES_1) \
 	$(am__DEPENDENCIES_1)
@@ -1098,8 +1102,8 @@ am_grub_syslinux2cfg_OBJECTS =  \
 nodist_grub_syslinux2cfg_OBJECTS =
 grub_syslinux2cfg_OBJECTS = $(am_grub_syslinux2cfg_OBJECTS) \
 	$(nodist_grub_syslinux2cfg_OBJECTS)
-grub_syslinux2cfg_DEPENDENCIES = libgrubmods.a libgrubgcry.a \
-	libgrubkern.a grub-core/lib/gnulib/libgnu.a \
+grub_syslinux2cfg_DEPENDENCIES = libgrubmods.a libgrubkern.a \
+	libgrubgcry.a grub-core/lib/gnulib/libgnu.a \
 	$(am__DEPENDENCIES_1) $(am__DEPENDENCIES_1) \
 	$(am__DEPENDENCIES_1) $(am__DEPENDENCIES_1) \
 	$(am__DEPENDENCIES_1)
@@ -1113,7 +1117,7 @@ am_printf_test_OBJECTS = grub-core/kern/printf_test-list.$(OBJEXT) \
 nodist_printf_test_OBJECTS =
 printf_test_OBJECTS = $(am_printf_test_OBJECTS) \
 	$(nodist_printf_test_OBJECTS)
-printf_test_DEPENDENCIES = libgrubmods.a libgrubgcry.a libgrubkern.a \
+printf_test_DEPENDENCIES = libgrubmods.a libgrubkern.a libgrubgcry.a \
 	grub-core/lib/gnulib/libgnu.a $(am__DEPENDENCIES_1) \
 	$(am__DEPENDENCIES_1) $(am__DEPENDENCIES_1) \
 	$(am__DEPENDENCIES_1)
@@ -1134,7 +1138,7 @@ priority_queue_unit_test_OBJECTS =  \
 	$(am_priority_queue_unit_test_OBJECTS) \
 	$(nodist_priority_queue_unit_test_OBJECTS)
 @COND_HAVE_CXX_TRUE@priority_queue_unit_test_DEPENDENCIES =  \
-@COND_HAVE_CXX_TRUE@	libgrubmods.a libgrubgcry.a libgrubkern.a \
+@COND_HAVE_CXX_TRUE@	libgrubmods.a libgrubkern.a libgrubgcry.a \
 @COND_HAVE_CXX_TRUE@	grub-core/lib/gnulib/libgnu.a \
 @COND_HAVE_CXX_TRUE@	$(am__DEPENDENCIES_1) \
 @COND_HAVE_CXX_TRUE@	$(am__DEPENDENCIES_1) \
@@ -1282,6 +1286,7 @@ am__depfiles_remade = ./$(DEPDIR)/grub_fstest-grub_fstest_init.Po \
 	grub-core/io/$(DEPDIR)/libgrubmods_a-gzio.Po \
 	grub-core/io/$(DEPDIR)/libgrubmods_a-lzopio.Po \
 	grub-core/io/$(DEPDIR)/libgrubmods_a-xzio.Po \
+	grub-core/io/$(DEPDIR)/libgrubmods_a-zstdio.Po \
 	grub-core/kern/$(DEPDIR)/cmp_test-list.Po \
 	grub-core/kern/$(DEPDIR)/cmp_test-misc.Po \
 	grub-core/kern/$(DEPDIR)/date_test-list.Po \
@@ -1346,8 +1351,10 @@ am__depfiles_remade = ./$(DEPDIR)/grub_fstest-grub_fstest_init.Po \
 	grub-core/lib/$(DEPDIR)/grub_syslinux2cfg-getline.Po \
 	grub-core/lib/$(DEPDIR)/grub_syslinux2cfg-syslinux_parse.Po \
 	grub-core/lib/$(DEPDIR)/libgrubkern_a-arg.Po \
+	grub-core/lib/$(DEPDIR)/libgrubkern_a-argon2.Po \
 	grub-core/lib/$(DEPDIR)/libgrubkern_a-crypto.Po \
 	grub-core/lib/$(DEPDIR)/libgrubkern_a-disk.Po \
+	grub-core/lib/$(DEPDIR)/libgrubkern_a-hwfeatures-gcry.Po \
 	grub-core/lib/$(DEPDIR)/libgrubkern_a-pbkdf2.Po \
 	grub-core/lib/$(DEPDIR)/libgrubmods_a-LzFind.Po \
 	grub-core/lib/$(DEPDIR)/libgrubmods_a-LzmaEnc.Po \
@@ -1374,6 +1381,7 @@ am__depfiles_remade = ./$(DEPDIR)/grub_fstest-grub_fstest_init.Po \
 	grub-core/lib/libgcrypt-grub/cipher/$(DEPDIR)/libgrubgcry_a-hash-common.Po \
 	grub-core/lib/libgcrypt-grub/cipher/$(DEPDIR)/libgrubgcry_a-idea.Po \
 	grub-core/lib/libgcrypt-grub/cipher/$(DEPDIR)/libgrubgcry_a-init.Po \
+	grub-core/lib/libgcrypt-grub/cipher/$(DEPDIR)/libgrubgcry_a-kdf.Po \
 	grub-core/lib/libgcrypt-grub/cipher/$(DEPDIR)/libgrubgcry_a-keccak.Po \
 	grub-core/lib/libgcrypt-grub/cipher/$(DEPDIR)/libgrubgcry_a-md4.Po \
 	grub-core/lib/libgcrypt-grub/cipher/$(DEPDIR)/libgrubgcry_a-md5.Po \
@@ -1753,12 +1761,13 @@ am__dist_noinst_DATA_DIST = grub-core/kern/disk_common.c \
 	tests/xfs_test.in tests/f2fs_test.in tests/nilfs2_test.in \
 	tests/romfs_test.in tests/exfat_test.in tests/tar_test.in \
 	tests/udf_test.in tests/hfs_test.in tests/jfs_test.in \
-	tests/btrfs_test.in tests/zfs_test.in tests/cpio_test.in \
-	tests/example_scripted_test.in tests/gettext_strings_test.in \
-	tests/pata_test.in tests/ahci_test.in tests/uhci_test.in \
-	tests/ohci_test.in tests/ehci_test.in \
-	tests/example_grub_script_test.in tests/grub_script_eval.in \
-	tests/grub_script_test.in tests/grub_script_echo1.in \
+	tests/btrfs_test.in tests/zfs_test.in tests/zfs_zstd_test.in \
+	tests/cpio_test.in tests/example_scripted_test.in \
+	tests/gettext_strings_test.in tests/pata_test.in \
+	tests/ahci_test.in tests/uhci_test.in tests/ohci_test.in \
+	tests/ehci_test.in tests/example_grub_script_test.in \
+	tests/grub_script_eval.in tests/grub_script_test.in \
+	tests/grub_script_echo1.in \
 	tests/grub_script_leading_whitespace.in \
 	tests/grub_script_echo_keywords.in tests/grub_script_vars1.in \
 	tests/grub_script_for1.in tests/grub_script_while1.in \
@@ -2010,8 +2019,7 @@ am__DIST_COMMON = $(srcdir)/Makefile.in $(srcdir)/Makefile.util.am \
 	COPYING ChangeLog INSTALL NEWS README THANKS TODO \
 	build-aux/compile build-aux/config.guess \
 	build-aux/config.rpath build-aux/config.sub build-aux/depcomp \
-	build-aux/install-sh build-aux/mdate-sh build-aux/missing \
-	build-aux/texinfo.tex
+	build-aux/install-sh build-aux/missing
 DISTFILES = $(DIST_COMMON) $(DIST_SOURCES) $(TEXINFOS) $(EXTRA_DIST)
 distdir = $(PACKAGE)-$(VERSION)
 top_distdir = $(distdir)
@@ -2097,6 +2105,7 @@ CFLAG_VISIBILITY = @CFLAG_VISIBILITY@
 CMP = @CMP@
 CPP = @CPP@
 CPPFLAGS = @CPPFLAGS@
+CPPFLAGS_GCRY_ASM = @CPPFLAGS_GCRY_ASM@
 CSCOPE = @CSCOPE@
 CTAGS = @CTAGS@
 CXX = @CXX@
@@ -3311,10 +3320,10 @@ check_SCRIPTS_native = erofs_test ext234_test squashfs_test \
 	iso9660_test hfsplus_test ntfs_test reiserfs_test fat_test \
 	minixfs_test xfs_test f2fs_test nilfs2_test romfs_test \
 	exfat_test tar_test udf_test hfs_test jfs_test btrfs_test \
-	zfs_test cpio_test example_scripted_test gettext_strings_test \
-	grub_script_blanklines grub_script_final_semicolon \
-	grub_script_dollar grub_script_no_commands syslinux_test \
-	luks1_test luks2_test asn1_test tpm2_key_protector_test
+	zfs_test zfs_zstd_test cpio_test example_scripted_test \
+	gettext_strings_test grub_script_blanklines \
+	grub_script_final_semicolon grub_script_dollar \
+	grub_script_no_commands syslinux_test luks1_test luks2_test
 check_SCRIPTS_nonnative = pata_test ahci_test uhci_test ohci_test \
 	ehci_test example_grub_script_test grub_script_eval \
 	grub_script_test grub_script_echo1 \
@@ -3331,7 +3340,7 @@ check_SCRIPTS_nonnative = pata_test ahci_test uhci_test ohci_test \
 	lzocompress_test grub_cmd_echo help_test grub_script_gettext \
 	grub_script_escape_comma grub_script_strcmp test_sha512sum \
 	test_unset grub_func_test grub_cmd_tr file_filter_test \
-	grub_cmd_test
+	grub_cmd_test asn1_test tpm2_key_protector_test
 check_PROGRAMS_native = example_unit_test printf_test date_test \
 	$(am__append_57) cmp_test
 check_PROGRAMS_nonnative = 
@@ -3370,12 +3379,13 @@ dist_noinst_DATA = grub-core/kern/disk_common.c \
 	tests/xfs_test.in tests/f2fs_test.in tests/nilfs2_test.in \
 	tests/romfs_test.in tests/exfat_test.in tests/tar_test.in \
 	tests/udf_test.in tests/hfs_test.in tests/jfs_test.in \
-	tests/btrfs_test.in tests/zfs_test.in tests/cpio_test.in \
-	tests/example_scripted_test.in tests/gettext_strings_test.in \
-	tests/pata_test.in tests/ahci_test.in tests/uhci_test.in \
-	tests/ohci_test.in tests/ehci_test.in \
-	tests/example_grub_script_test.in tests/grub_script_eval.in \
-	tests/grub_script_test.in tests/grub_script_echo1.in \
+	tests/btrfs_test.in tests/zfs_test.in tests/zfs_zstd_test.in \
+	tests/cpio_test.in tests/example_scripted_test.in \
+	tests/gettext_strings_test.in tests/pata_test.in \
+	tests/ahci_test.in tests/uhci_test.in tests/ohci_test.in \
+	tests/ehci_test.in tests/example_grub_script_test.in \
+	tests/grub_script_eval.in tests/grub_script_test.in \
+	tests/grub_script_echo1.in \
 	tests/grub_script_leading_whitespace.in \
 	tests/grub_script_echo_keywords.in tests/grub_script_vars1.in \
 	tests/grub_script_for1.in tests/grub_script_while1.in \
@@ -3432,23 +3442,57 @@ EXTRA_DIST = autogen.sh geninit.sh gentpl.py Makefile.util.def \
 	grub-core/lib/gnulib-patches/fix-regexec-resource-leak.patch \
 	grub-core/lib/gnulib-patches/fix-gcc-15-compile.patch \
 	grub-core/lib/gnulib-patches/fix-unused-value.patch \
+	grub-core/lib/libgcrypt-patches/01_md.patch \
+	grub-core/lib/libgcrypt-patches/02_keccak_sse.patch \
+	grub-core/lib/libgcrypt-patches/03_mpiutil_alloc.patch \
+	grub-core/lib/libgcrypt-patches/03_sexp_free.patch \
+	grub-core/lib/libgcrypt-patches/04_aria.patch \
+	grub-core/lib/libgcrypt-patches/05_disable_rsa_shake.patch \
+	grub-core/lib/libgcrypt-patches/06_blake.patch \
+	grub-core/lib/libgcrypt-patches/07_disable_64div.patch \
+	grub-core/lib/libgcrypt-patches/08_sexp_leak.patch \
+	grub-core/lib/libgcrypt-patches/09-blake2b-hash-buffers.patch \
+	grub-core/lib/libgcrypt-patches/10-kdf-use-GPG-errs.patch \
+	grub-core/lib/libgcrypt-patches/11-kdf-remove-unsupported-kdfs.patch \
+	grub-core/lib/libgcrypt-patches/12-kdf-use-grub_divmod64.patch \
+	grub-core/lib/libgcrypt-patches/13_add_hwfeatures.patch \
+	grub-core/lib/libgcrypt-patches/14_fix_build_shaext.patch \
+	grub-core/lib/libgcrypt-patches/15_build_sha256_x86_64_efi_opt_code.patch \
+	grub-core/lib/libgcrypt-patches/16_build_sha512_x86_64_efi_opt_code.patch \
+	grub-core/lib/libtasn1-patches/0001-libtasn1-disable-code-not-needed-in-grub.patch \
+	grub-core/lib/libtasn1-patches/0002-libtasn1-replace-strcat-with-strcpy-in-_asn1_str_cat.patch \
+	grub-core/lib/libtasn1-patches/0003-libtasn1-replace-strcat-with-_asn1_str_cat.patch \
+	grub-core/lib/libtasn1-patches/0004-libtasn1-adjust-the-header-paths-in-libtasn1.h.patch \
+	grub-core/lib/libtasn1-patches/0005-libtasn1-Use-grub_divmod64-for-division.patch \
+	grub-core/lib/libtasn1-patches/0006-libtasn1-fix-the-potential-buffer-overrun.patch \
+	grub-core/lib/libtasn1-patches/0007-asn1_test-include-asn1_test.h-only.patch \
+	grub-core/lib/libtasn1-patches/0008-asn1_test-rename-the-main-functions-to-the-test-name.patch \
+	grub-core/lib/libtasn1-patches/0009-asn1_test-return-either-0-or-1-to-reflect-the-result.patch \
+	grub-core/lib/libtasn1-patches/0010-asn1_test-remove-verbose-and-the-unnecessary-printf.patch \
+	grub-core/lib/libtasn1-patches/0011-asn1_test-print-the-error-messages-with-grub_printf.patch \
+	grub-core/lib/libtasn1-patches/0012-asn1_test-use-the-grub-specific-functions-and-types.patch \
+	grub-core/lib/libtasn1-patches/0013-asn1_test-enable-the-testcase-only-when-GRUB_LONG_MA.patch \
 	grub-core/lib/libgcrypt \
-	grub-core/lib/libgcrypt-grub/mpi/generic $(shell find \
-	$(top_srcdir)/include -name '*.h') $(shell find \
-	$(top_srcdir)/grub-core/lib -name '*.h') \
-	grub-core/efiemu/runtime/config.h \
+	grub-core/lib/libgcrypt-grub/mpi/generic \
+	grub-core/lib/libtasn1 $(shell find $(top_srcdir)/include \
+	-name '*.h') $(shell find $(top_srcdir)/grub-core/lib -name \
+	'*.h') grub-core/efiemu/runtime/config.h \
+	grub-core/tests/crypto_cipher_mode_vectors.h \
 	grub-core/tests/asn1/asn1_test.h $(shell find \
 	$(top_srcdir)/grub-core/tests/asn1/tests -name '*.h') $(shell \
 	find $(top_srcdir)/grub-core/commands/tpm2_key_protector -name \
-	'*.h') grub-core/lib/LzmaDec.c grub-core/fs/cpio_common.c BUGS \
-	util/i386/efi/grub-dumpdevtree util/spkmodem-recv.c \
-	util/import_gcrypth.sed util/bin2h.c util/grub-gen-asciih.c \
-	util/grub-gen-widthspec.c util/grub-module-verifier.c \
-	util/grub-module-verifier32.c util/grub-module-verifier64.c \
-	util/grub-module-verifierXX.c util/grub-pe2elf.c \
-	m4/gnulib-cache.m4 m4/glibc2.m4 m4/gnulib-tool.m4 \
-	m4/intdiv0.m4 m4/intl.m4 m4/intldir.m4 m4/intmax.m4 \
-	m4/inttypes-pri.m4 m4/lcmessage.m4 m4/lock.m4 \
+	'*.h') grub-core/commands/tpm2_key_protector/tpm2key.asn \
+	grub-core/commands/appendedsig/appendedsig.h \
+	grub-core/lib/LzmaDec.c grub-core/fs/cpio_common.c BUGS \
+	MAINTAINERS SECURITY util/i386/efi/grub-dumpdevtree \
+	util/spkmodem-recv.c util/import_gcrypth.sed \
+	util/import_gcrypt_inth.sed util/bin2h.c \
+	util/grub-gen-asciih.c util/grub-gen-widthspec.c \
+	util/grub-module-verifier.c util/grub-module-verifier32.c \
+	util/grub-module-verifier64.c util/grub-module-verifierXX.c \
+	util/grub-pe2elf.c m4/gnulib-cache.m4 m4/glibc2.m4 \
+	m4/gnulib-tool.m4 m4/intdiv0.m4 m4/intl.m4 m4/intldir.m4 \
+	m4/intmax.m4 m4/inttypes-pri.m4 m4/lcmessage.m4 m4/lock.m4 \
 	m4/printf-posix.m4 m4/threadlib.m4 m4/uintmax_t.m4 \
 	m4/visibility.m4 m4/math_h.m4 grub-core/osdep/apple/hostdisk.c \
 	grub-core/osdep/aros/hostdisk.c \
@@ -3481,11 +3525,14 @@ EXTRA_DIST = autogen.sh geninit.sh gentpl.py Makefile.util.def \
 	po/Rules-windowsdir po/arabic.sed po/cyrillic.sed po/greek.sed \
 	po/grub.d.sed po/hebrew.sed \
 	tests/dfly-mbr-mbexample.mbr.img.gz \
-	tests/dfly-mbr-mbexample.dfly.img.gz coreboot.cfg \
+	tests/dfly-mbr-mbexample.dfly.img.gz \
+	tests/iso9660_ce_loop2.iso.gz tests/iso9660_ce_loop.iso.gz \
+	tests/iso9660_early_ce.iso.gz coreboot.cfg \
 	tests/file_filter/file tests/file_filter/file.gz \
 	tests/file_filter/file.gz.sig tests/file_filter/file.lzop \
 	tests/file_filter/file.lzop.sig tests/file_filter/file.xz \
-	tests/file_filter/file.xz.sig tests/file_filter/keys \
+	tests/file_filter/file.xz.sig tests/file_filter/file.zstd \
+	tests/file_filter/file.zstd.sig tests/file_filter/keys \
 	tests/file_filter/keys.pub tests/file_filter/test.cfg \
 	tests/syslinux/ubuntu10.04/isolinux/prompt.cfg \
 	tests/syslinux/ubuntu10.04/isolinux/gfxboot.cfg \
@@ -3578,12 +3625,13 @@ CLEANFILES = $(nodist_libgrubkern_a_SOURCES) \
 	iso9660_test hfsplus_test ntfs_test reiserfs_test fat_test \
 	minixfs_test xfs_test f2fs_test nilfs2_test romfs_test \
 	exfat_test tar_test udf_test hfs_test jfs_test btrfs_test \
-	zfs_test cpio_test example_scripted_test gettext_strings_test \
-	pata_test ahci_test uhci_test ohci_test ehci_test \
-	example_grub_script_test grub_script_eval grub_script_test \
-	grub_script_echo1 grub_script_leading_whitespace \
-	grub_script_echo_keywords grub_script_vars1 grub_script_for1 \
-	grub_script_while1 grub_script_if grub_script_blanklines \
+	zfs_test zfs_zstd_test cpio_test example_scripted_test \
+	gettext_strings_test pata_test ahci_test uhci_test ohci_test \
+	ehci_test example_grub_script_test grub_script_eval \
+	grub_script_test grub_script_echo1 \
+	grub_script_leading_whitespace grub_script_echo_keywords \
+	grub_script_vars1 grub_script_for1 grub_script_while1 \
+	grub_script_if grub_script_blanklines \
 	grub_script_final_semicolon grub_script_dollar \
 	grub_script_comments grub_script_functions grub_script_break \
 	grub_script_continue grub_script_shift grub_script_blockarg \
@@ -3648,7 +3696,8 @@ libgrubkern_a_SOURCES = grub-core/commands/extcmd.c \
 	grub-core/kern/file.c grub-core/kern/fs.c \
 	grub-core/kern/list.c grub-core/kern/misc.c \
 	grub-core/kern/partition.c grub-core/lib/arg.c \
-	grub-core/lib/crypto.c grub-core/lib/disk.c \
+	grub-core/lib/argon2.c grub-core/lib/crypto.c \
+	grub-core/lib/disk.c grub-core/lib/hwfeatures-gcry.c \
 	grub-core/lib/json/json.c grub-core/lib/pbkdf2.c \
 	grub-core/osdep/devmapper/getroot.c \
 	grub-core/osdep/devmapper/hostdisk.c grub-core/osdep/exec.c \
@@ -3690,7 +3739,8 @@ libgrubmods_a_SOURCES = grub-core/commands/blocklist.c \
 	grub-core/fs/zfs/zfs_sha256.c grub-core/fs/zfs/zfscrypt.c \
 	grub-core/fs/zfs/zfsinfo.c grub-core/gfxmenu/font.c \
 	grub-core/io/bufio.c grub-core/io/gzio.c grub-core/io/lzopio.c \
-	grub-core/io/xzio.c grub-core/kern/arm/dl_helper.c \
+	grub-core/io/xzio.c grub-core/io/zstdio.c \
+	grub-core/kern/arm/dl_helper.c \
 	grub-core/kern/arm64/dl_helper.c \
 	grub-core/kern/ia64/dl_helper.c \
 	grub-core/kern/loongarch64/dl_helper.c grub-core/lib/LzFind.c \
@@ -3743,6 +3793,7 @@ libgrubgcry_a_SOURCES = grub-core/lib/libgcrypt-grub/cipher/arcfour.c \
 	grub-core/lib/libgcrypt-grub/cipher/hash-common.c \
 	grub-core/lib/libgcrypt-grub/cipher/idea.c \
 	grub-core/lib/libgcrypt-grub/cipher/init.c \
+	grub-core/lib/libgcrypt-grub/cipher/kdf.c \
 	grub-core/lib/libgcrypt-grub/cipher/keccak.c \
 	grub-core/lib/libgcrypt-grub/cipher/md4.c \
 	grub-core/lib/libgcrypt-grub/cipher/md5.c \
@@ -3769,42 +3820,42 @@ libgrubgcry_a_CPPFLAGS = $(AM_CPPFLAGS) $(CPPFLAGS_LIBRARY) \
 libgrubgcry_a_CCASFLAGS = $(AM_CCASFLAGS) $(CCASFLAGS_LIBRARY)
 grub_mkimage_SOURCES = grub-core/kern/emu/argp_common.c grub-core/osdep/config.c grub-core/osdep/init.c util/config.c util/grub-mkimage.c util/grub-mkimage32.c util/grub-mkimage64.c util/mkimage.c util/resolve.c 
 nodist_grub_mkimage_SOURCES = 
-grub_mkimage_LDADD = libgrubmods.a libgrubgcry.a libgrubkern.a grub-core/lib/gnulib/libgnu.a $(LIBLZMA) $(LIBINTL) $(LIBDEVMAPPER) $(LIBZFS) $(LIBNVPAIR) $(LIBGEOM) 
+grub_mkimage_LDADD = libgrubmods.a libgrubkern.a libgrubgcry.a grub-core/lib/gnulib/libgnu.a $(LIBLZMA) $(LIBINTL) $(LIBDEVMAPPER) $(LIBZFS) $(LIBNVPAIR) $(LIBGEOM) 
 grub_mkimage_CFLAGS = $(AM_CFLAGS) $(CFLAGS_PROGRAM) 
 grub_mkimage_LDFLAGS = $(AM_LDFLAGS) $(LDFLAGS_PROGRAM) 
 grub_mkimage_CPPFLAGS = $(AM_CPPFLAGS) $(CPPFLAGS_PROGRAM) 
 grub_mkimage_CCASFLAGS = $(AM_CCASFLAGS) $(CCASFLAGS_PROGRAM) 
 @COND_GRUB_PROTECT_TRUE@grub_protect_SOURCES = grub-core/commands/tpm2_key_protector/args.c grub-core/commands/tpm2_key_protector/tpm2key_asn1_tab.c grub-core/kern/emu/argp_common.c grub-core/lib/tss2/buffer.c grub-core/lib/tss2/tpm2_cmd.c grub-core/lib/tss2/tss2_mu.c grub-core/osdep/init.c util/grub-protect.c util/probe.c 
 @COND_GRUB_PROTECT_TRUE@nodist_grub_protect_SOURCES = 
-@COND_GRUB_PROTECT_TRUE@grub_protect_LDADD = libgrubmods.a libgrubgcry.a libgrubkern.a grub-core/lib/gnulib/libgnu.a $(LIBTASN1) $(LIBINTL) $(LIBDEVMAPPER) $(LIBUTIL) $(LIBZFS) $(LIBNVPAIR) $(LIBGEOM) 
+@COND_GRUB_PROTECT_TRUE@grub_protect_LDADD = libgrubmods.a libgrubkern.a libgrubgcry.a grub-core/lib/gnulib/libgnu.a $(LIBTASN1) $(LIBINTL) $(LIBDEVMAPPER) $(LIBUTIL) $(LIBZFS) $(LIBNVPAIR) $(LIBGEOM) 
 @COND_GRUB_PROTECT_TRUE@grub_protect_CFLAGS = $(AM_CFLAGS) $(CFLAGS_PROGRAM) -I$(srcdir)/grub-core/lib/tss2 -I$(srcdir)/grub-core/commands/tpm2_key_protector 
 @COND_GRUB_PROTECT_TRUE@grub_protect_LDFLAGS = $(AM_LDFLAGS) $(LDFLAGS_PROGRAM) 
 @COND_GRUB_PROTECT_TRUE@grub_protect_CPPFLAGS = $(AM_CPPFLAGS) $(CPPFLAGS_PROGRAM) 
 @COND_GRUB_PROTECT_TRUE@grub_protect_CCASFLAGS = $(AM_CCASFLAGS) $(CCASFLAGS_PROGRAM) 
 grub_mkrelpath_SOURCES = grub-core/kern/emu/argp_common.c grub-core/osdep/init.c util/grub-mkrelpath.c 
 nodist_grub_mkrelpath_SOURCES = 
-grub_mkrelpath_LDADD = libgrubmods.a libgrubgcry.a libgrubkern.a grub-core/lib/gnulib/libgnu.a $(LIBINTL) $(LIBDEVMAPPER) $(LIBUTIL) $(LIBZFS) $(LIBNVPAIR) $(LIBGEOM) 
+grub_mkrelpath_LDADD = libgrubmods.a libgrubkern.a libgrubgcry.a grub-core/lib/gnulib/libgnu.a $(LIBINTL) $(LIBDEVMAPPER) $(LIBUTIL) $(LIBZFS) $(LIBNVPAIR) $(LIBGEOM) 
 grub_mkrelpath_CFLAGS = $(AM_CFLAGS) $(CFLAGS_PROGRAM) 
 grub_mkrelpath_LDFLAGS = $(AM_LDFLAGS) $(LDFLAGS_PROGRAM) 
 grub_mkrelpath_CPPFLAGS = $(AM_CPPFLAGS) $(CPPFLAGS_PROGRAM) 
 grub_mkrelpath_CCASFLAGS = $(AM_CCASFLAGS) $(CCASFLAGS_PROGRAM) 
 grub_script_check_SOURCES = grub-core/kern/emu/argp_common.c grub-core/osdep/init.c util/grub-script-check.c 
 nodist_grub_script_check_SOURCES = 
-grub_script_check_LDADD = libgrubmods.a libgrubgcry.a libgrubkern.a grub-core/lib/gnulib/libgnu.a $(LIBINTL) $(LIBDEVMAPPER) $(LIBZFS) $(LIBNVPAIR) $(LIBGEOM) 
+grub_script_check_LDADD = libgrubmods.a libgrubkern.a libgrubgcry.a grub-core/lib/gnulib/libgnu.a $(LIBINTL) $(LIBDEVMAPPER) $(LIBZFS) $(LIBNVPAIR) $(LIBGEOM) 
 grub_script_check_CFLAGS = $(AM_CFLAGS) $(CFLAGS_PROGRAM) 
 grub_script_check_LDFLAGS = $(AM_LDFLAGS) $(LDFLAGS_PROGRAM) 
 grub_script_check_CPPFLAGS = $(AM_CPPFLAGS) $(CPPFLAGS_PROGRAM) 
 grub_script_check_CCASFLAGS = $(AM_CCASFLAGS) $(CCASFLAGS_PROGRAM) 
 grub_editenv_SOURCES = grub-core/osdep/compress.c grub-core/osdep/config.c grub-core/osdep/init.c util/config.c util/editenv.c util/grub-editenv.c util/grub-install-common.c util/grub-mkimage32.c util/grub-mkimage64.c util/mkimage.c util/resolve.c 
 nodist_grub_editenv_SOURCES = 
-grub_editenv_LDADD = $(LIBLZMA) libgrubmods.a libgrubgcry.a libgrubkern.a grub-core/lib/gnulib/libgnu.a $(LIBINTL) $(LIBDEVMAPPER) $(LIBZFS) $(LIBNVPAIR) $(LIBGEOM) 
+grub_editenv_LDADD = $(LIBLZMA) libgrubmods.a libgrubkern.a libgrubgcry.a grub-core/lib/gnulib/libgnu.a $(LIBINTL) $(LIBDEVMAPPER) $(LIBZFS) $(LIBNVPAIR) $(LIBGEOM) 
 grub_editenv_CFLAGS = $(AM_CFLAGS) $(CFLAGS_PROGRAM) 
 grub_editenv_LDFLAGS = $(AM_LDFLAGS) $(LDFLAGS_PROGRAM) 
 grub_editenv_CPPFLAGS = $(AM_CPPFLAGS) $(CPPFLAGS_PROGRAM) 
 grub_editenv_CCASFLAGS = $(AM_CCASFLAGS) $(CCASFLAGS_PROGRAM) 
 grub_mkpasswd_pbkdf2_SOURCES = grub-core/kern/emu/argp_common.c grub-core/osdep/init.c grub-core/osdep/random.c util/grub-mkpasswd-pbkdf2.c 
 nodist_grub_mkpasswd_pbkdf2_SOURCES = 
-grub_mkpasswd_pbkdf2_LDADD = libgrubmods.a libgrubgcry.a libgrubkern.a grub-core/lib/gnulib/libgnu.a $(LIBINTL) $(LIBDEVMAPPER) $(LIBZFS) $(LIBNVPAIR) $(LIBGEOM) 
+grub_mkpasswd_pbkdf2_LDADD = libgrubmods.a libgrubkern.a libgrubgcry.a grub-core/lib/gnulib/libgnu.a $(LIBINTL) $(LIBDEVMAPPER) $(LIBZFS) $(LIBNVPAIR) $(LIBGEOM) 
 grub_mkpasswd_pbkdf2_CFLAGS = $(AM_CFLAGS) $(CFLAGS_PROGRAM) 
 grub_mkpasswd_pbkdf2_LDFLAGS = $(AM_LDFLAGS) $(LDFLAGS_PROGRAM) 
 grub_mkpasswd_pbkdf2_CPPFLAGS = $(AM_CPPFLAGS) $(CPPFLAGS_PROGRAM) 
@@ -3818,28 +3869,28 @@ grub_mkpasswd_pbkdf2_CCASFLAGS = $(AM_CCASFLAGS) $(CCASFLAGS_PROGRAM)
 @COND_APPLE_LINKER_TRUE@grub_macho2img_CCASFLAGS = $(AM_CCASFLAGS) $(CCASFLAGS_PROGRAM) 
 grub_fstest_SOURCES = grub-core/disk/host.c grub-core/kern/emu/hostfs.c grub-core/osdep/init.c util/grub-fstest.c 
 nodist_grub_fstest_SOURCES = grub_fstest_init.c 
-grub_fstest_LDADD = libgrubmods.a libgrubgcry.a libgrubkern.a grub-core/lib/gnulib/libgnu.a $(LIBINTL) $(LIBDEVMAPPER) $(LIBUTIL) $(LIBZFS) $(LIBNVPAIR) $(LIBGEOM) 
+grub_fstest_LDADD = libgrubmods.a libgrubkern.a libgrubgcry.a grub-core/lib/gnulib/libgnu.a $(LIBINTL) $(LIBDEVMAPPER) $(LIBUTIL) $(LIBZFS) $(LIBNVPAIR) $(LIBGEOM) 
 grub_fstest_CFLAGS = $(AM_CFLAGS) $(CFLAGS_PROGRAM) 
 grub_fstest_LDFLAGS = $(AM_LDFLAGS) $(LDFLAGS_PROGRAM) 
 grub_fstest_CPPFLAGS = $(AM_CPPFLAGS) $(CPPFLAGS_PROGRAM) 
 grub_fstest_CCASFLAGS = $(AM_CCASFLAGS) $(CCASFLAGS_PROGRAM) 
 @COND_GRUB_MOUNT_TRUE@grub_mount_SOURCES = grub-core/disk/host.c grub-core/kern/emu/hostfs.c grub-core/osdep/init.c util/grub-mount.c 
 @COND_GRUB_MOUNT_TRUE@nodist_grub_mount_SOURCES = grub_fstest_init.c 
-@COND_GRUB_MOUNT_TRUE@grub_mount_LDADD = libgrubmods.a libgrubgcry.a libgrubkern.a grub-core/lib/gnulib/libgnu.a $(LIBINTL) $(LIBDEVMAPPER) $(LIBZFS) $(LIBNVPAIR) $(LIBGEOM) $(FUSE_LIBS) 
+@COND_GRUB_MOUNT_TRUE@grub_mount_LDADD = libgrubmods.a libgrubkern.a libgrubgcry.a grub-core/lib/gnulib/libgnu.a $(LIBINTL) $(LIBDEVMAPPER) $(LIBZFS) $(LIBNVPAIR) $(LIBGEOM) $(FUSE_LIBS) 
 @COND_GRUB_MOUNT_TRUE@grub_mount_CFLAGS = $(AM_CFLAGS) $(CFLAGS_PROGRAM) $(FUSE_CFLAGS) 
 @COND_GRUB_MOUNT_TRUE@grub_mount_LDFLAGS = $(AM_LDFLAGS) $(LDFLAGS_PROGRAM) 
 @COND_GRUB_MOUNT_TRUE@grub_mount_CPPFLAGS = $(AM_CPPFLAGS) $(CPPFLAGS_PROGRAM) 
 @COND_GRUB_MOUNT_TRUE@grub_mount_CCASFLAGS = $(AM_CCASFLAGS) $(CCASFLAGS_PROGRAM) 
 @COND_GRUB_MKFONT_TRUE@grub_mkfont_SOURCES = grub-core/kern/emu/argp_common.c grub-core/osdep/init.c util/grub-mkfont.c 
 @COND_GRUB_MKFONT_TRUE@nodist_grub_mkfont_SOURCES = 
-@COND_GRUB_MKFONT_TRUE@grub_mkfont_LDADD = libgrubmods.a libgrubgcry.a libgrubkern.a grub-core/lib/gnulib/libgnu.a $(FREETYPE_LIBS) $(LIBINTL) $(LIBDEVMAPPER) $(LIBZFS) $(LIBNVPAIR) $(LIBGEOM) 
+@COND_GRUB_MKFONT_TRUE@grub_mkfont_LDADD = libgrubmods.a libgrubkern.a libgrubgcry.a grub-core/lib/gnulib/libgnu.a $(FREETYPE_LIBS) $(LIBINTL) $(LIBDEVMAPPER) $(LIBZFS) $(LIBNVPAIR) $(LIBGEOM) 
 @COND_GRUB_MKFONT_TRUE@grub_mkfont_CFLAGS = $(AM_CFLAGS) $(CFLAGS_PROGRAM) $(FREETYPE_CFLAGS) 
 @COND_GRUB_MKFONT_TRUE@grub_mkfont_LDFLAGS = $(AM_LDFLAGS) $(LDFLAGS_PROGRAM) 
 @COND_GRUB_MKFONT_TRUE@grub_mkfont_CPPFLAGS = $(AM_CPPFLAGS) $(CPPFLAGS_PROGRAM) -DGRUB_MKFONT=1 
 @COND_GRUB_MKFONT_TRUE@grub_mkfont_CCASFLAGS = $(AM_CCASFLAGS) $(CCASFLAGS_PROGRAM) 
 grub_probe_SOURCES = grub-core/kern/emu/argp_common.c grub-core/osdep/init.c grub-core/osdep/ofpath.c util/grub-probe.c util/probe.c 
 nodist_grub_probe_SOURCES = 
-grub_probe_LDADD = libgrubmods.a libgrubgcry.a libgrubkern.a grub-core/lib/gnulib/libgnu.a $(LIBINTL) $(LIBDEVMAPPER) $(LIBUTIL) $(LIBZFS) $(LIBNVPAIR) $(LIBGEOM) 
+grub_probe_LDADD = libgrubmods.a libgrubkern.a libgrubgcry.a grub-core/lib/gnulib/libgnu.a $(LIBINTL) $(LIBDEVMAPPER) $(LIBUTIL) $(LIBZFS) $(LIBNVPAIR) $(LIBGEOM) 
 grub_probe_CFLAGS = $(AM_CFLAGS) $(CFLAGS_PROGRAM) 
 grub_probe_LDFLAGS = $(AM_LDFLAGS) $(LDFLAGS_PROGRAM) 
 grub_probe_CPPFLAGS = $(AM_CPPFLAGS) $(CPPFLAGS_PROGRAM) 
@@ -3860,119 +3911,119 @@ grub_sparc64_setup_CPPFLAGS = $(AM_CPPFLAGS) $(CPPFLAGS_PROGRAM) -DGRUB_SETUP_FU
 grub_sparc64_setup_CCASFLAGS = $(AM_CCASFLAGS) $(CCASFLAGS_PROGRAM) 
 grub_ofpathname_SOURCES = grub-core/osdep/init.c grub-core/osdep/ofpath.c util/ieee1275/grub-ofpathname.c 
 nodist_grub_ofpathname_SOURCES = 
-grub_ofpathname_LDADD = libgrubmods.a libgrubgcry.a libgrubkern.a grub-core/lib/gnulib/libgnu.a $(LIBINTL) $(LIBDEVMAPPER) $(LIBUTIL) $(LIBZFS) $(LIBNVPAIR) $(LIBGEOM) 
+grub_ofpathname_LDADD = libgrubmods.a libgrubkern.a libgrubgcry.a grub-core/lib/gnulib/libgnu.a $(LIBINTL) $(LIBDEVMAPPER) $(LIBUTIL) $(LIBZFS) $(LIBNVPAIR) $(LIBGEOM) 
 grub_ofpathname_CFLAGS = $(AM_CFLAGS) $(CFLAGS_PROGRAM) 
 grub_ofpathname_LDFLAGS = $(AM_LDFLAGS) $(LDFLAGS_PROGRAM) 
 grub_ofpathname_CPPFLAGS = $(AM_CPPFLAGS) $(CPPFLAGS_PROGRAM) 
 grub_ofpathname_CCASFLAGS = $(AM_CCASFLAGS) $(CCASFLAGS_PROGRAM) 
 grub_mklayout_SOURCES = grub-core/kern/emu/argp_common.c grub-core/osdep/init.c util/grub-mklayout.c 
 nodist_grub_mklayout_SOURCES = 
-grub_mklayout_LDADD = libgrubmods.a libgrubgcry.a libgrubkern.a grub-core/lib/gnulib/libgnu.a $(LIBINTL) $(LIBDEVMAPPER) $(LIBZFS) $(LIBNVPAIR) $(LIBGEOM) 
+grub_mklayout_LDADD = libgrubmods.a libgrubkern.a libgrubgcry.a grub-core/lib/gnulib/libgnu.a $(LIBINTL) $(LIBDEVMAPPER) $(LIBZFS) $(LIBNVPAIR) $(LIBGEOM) 
 grub_mklayout_CFLAGS = $(AM_CFLAGS) $(CFLAGS_PROGRAM) 
 grub_mklayout_LDFLAGS = $(AM_LDFLAGS) $(LDFLAGS_PROGRAM) 
 grub_mklayout_CPPFLAGS = $(AM_CPPFLAGS) $(CPPFLAGS_PROGRAM) 
 grub_mklayout_CCASFLAGS = $(AM_CCASFLAGS) $(CCASFLAGS_PROGRAM) 
 grub_macbless_SOURCES = grub-core/kern/emu/argp_common.c grub-core/osdep/init.c util/grub-macbless.c 
 nodist_grub_macbless_SOURCES = 
-grub_macbless_LDADD = libgrubmods.a libgrubgcry.a libgrubkern.a grub-core/lib/gnulib/libgnu.a $(LIBINTL) $(LIBDEVMAPPER) $(LIBUTIL) $(LIBZFS) $(LIBNVPAIR) $(LIBGEOM) 
+grub_macbless_LDADD = libgrubmods.a libgrubkern.a libgrubgcry.a grub-core/lib/gnulib/libgnu.a $(LIBINTL) $(LIBDEVMAPPER) $(LIBUTIL) $(LIBZFS) $(LIBNVPAIR) $(LIBGEOM) 
 grub_macbless_CFLAGS = $(AM_CFLAGS) $(CFLAGS_PROGRAM) 
 grub_macbless_LDFLAGS = $(AM_LDFLAGS) $(LDFLAGS_PROGRAM) 
 grub_macbless_CPPFLAGS = $(AM_CPPFLAGS) $(CPPFLAGS_PROGRAM) 
 grub_macbless_CCASFLAGS = $(AM_CCASFLAGS) $(CCASFLAGS_PROGRAM) 
 @COND_HAVE_EXEC_TRUE@grub_mkrescue_SOURCES = grub-core/disk/host.c grub-core/kern/emu/argp_common.c grub-core/kern/emu/hostfs.c grub-core/lib/reed_solomon.c grub-core/osdep/blocklist.c grub-core/osdep/compress.c grub-core/osdep/config.c grub-core/osdep/init.c grub-core/osdep/ofpath.c grub-core/osdep/platform.c grub-core/osdep/platform_unix.c grub-core/osdep/random.c util/config.c util/editenv.c util/glue-efi.c util/grub-install-common.c util/grub-mkimage32.c util/grub-mkimage64.c util/grub-mkrescue.c util/mkimage.c util/render-label.c util/resolve.c util/setup_bios.c util/setup_sparc.c 
 @COND_HAVE_EXEC_TRUE@nodist_grub_mkrescue_SOURCES = 
-@COND_HAVE_EXEC_TRUE@grub_mkrescue_LDADD = $(LIBLZMA) libgrubmods.a libgrubgcry.a libgrubkern.a grub-core/lib/gnulib/libgnu.a $(LIBINTL) $(LIBDEVMAPPER) $(LIBUTIL) $(LIBZFS) $(LIBNVPAIR) $(LIBGEOM) 
+@COND_HAVE_EXEC_TRUE@grub_mkrescue_LDADD = $(LIBLZMA) libgrubmods.a libgrubkern.a libgrubgcry.a grub-core/lib/gnulib/libgnu.a $(LIBINTL) $(LIBDEVMAPPER) $(LIBUTIL) $(LIBZFS) $(LIBNVPAIR) $(LIBGEOM) 
 @COND_HAVE_EXEC_TRUE@grub_mkrescue_CFLAGS = $(AM_CFLAGS) $(CFLAGS_PROGRAM) 
 @COND_HAVE_EXEC_TRUE@grub_mkrescue_LDFLAGS = $(AM_LDFLAGS) $(LDFLAGS_PROGRAM) 
 @COND_HAVE_EXEC_TRUE@grub_mkrescue_CPPFLAGS = $(AM_CPPFLAGS) $(CPPFLAGS_PROGRAM) 
 @COND_HAVE_EXEC_TRUE@grub_mkrescue_CCASFLAGS = $(AM_CCASFLAGS) $(CCASFLAGS_PROGRAM) 
 grub_mkstandalone_SOURCES = grub-core/disk/host.c grub-core/kern/emu/argp_common.c grub-core/kern/emu/hostfs.c grub-core/lib/reed_solomon.c grub-core/osdep/blocklist.c grub-core/osdep/compress.c grub-core/osdep/config.c grub-core/osdep/init.c grub-core/osdep/ofpath.c grub-core/osdep/platform.c grub-core/osdep/platform_unix.c grub-core/osdep/random.c util/config.c util/editenv.c util/glue-efi.c util/grub-install-common.c util/grub-mkimage32.c util/grub-mkimage64.c util/grub-mkstandalone.c util/mkimage.c util/render-label.c util/resolve.c util/setup_bios.c util/setup_sparc.c 
 nodist_grub_mkstandalone_SOURCES = 
-grub_mkstandalone_LDADD = $(LIBLZMA) libgrubmods.a libgrubgcry.a libgrubkern.a grub-core/lib/gnulib/libgnu.a $(LIBINTL) $(LIBDEVMAPPER) $(LIBUTIL) $(LIBZFS) $(LIBNVPAIR) $(LIBGEOM) 
+grub_mkstandalone_LDADD = $(LIBLZMA) libgrubmods.a libgrubkern.a libgrubgcry.a grub-core/lib/gnulib/libgnu.a $(LIBINTL) $(LIBDEVMAPPER) $(LIBUTIL) $(LIBZFS) $(LIBNVPAIR) $(LIBGEOM) 
 grub_mkstandalone_CFLAGS = $(AM_CFLAGS) $(CFLAGS_PROGRAM) 
 grub_mkstandalone_LDFLAGS = $(AM_LDFLAGS) $(LDFLAGS_PROGRAM) 
 grub_mkstandalone_CPPFLAGS = $(AM_CPPFLAGS) $(CPPFLAGS_PROGRAM) 
 grub_mkstandalone_CCASFLAGS = $(AM_CCASFLAGS) $(CCASFLAGS_PROGRAM) 
 grub_install_SOURCES = grub-core/disk/host.c grub-core/kern/emu/argp_common.c grub-core/kern/emu/hostfs.c grub-core/lib/reed_solomon.c grub-core/osdep/blocklist.c grub-core/osdep/compress.c grub-core/osdep/config.c grub-core/osdep/init.c grub-core/osdep/ofpath.c grub-core/osdep/platform.c grub-core/osdep/platform_unix.c grub-core/osdep/random.c util/config.c util/editenv.c util/grub-install-common.c util/grub-install.c util/grub-mkimage32.c util/grub-mkimage64.c util/mkimage.c util/probe.c util/render-label.c util/resolve.c util/setup_bios.c util/setup_sparc.c 
 nodist_grub_install_SOURCES = 
-grub_install_LDADD = $(LIBLZMA) libgrubmods.a libgrubgcry.a libgrubkern.a grub-core/lib/gnulib/libgnu.a $(LIBINTL) $(LIBDEVMAPPER) $(LIBUTIL) $(LIBZFS) $(LIBNVPAIR) $(LIBGEOM) 
+grub_install_LDADD = $(LIBLZMA) libgrubmods.a libgrubkern.a libgrubgcry.a grub-core/lib/gnulib/libgnu.a $(LIBINTL) $(LIBDEVMAPPER) $(LIBUTIL) $(LIBZFS) $(LIBNVPAIR) $(LIBGEOM) 
 grub_install_CFLAGS = $(AM_CFLAGS) $(CFLAGS_PROGRAM) 
 grub_install_LDFLAGS = $(AM_LDFLAGS) $(LDFLAGS_PROGRAM) 
 grub_install_CPPFLAGS = $(AM_CPPFLAGS) $(CPPFLAGS_PROGRAM) 
 grub_install_CCASFLAGS = $(AM_CCASFLAGS) $(CCASFLAGS_PROGRAM) 
 grub_mknetdir_SOURCES = grub-core/kern/emu/argp_common.c grub-core/lib/reed_solomon.c grub-core/osdep/blocklist.c grub-core/osdep/compress.c grub-core/osdep/config.c grub-core/osdep/init.c grub-core/osdep/ofpath.c grub-core/osdep/platform.c grub-core/osdep/platform_unix.c grub-core/osdep/random.c util/config.c util/editenv.c util/grub-install-common.c util/grub-mkimage32.c util/grub-mkimage64.c util/grub-mknetdir.c util/mkimage.c util/resolve.c util/setup_bios.c util/setup_sparc.c 
 nodist_grub_mknetdir_SOURCES = 
-grub_mknetdir_LDADD = $(LIBLZMA) libgrubmods.a libgrubgcry.a libgrubkern.a grub-core/lib/gnulib/libgnu.a $(LIBINTL) $(LIBDEVMAPPER) $(LIBUTIL) $(LIBZFS) $(LIBNVPAIR) $(LIBGEOM) 
+grub_mknetdir_LDADD = $(LIBLZMA) libgrubmods.a libgrubkern.a libgrubgcry.a grub-core/lib/gnulib/libgnu.a $(LIBINTL) $(LIBDEVMAPPER) $(LIBUTIL) $(LIBZFS) $(LIBNVPAIR) $(LIBGEOM) 
 grub_mknetdir_CFLAGS = $(AM_CFLAGS) $(CFLAGS_PROGRAM) 
 grub_mknetdir_LDFLAGS = $(AM_LDFLAGS) $(LDFLAGS_PROGRAM) 
 grub_mknetdir_CPPFLAGS = $(AM_CPPFLAGS) $(CPPFLAGS_PROGRAM) 
 grub_mknetdir_CCASFLAGS = $(AM_CCASFLAGS) $(CCASFLAGS_PROGRAM) 
 example_unit_test_SOURCES = grub-core/kern/list.c grub-core/kern/misc.c grub-core/tests/lib/test.c tests/example_unit_test.c tests/lib/unit_test.c 
 nodist_example_unit_test_SOURCES = 
-example_unit_test_LDADD = libgrubmods.a libgrubgcry.a libgrubkern.a grub-core/lib/gnulib/libgnu.a $(LIBDEVMAPPER) $(LIBZFS) $(LIBNVPAIR) $(LIBGEOM) 
+example_unit_test_LDADD = libgrubmods.a libgrubkern.a libgrubgcry.a grub-core/lib/gnulib/libgnu.a $(LIBDEVMAPPER) $(LIBZFS) $(LIBNVPAIR) $(LIBGEOM) 
 example_unit_test_CFLAGS = $(AM_CFLAGS) $(CFLAGS_PROGRAM) 
 example_unit_test_LDFLAGS = $(AM_LDFLAGS) $(LDFLAGS_PROGRAM) 
 example_unit_test_CPPFLAGS = $(AM_CPPFLAGS) $(CPPFLAGS_PROGRAM) 
 example_unit_test_CCASFLAGS = $(AM_CCASFLAGS) $(CCASFLAGS_PROGRAM) 
 printf_test_SOURCES = grub-core/kern/list.c grub-core/kern/misc.c grub-core/tests/lib/test.c tests/lib/unit_test.c tests/printf_unit_test.c 
 nodist_printf_test_SOURCES = 
-printf_test_LDADD = libgrubmods.a libgrubgcry.a libgrubkern.a grub-core/lib/gnulib/libgnu.a $(LIBDEVMAPPER) $(LIBZFS) $(LIBNVPAIR) $(LIBGEOM) 
+printf_test_LDADD = libgrubmods.a libgrubkern.a libgrubgcry.a grub-core/lib/gnulib/libgnu.a $(LIBDEVMAPPER) $(LIBZFS) $(LIBNVPAIR) $(LIBGEOM) 
 printf_test_CFLAGS = $(AM_CFLAGS) $(CFLAGS_PROGRAM) 
 printf_test_LDFLAGS = $(AM_LDFLAGS) $(LDFLAGS_PROGRAM) 
 printf_test_CPPFLAGS = $(AM_CPPFLAGS) $(CPPFLAGS_PROGRAM) 
 printf_test_CCASFLAGS = $(AM_CCASFLAGS) $(CCASFLAGS_PROGRAM) 
 date_test_SOURCES = grub-core/kern/list.c grub-core/kern/misc.c grub-core/tests/lib/test.c tests/date_unit_test.c tests/lib/unit_test.c 
 nodist_date_test_SOURCES = 
-date_test_LDADD = libgrubmods.a libgrubgcry.a libgrubkern.a grub-core/lib/gnulib/libgnu.a $(LIBDEVMAPPER) $(LIBZFS) $(LIBNVPAIR) $(LIBGEOM) 
+date_test_LDADD = libgrubmods.a libgrubkern.a libgrubgcry.a grub-core/lib/gnulib/libgnu.a $(LIBDEVMAPPER) $(LIBZFS) $(LIBNVPAIR) $(LIBGEOM) 
 date_test_CFLAGS = $(AM_CFLAGS) $(CFLAGS_PROGRAM) 
 date_test_LDFLAGS = $(AM_LDFLAGS) $(LDFLAGS_PROGRAM) 
 date_test_CPPFLAGS = $(AM_CPPFLAGS) $(CPPFLAGS_PROGRAM) 
 date_test_CCASFLAGS = $(AM_CCASFLAGS) $(CCASFLAGS_PROGRAM) 
 @COND_HAVE_CXX_TRUE@priority_queue_unit_test_SOURCES = grub-core/kern/list.c grub-core/kern/misc.c grub-core/lib/priority_queue.c grub-core/tests/lib/test.c tests/lib/unit_test.c tests/priority_queue_unit_test.cc 
 @COND_HAVE_CXX_TRUE@nodist_priority_queue_unit_test_SOURCES = 
-@COND_HAVE_CXX_TRUE@priority_queue_unit_test_LDADD = libgrubmods.a libgrubgcry.a libgrubkern.a grub-core/lib/gnulib/libgnu.a $(LIBDEVMAPPER) $(LIBZFS) $(LIBNVPAIR) $(LIBGEOM) 
+@COND_HAVE_CXX_TRUE@priority_queue_unit_test_LDADD = libgrubmods.a libgrubkern.a libgrubgcry.a grub-core/lib/gnulib/libgnu.a $(LIBDEVMAPPER) $(LIBZFS) $(LIBNVPAIR) $(LIBGEOM) 
 @COND_HAVE_CXX_TRUE@priority_queue_unit_test_CFLAGS = $(AM_CFLAGS) $(CFLAGS_PROGRAM) 
 @COND_HAVE_CXX_TRUE@priority_queue_unit_test_LDFLAGS = $(AM_LDFLAGS) $(LDFLAGS_PROGRAM) 
 @COND_HAVE_CXX_TRUE@priority_queue_unit_test_CPPFLAGS = $(AM_CPPFLAGS) $(CPPFLAGS_PROGRAM) 
 @COND_HAVE_CXX_TRUE@priority_queue_unit_test_CCASFLAGS = $(AM_CCASFLAGS) $(CCASFLAGS_PROGRAM) 
 cmp_test_SOURCES = grub-core/kern/list.c grub-core/kern/misc.c grub-core/tests/lib/test.c tests/cmp_unit_test.c tests/lib/unit_test.c 
 nodist_cmp_test_SOURCES = 
-cmp_test_LDADD = libgrubmods.a libgrubgcry.a libgrubkern.a grub-core/lib/gnulib/libgnu.a $(LIBDEVMAPPER) $(LIBZFS) $(LIBNVPAIR) $(LIBGEOM) 
+cmp_test_LDADD = libgrubmods.a libgrubkern.a libgrubgcry.a grub-core/lib/gnulib/libgnu.a $(LIBDEVMAPPER) $(LIBZFS) $(LIBNVPAIR) $(LIBGEOM) 
 cmp_test_CFLAGS = $(AM_CFLAGS) $(CFLAGS_PROGRAM) 
 cmp_test_LDFLAGS = $(AM_LDFLAGS) $(LDFLAGS_PROGRAM) 
 cmp_test_CPPFLAGS = $(AM_CPPFLAGS) $(CPPFLAGS_PROGRAM) 
 cmp_test_CCASFLAGS = $(AM_CCASFLAGS) $(CCASFLAGS_PROGRAM) 
 grub_menulst2cfg_SOURCES = grub-core/lib/i386/pc/vesa_modes_table.c grub-core/lib/legacy_parse.c grub-core/osdep/init.c util/grub-menulst2cfg.c 
 nodist_grub_menulst2cfg_SOURCES = 
-grub_menulst2cfg_LDADD = libgrubmods.a libgrubgcry.a libgrubkern.a grub-core/lib/gnulib/libgnu.a $(LIBINTL) $(LIBDEVMAPPER) $(LIBZFS) $(LIBNVPAIR) $(LIBGEOM) 
+grub_menulst2cfg_LDADD = libgrubmods.a libgrubkern.a libgrubgcry.a grub-core/lib/gnulib/libgnu.a $(LIBINTL) $(LIBDEVMAPPER) $(LIBZFS) $(LIBNVPAIR) $(LIBGEOM) 
 grub_menulst2cfg_CFLAGS = $(AM_CFLAGS) $(CFLAGS_PROGRAM) 
 grub_menulst2cfg_LDFLAGS = $(AM_LDFLAGS) $(LDFLAGS_PROGRAM) 
 grub_menulst2cfg_CPPFLAGS = $(AM_CPPFLAGS) $(CPPFLAGS_PROGRAM) 
 grub_menulst2cfg_CCASFLAGS = $(AM_CCASFLAGS) $(CCASFLAGS_PROGRAM) 
 grub_syslinux2cfg_SOURCES = grub-core/disk/host.c grub-core/kern/emu/argp_common.c grub-core/kern/emu/hostfs.c grub-core/lib/getline.c grub-core/lib/syslinux_parse.c grub-core/osdep/init.c util/grub-syslinux2cfg.c 
 nodist_grub_syslinux2cfg_SOURCES = 
-grub_syslinux2cfg_LDADD = libgrubmods.a libgrubgcry.a libgrubkern.a grub-core/lib/gnulib/libgnu.a $(LIBINTL) $(LIBDEVMAPPER) $(LIBZFS) $(LIBNVPAIR) $(LIBGEOM) 
+grub_syslinux2cfg_LDADD = libgrubmods.a libgrubkern.a libgrubgcry.a grub-core/lib/gnulib/libgnu.a $(LIBINTL) $(LIBDEVMAPPER) $(LIBZFS) $(LIBNVPAIR) $(LIBGEOM) 
 grub_syslinux2cfg_CFLAGS = $(AM_CFLAGS) $(CFLAGS_PROGRAM) 
 grub_syslinux2cfg_LDFLAGS = $(AM_LDFLAGS) $(LDFLAGS_PROGRAM) 
 grub_syslinux2cfg_CPPFLAGS = $(AM_CPPFLAGS) $(CPPFLAGS_PROGRAM) 
 grub_syslinux2cfg_CCASFLAGS = $(AM_CCASFLAGS) $(CCASFLAGS_PROGRAM) 
 grub_glue_efi_SOURCES = grub-core/kern/emu/argp_common.c grub-core/osdep/init.c util/glue-efi.c util/grub-glue-efi.c 
 nodist_grub_glue_efi_SOURCES = 
-grub_glue_efi_LDADD = libgrubmods.a libgrubgcry.a libgrubkern.a grub-core/lib/gnulib/libgnu.a $(LIBINTL) $(LIBDEVMAPPER) $(LIBZFS) $(LIBNVPAIR) $(LIBGEOM) 
+grub_glue_efi_LDADD = libgrubmods.a libgrubkern.a libgrubgcry.a grub-core/lib/gnulib/libgnu.a $(LIBINTL) $(LIBDEVMAPPER) $(LIBZFS) $(LIBNVPAIR) $(LIBGEOM) 
 grub_glue_efi_CFLAGS = $(AM_CFLAGS) $(CFLAGS_PROGRAM) 
 grub_glue_efi_LDFLAGS = $(AM_LDFLAGS) $(LDFLAGS_PROGRAM) 
 grub_glue_efi_CPPFLAGS = $(AM_CPPFLAGS) $(CPPFLAGS_PROGRAM) 
 grub_glue_efi_CCASFLAGS = $(AM_CCASFLAGS) $(CCASFLAGS_PROGRAM) 
 grub_render_label_SOURCES = grub-core/disk/host.c grub-core/kern/emu/argp_common.c grub-core/kern/emu/hostfs.c grub-core/osdep/init.c util/grub-render-label.c util/render-label.c 
 nodist_grub_render_label_SOURCES = 
-grub_render_label_LDADD = libgrubmods.a libgrubgcry.a libgrubkern.a grub-core/lib/gnulib/libgnu.a $(LIBINTL) $(LIBDEVMAPPER) $(LIBZFS) $(LIBNVPAIR) $(LIBGEOM) 
+grub_render_label_LDADD = libgrubmods.a libgrubkern.a libgrubgcry.a grub-core/lib/gnulib/libgnu.a $(LIBINTL) $(LIBDEVMAPPER) $(LIBZFS) $(LIBNVPAIR) $(LIBGEOM) 
 grub_render_label_CFLAGS = $(AM_CFLAGS) $(CFLAGS_PROGRAM) 
 grub_render_label_LDFLAGS = $(AM_LDFLAGS) $(LDFLAGS_PROGRAM) 
 grub_render_label_CPPFLAGS = $(AM_CPPFLAGS) $(CPPFLAGS_PROGRAM) 
 grub_render_label_CCASFLAGS = $(AM_CCASFLAGS) $(CCASFLAGS_PROGRAM) 
 grub_file_SOURCES = grub-core/commands/file.c grub-core/commands/file32.c grub-core/commands/file64.c grub-core/disk/host.c grub-core/io/offset.c grub-core/kern/elf.c grub-core/kern/emu/hostfs.c grub-core/loader/i386/xen_file.c grub-core/loader/i386/xen_file32.c grub-core/loader/i386/xen_file64.c grub-core/loader/lzss.c grub-core/loader/macho.c grub-core/loader/macho32.c grub-core/loader/macho64.c grub-core/osdep/init.c util/grub-file.c util/render-label.c 
 nodist_grub_file_SOURCES = 
-grub_file_LDADD = libgrubmods.a libgrubgcry.a libgrubkern.a grub-core/lib/gnulib/libgnu.a $(LIBINTL) $(LIBDEVMAPPER) $(LIBZFS) $(LIBNVPAIR) $(LIBGEOM) 
+grub_file_LDADD = libgrubmods.a libgrubkern.a libgrubgcry.a grub-core/lib/gnulib/libgnu.a $(LIBINTL) $(LIBDEVMAPPER) $(LIBZFS) $(LIBNVPAIR) $(LIBGEOM) 
 grub_file_CFLAGS = $(AM_CFLAGS) $(CFLAGS_PROGRAM) 
 grub_file_LDFLAGS = $(AM_LDFLAGS) $(LDFLAGS_PROGRAM) 
 grub_file_CPPFLAGS = $(AM_CPPFLAGS) $(CPPFLAGS_PROGRAM) 
@@ -4305,6 +4356,9 @@ grub-core/lib/libgcrypt-grub/cipher/libgrubgcry_a-idea.$(OBJEXT):  \
 grub-core/lib/libgcrypt-grub/cipher/libgrubgcry_a-init.$(OBJEXT):  \
 	grub-core/lib/libgcrypt-grub/cipher/$(am__dirstamp) \
 	grub-core/lib/libgcrypt-grub/cipher/$(DEPDIR)/$(am__dirstamp)
+grub-core/lib/libgcrypt-grub/cipher/libgrubgcry_a-kdf.$(OBJEXT):  \
+	grub-core/lib/libgcrypt-grub/cipher/$(am__dirstamp) \
+	grub-core/lib/libgcrypt-grub/cipher/$(DEPDIR)/$(am__dirstamp)
 grub-core/lib/libgcrypt-grub/cipher/libgrubgcry_a-keccak.$(OBJEXT):  \
 	grub-core/lib/libgcrypt-grub/cipher/$(am__dirstamp) \
 	grub-core/lib/libgcrypt-grub/cipher/$(DEPDIR)/$(am__dirstamp)
@@ -4484,10 +4538,16 @@ grub-core/lib/$(DEPDIR)/$(am__dirstamp):
 grub-core/lib/libgrubkern_a-arg.$(OBJEXT):  \
 	grub-core/lib/$(am__dirstamp) \
 	grub-core/lib/$(DEPDIR)/$(am__dirstamp)
+grub-core/lib/libgrubkern_a-argon2.$(OBJEXT):  \
+	grub-core/lib/$(am__dirstamp) \
+	grub-core/lib/$(DEPDIR)/$(am__dirstamp)
 grub-core/lib/libgrubkern_a-crypto.$(OBJEXT):  \
 	grub-core/lib/$(am__dirstamp) \
 	grub-core/lib/$(DEPDIR)/$(am__dirstamp)
 grub-core/lib/libgrubkern_a-disk.$(OBJEXT):  \
+	grub-core/lib/$(am__dirstamp) \
+	grub-core/lib/$(DEPDIR)/$(am__dirstamp)
+grub-core/lib/libgrubkern_a-hwfeatures-gcry.$(OBJEXT):  \
 	grub-core/lib/$(am__dirstamp) \
 	grub-core/lib/$(DEPDIR)/$(am__dirstamp)
 grub-core/lib/json/$(am__dirstamp):
@@ -4794,6 +4854,9 @@ grub-core/io/libgrubmods_a-lzopio.$(OBJEXT):  \
 	grub-core/io/$(am__dirstamp) \
 	grub-core/io/$(DEPDIR)/$(am__dirstamp)
 grub-core/io/libgrubmods_a-xzio.$(OBJEXT):  \
+	grub-core/io/$(am__dirstamp) \
+	grub-core/io/$(DEPDIR)/$(am__dirstamp)
+grub-core/io/libgrubmods_a-zstdio.$(OBJEXT):  \
 	grub-core/io/$(am__dirstamp) \
 	grub-core/io/$(DEPDIR)/$(am__dirstamp)
 grub-core/kern/arm/$(am__dirstamp):
@@ -6081,6 +6144,7 @@ distclean-compile:
 @AMDEP_TRUE@@am__include@ @am__quote@grub-core/io/$(DEPDIR)/libgrubmods_a-gzio.Po@am__quote@ # am--include-marker
 @AMDEP_TRUE@@am__include@ @am__quote@grub-core/io/$(DEPDIR)/libgrubmods_a-lzopio.Po@am__quote@ # am--include-marker
 @AMDEP_TRUE@@am__include@ @am__quote@grub-core/io/$(DEPDIR)/libgrubmods_a-xzio.Po@am__quote@ # am--include-marker
+@AMDEP_TRUE@@am__include@ @am__quote@grub-core/io/$(DEPDIR)/libgrubmods_a-zstdio.Po@am__quote@ # am--include-marker
 @AMDEP_TRUE@@am__include@ @am__quote@grub-core/kern/$(DEPDIR)/cmp_test-list.Po@am__quote@ # am--include-marker
 @AMDEP_TRUE@@am__include@ @am__quote@grub-core/kern/$(DEPDIR)/cmp_test-misc.Po@am__quote@ # am--include-marker
 @AMDEP_TRUE@@am__include@ @am__quote@grub-core/kern/$(DEPDIR)/date_test-list.Po@am__quote@ # am--include-marker
@@ -6145,8 +6209,10 @@ distclean-compile:
 @AMDEP_TRUE@@am__include@ @am__quote@grub-core/lib/$(DEPDIR)/grub_syslinux2cfg-getline.Po@am__quote@ # am--include-marker
 @AMDEP_TRUE@@am__include@ @am__quote@grub-core/lib/$(DEPDIR)/grub_syslinux2cfg-syslinux_parse.Po@am__quote@ # am--include-marker
 @AMDEP_TRUE@@am__include@ @am__quote@grub-core/lib/$(DEPDIR)/libgrubkern_a-arg.Po@am__quote@ # am--include-marker
+@AMDEP_TRUE@@am__include@ @am__quote@grub-core/lib/$(DEPDIR)/libgrubkern_a-argon2.Po@am__quote@ # am--include-marker
 @AMDEP_TRUE@@am__include@ @am__quote@grub-core/lib/$(DEPDIR)/libgrubkern_a-crypto.Po@am__quote@ # am--include-marker
 @AMDEP_TRUE@@am__include@ @am__quote@grub-core/lib/$(DEPDIR)/libgrubkern_a-disk.Po@am__quote@ # am--include-marker
+@AMDEP_TRUE@@am__include@ @am__quote@grub-core/lib/$(DEPDIR)/libgrubkern_a-hwfeatures-gcry.Po@am__quote@ # am--include-marker
 @AMDEP_TRUE@@am__include@ @am__quote@grub-core/lib/$(DEPDIR)/libgrubkern_a-pbkdf2.Po@am__quote@ # am--include-marker
 @AMDEP_TRUE@@am__include@ @am__quote@grub-core/lib/$(DEPDIR)/libgrubmods_a-LzFind.Po@am__quote@ # am--include-marker
 @AMDEP_TRUE@@am__include@ @am__quote@grub-core/lib/$(DEPDIR)/libgrubmods_a-LzmaEnc.Po@am__quote@ # am--include-marker
@@ -6173,6 +6239,7 @@ distclean-compile:
 @AMDEP_TRUE@@am__include@ @am__quote@grub-core/lib/libgcrypt-grub/cipher/$(DEPDIR)/libgrubgcry_a-hash-common.Po@am__quote@ # am--include-marker
 @AMDEP_TRUE@@am__include@ @am__quote@grub-core/lib/libgcrypt-grub/cipher/$(DEPDIR)/libgrubgcry_a-idea.Po@am__quote@ # am--include-marker
 @AMDEP_TRUE@@am__include@ @am__quote@grub-core/lib/libgcrypt-grub/cipher/$(DEPDIR)/libgrubgcry_a-init.Po@am__quote@ # am--include-marker
+@AMDEP_TRUE@@am__include@ @am__quote@grub-core/lib/libgcrypt-grub/cipher/$(DEPDIR)/libgrubgcry_a-kdf.Po@am__quote@ # am--include-marker
 @AMDEP_TRUE@@am__include@ @am__quote@grub-core/lib/libgcrypt-grub/cipher/$(DEPDIR)/libgrubgcry_a-keccak.Po@am__quote@ # am--include-marker
 @AMDEP_TRUE@@am__include@ @am__quote@grub-core/lib/libgcrypt-grub/cipher/$(DEPDIR)/libgrubgcry_a-md4.Po@am__quote@ # am--include-marker
 @AMDEP_TRUE@@am__include@ @am__quote@grub-core/lib/libgcrypt-grub/cipher/$(DEPDIR)/libgrubgcry_a-md5.Po@am__quote@ # am--include-marker
@@ -6632,6 +6699,20 @@ grub-core/lib/libgcrypt-grub/cipher/libgrubgcry_a-init.obj: grub-core/lib/libgcr
 @AMDEP_TRUE@@am__fastdepCC_FALSE@	$(AM_V_CC)source='grub-core/lib/libgcrypt-grub/cipher/init.c' object='grub-core/lib/libgcrypt-grub/cipher/libgrubgcry_a-init.obj' libtool=no @AMDEPBACKSLASH@
 @AMDEP_TRUE@@am__fastdepCC_FALSE@	DEPDIR=$(DEPDIR) $(CCDEPMODE) $(depcomp) @AMDEPBACKSLASH@
 @am__fastdepCC_FALSE@	$(AM_V_CC@am__nodep@)$(CC) $(DEFS) $(DEFAULT_INCLUDES) $(INCLUDES) $(libgrubgcry_a_CPPFLAGS) $(CPPFLAGS) $(libgrubgcry_a_CFLAGS) $(CFLAGS) -c -o grub-core/lib/libgcrypt-grub/cipher/libgrubgcry_a-init.obj `if test -f 'grub-core/lib/libgcrypt-grub/cipher/init.c'; then $(CYGPATH_W) 'grub-core/lib/libgcrypt-grub/cipher/init.c'; else $(CYGPATH_W) '$(srcdir)/grub-core/lib/libgcrypt-grub/cipher/init.c'; fi`
+
+grub-core/lib/libgcrypt-grub/cipher/libgrubgcry_a-kdf.o: grub-core/lib/libgcrypt-grub/cipher/kdf.c
+@am__fastdepCC_TRUE@	$(AM_V_CC)$(CC) $(DEFS) $(DEFAULT_INCLUDES) $(INCLUDES) $(libgrubgcry_a_CPPFLAGS) $(CPPFLAGS) $(libgrubgcry_a_CFLAGS) $(CFLAGS) -MT grub-core/lib/libgcrypt-grub/cipher/libgrubgcry_a-kdf.o -MD -MP -MF grub-core/lib/libgcrypt-grub/cipher/$(DEPDIR)/libgrubgcry_a-kdf.Tpo -c -o grub-core/lib/libgcrypt-grub/cipher/libgrubgcry_a-kdf.o `test -f 'grub-core/lib/libgcrypt-grub/cipher/kdf.c' || echo '$(srcdir)/'`grub-core/lib/libgcrypt-grub/cipher/kdf.c
+@am__fastdepCC_TRUE@	$(AM_V_at)$(am__mv) grub-core/lib/libgcrypt-grub/cipher/$(DEPDIR)/libgrubgcry_a-kdf.Tpo grub-core/lib/libgcrypt-grub/cipher/$(DEPDIR)/libgrubgcry_a-kdf.Po
+@AMDEP_TRUE@@am__fastdepCC_FALSE@	$(AM_V_CC)source='grub-core/lib/libgcrypt-grub/cipher/kdf.c' object='grub-core/lib/libgcrypt-grub/cipher/libgrubgcry_a-kdf.o' libtool=no @AMDEPBACKSLASH@
+@AMDEP_TRUE@@am__fastdepCC_FALSE@	DEPDIR=$(DEPDIR) $(CCDEPMODE) $(depcomp) @AMDEPBACKSLASH@
+@am__fastdepCC_FALSE@	$(AM_V_CC@am__nodep@)$(CC) $(DEFS) $(DEFAULT_INCLUDES) $(INCLUDES) $(libgrubgcry_a_CPPFLAGS) $(CPPFLAGS) $(libgrubgcry_a_CFLAGS) $(CFLAGS) -c -o grub-core/lib/libgcrypt-grub/cipher/libgrubgcry_a-kdf.o `test -f 'grub-core/lib/libgcrypt-grub/cipher/kdf.c' || echo '$(srcdir)/'`grub-core/lib/libgcrypt-grub/cipher/kdf.c
+
+grub-core/lib/libgcrypt-grub/cipher/libgrubgcry_a-kdf.obj: grub-core/lib/libgcrypt-grub/cipher/kdf.c
+@am__fastdepCC_TRUE@	$(AM_V_CC)$(CC) $(DEFS) $(DEFAULT_INCLUDES) $(INCLUDES) $(libgrubgcry_a_CPPFLAGS) $(CPPFLAGS) $(libgrubgcry_a_CFLAGS) $(CFLAGS) -MT grub-core/lib/libgcrypt-grub/cipher/libgrubgcry_a-kdf.obj -MD -MP -MF grub-core/lib/libgcrypt-grub/cipher/$(DEPDIR)/libgrubgcry_a-kdf.Tpo -c -o grub-core/lib/libgcrypt-grub/cipher/libgrubgcry_a-kdf.obj `if test -f 'grub-core/lib/libgcrypt-grub/cipher/kdf.c'; then $(CYGPATH_W) 'grub-core/lib/libgcrypt-grub/cipher/kdf.c'; else $(CYGPATH_W) '$(srcdir)/grub-core/lib/libgcrypt-grub/cipher/kdf.c'; fi`
+@am__fastdepCC_TRUE@	$(AM_V_at)$(am__mv) grub-core/lib/libgcrypt-grub/cipher/$(DEPDIR)/libgrubgcry_a-kdf.Tpo grub-core/lib/libgcrypt-grub/cipher/$(DEPDIR)/libgrubgcry_a-kdf.Po
+@AMDEP_TRUE@@am__fastdepCC_FALSE@	$(AM_V_CC)source='grub-core/lib/libgcrypt-grub/cipher/kdf.c' object='grub-core/lib/libgcrypt-grub/cipher/libgrubgcry_a-kdf.obj' libtool=no @AMDEPBACKSLASH@
+@AMDEP_TRUE@@am__fastdepCC_FALSE@	DEPDIR=$(DEPDIR) $(CCDEPMODE) $(depcomp) @AMDEPBACKSLASH@
+@am__fastdepCC_FALSE@	$(AM_V_CC@am__nodep@)$(CC) $(DEFS) $(DEFAULT_INCLUDES) $(INCLUDES) $(libgrubgcry_a_CPPFLAGS) $(CPPFLAGS) $(libgrubgcry_a_CFLAGS) $(CFLAGS) -c -o grub-core/lib/libgcrypt-grub/cipher/libgrubgcry_a-kdf.obj `if test -f 'grub-core/lib/libgcrypt-grub/cipher/kdf.c'; then $(CYGPATH_W) 'grub-core/lib/libgcrypt-grub/cipher/kdf.c'; else $(CYGPATH_W) '$(srcdir)/grub-core/lib/libgcrypt-grub/cipher/kdf.c'; fi`
 
 grub-core/lib/libgcrypt-grub/cipher/libgrubgcry_a-keccak.o: grub-core/lib/libgcrypt-grub/cipher/keccak.c
 @am__fastdepCC_TRUE@	$(AM_V_CC)$(CC) $(DEFS) $(DEFAULT_INCLUDES) $(INCLUDES) $(libgrubgcry_a_CPPFLAGS) $(CPPFLAGS) $(libgrubgcry_a_CFLAGS) $(CFLAGS) -MT grub-core/lib/libgcrypt-grub/cipher/libgrubgcry_a-keccak.o -MD -MP -MF grub-core/lib/libgcrypt-grub/cipher/$(DEPDIR)/libgrubgcry_a-keccak.Tpo -c -o grub-core/lib/libgcrypt-grub/cipher/libgrubgcry_a-keccak.o `test -f 'grub-core/lib/libgcrypt-grub/cipher/keccak.c' || echo '$(srcdir)/'`grub-core/lib/libgcrypt-grub/cipher/keccak.c
@@ -7249,6 +7330,20 @@ grub-core/lib/libgrubkern_a-arg.obj: grub-core/lib/arg.c
 @AMDEP_TRUE@@am__fastdepCC_FALSE@	DEPDIR=$(DEPDIR) $(CCDEPMODE) $(depcomp) @AMDEPBACKSLASH@
 @am__fastdepCC_FALSE@	$(AM_V_CC@am__nodep@)$(CC) $(DEFS) $(DEFAULT_INCLUDES) $(INCLUDES) $(libgrubkern_a_CPPFLAGS) $(CPPFLAGS) $(libgrubkern_a_CFLAGS) $(CFLAGS) -c -o grub-core/lib/libgrubkern_a-arg.obj `if test -f 'grub-core/lib/arg.c'; then $(CYGPATH_W) 'grub-core/lib/arg.c'; else $(CYGPATH_W) '$(srcdir)/grub-core/lib/arg.c'; fi`
 
+grub-core/lib/libgrubkern_a-argon2.o: grub-core/lib/argon2.c
+@am__fastdepCC_TRUE@	$(AM_V_CC)$(CC) $(DEFS) $(DEFAULT_INCLUDES) $(INCLUDES) $(libgrubkern_a_CPPFLAGS) $(CPPFLAGS) $(libgrubkern_a_CFLAGS) $(CFLAGS) -MT grub-core/lib/libgrubkern_a-argon2.o -MD -MP -MF grub-core/lib/$(DEPDIR)/libgrubkern_a-argon2.Tpo -c -o grub-core/lib/libgrubkern_a-argon2.o `test -f 'grub-core/lib/argon2.c' || echo '$(srcdir)/'`grub-core/lib/argon2.c
+@am__fastdepCC_TRUE@	$(AM_V_at)$(am__mv) grub-core/lib/$(DEPDIR)/libgrubkern_a-argon2.Tpo grub-core/lib/$(DEPDIR)/libgrubkern_a-argon2.Po
+@AMDEP_TRUE@@am__fastdepCC_FALSE@	$(AM_V_CC)source='grub-core/lib/argon2.c' object='grub-core/lib/libgrubkern_a-argon2.o' libtool=no @AMDEPBACKSLASH@
+@AMDEP_TRUE@@am__fastdepCC_FALSE@	DEPDIR=$(DEPDIR) $(CCDEPMODE) $(depcomp) @AMDEPBACKSLASH@
+@am__fastdepCC_FALSE@	$(AM_V_CC@am__nodep@)$(CC) $(DEFS) $(DEFAULT_INCLUDES) $(INCLUDES) $(libgrubkern_a_CPPFLAGS) $(CPPFLAGS) $(libgrubkern_a_CFLAGS) $(CFLAGS) -c -o grub-core/lib/libgrubkern_a-argon2.o `test -f 'grub-core/lib/argon2.c' || echo '$(srcdir)/'`grub-core/lib/argon2.c
+
+grub-core/lib/libgrubkern_a-argon2.obj: grub-core/lib/argon2.c
+@am__fastdepCC_TRUE@	$(AM_V_CC)$(CC) $(DEFS) $(DEFAULT_INCLUDES) $(INCLUDES) $(libgrubkern_a_CPPFLAGS) $(CPPFLAGS) $(libgrubkern_a_CFLAGS) $(CFLAGS) -MT grub-core/lib/libgrubkern_a-argon2.obj -MD -MP -MF grub-core/lib/$(DEPDIR)/libgrubkern_a-argon2.Tpo -c -o grub-core/lib/libgrubkern_a-argon2.obj `if test -f 'grub-core/lib/argon2.c'; then $(CYGPATH_W) 'grub-core/lib/argon2.c'; else $(CYGPATH_W) '$(srcdir)/grub-core/lib/argon2.c'; fi`
+@am__fastdepCC_TRUE@	$(AM_V_at)$(am__mv) grub-core/lib/$(DEPDIR)/libgrubkern_a-argon2.Tpo grub-core/lib/$(DEPDIR)/libgrubkern_a-argon2.Po
+@AMDEP_TRUE@@am__fastdepCC_FALSE@	$(AM_V_CC)source='grub-core/lib/argon2.c' object='grub-core/lib/libgrubkern_a-argon2.obj' libtool=no @AMDEPBACKSLASH@
+@AMDEP_TRUE@@am__fastdepCC_FALSE@	DEPDIR=$(DEPDIR) $(CCDEPMODE) $(depcomp) @AMDEPBACKSLASH@
+@am__fastdepCC_FALSE@	$(AM_V_CC@am__nodep@)$(CC) $(DEFS) $(DEFAULT_INCLUDES) $(INCLUDES) $(libgrubkern_a_CPPFLAGS) $(CPPFLAGS) $(libgrubkern_a_CFLAGS) $(CFLAGS) -c -o grub-core/lib/libgrubkern_a-argon2.obj `if test -f 'grub-core/lib/argon2.c'; then $(CYGPATH_W) 'grub-core/lib/argon2.c'; else $(CYGPATH_W) '$(srcdir)/grub-core/lib/argon2.c'; fi`
+
 grub-core/lib/libgrubkern_a-crypto.o: grub-core/lib/crypto.c
 @am__fastdepCC_TRUE@	$(AM_V_CC)$(CC) $(DEFS) $(DEFAULT_INCLUDES) $(INCLUDES) $(libgrubkern_a_CPPFLAGS) $(CPPFLAGS) $(libgrubkern_a_CFLAGS) $(CFLAGS) -MT grub-core/lib/libgrubkern_a-crypto.o -MD -MP -MF grub-core/lib/$(DEPDIR)/libgrubkern_a-crypto.Tpo -c -o grub-core/lib/libgrubkern_a-crypto.o `test -f 'grub-core/lib/crypto.c' || echo '$(srcdir)/'`grub-core/lib/crypto.c
 @am__fastdepCC_TRUE@	$(AM_V_at)$(am__mv) grub-core/lib/$(DEPDIR)/libgrubkern_a-crypto.Tpo grub-core/lib/$(DEPDIR)/libgrubkern_a-crypto.Po
@@ -7276,6 +7371,20 @@ grub-core/lib/libgrubkern_a-disk.obj: grub-core/lib/disk.c
 @AMDEP_TRUE@@am__fastdepCC_FALSE@	$(AM_V_CC)source='grub-core/lib/disk.c' object='grub-core/lib/libgrubkern_a-disk.obj' libtool=no @AMDEPBACKSLASH@
 @AMDEP_TRUE@@am__fastdepCC_FALSE@	DEPDIR=$(DEPDIR) $(CCDEPMODE) $(depcomp) @AMDEPBACKSLASH@
 @am__fastdepCC_FALSE@	$(AM_V_CC@am__nodep@)$(CC) $(DEFS) $(DEFAULT_INCLUDES) $(INCLUDES) $(libgrubkern_a_CPPFLAGS) $(CPPFLAGS) $(libgrubkern_a_CFLAGS) $(CFLAGS) -c -o grub-core/lib/libgrubkern_a-disk.obj `if test -f 'grub-core/lib/disk.c'; then $(CYGPATH_W) 'grub-core/lib/disk.c'; else $(CYGPATH_W) '$(srcdir)/grub-core/lib/disk.c'; fi`
+
+grub-core/lib/libgrubkern_a-hwfeatures-gcry.o: grub-core/lib/hwfeatures-gcry.c
+@am__fastdepCC_TRUE@	$(AM_V_CC)$(CC) $(DEFS) $(DEFAULT_INCLUDES) $(INCLUDES) $(libgrubkern_a_CPPFLAGS) $(CPPFLAGS) $(libgrubkern_a_CFLAGS) $(CFLAGS) -MT grub-core/lib/libgrubkern_a-hwfeatures-gcry.o -MD -MP -MF grub-core/lib/$(DEPDIR)/libgrubkern_a-hwfeatures-gcry.Tpo -c -o grub-core/lib/libgrubkern_a-hwfeatures-gcry.o `test -f 'grub-core/lib/hwfeatures-gcry.c' || echo '$(srcdir)/'`grub-core/lib/hwfeatures-gcry.c
+@am__fastdepCC_TRUE@	$(AM_V_at)$(am__mv) grub-core/lib/$(DEPDIR)/libgrubkern_a-hwfeatures-gcry.Tpo grub-core/lib/$(DEPDIR)/libgrubkern_a-hwfeatures-gcry.Po
+@AMDEP_TRUE@@am__fastdepCC_FALSE@	$(AM_V_CC)source='grub-core/lib/hwfeatures-gcry.c' object='grub-core/lib/libgrubkern_a-hwfeatures-gcry.o' libtool=no @AMDEPBACKSLASH@
+@AMDEP_TRUE@@am__fastdepCC_FALSE@	DEPDIR=$(DEPDIR) $(CCDEPMODE) $(depcomp) @AMDEPBACKSLASH@
+@am__fastdepCC_FALSE@	$(AM_V_CC@am__nodep@)$(CC) $(DEFS) $(DEFAULT_INCLUDES) $(INCLUDES) $(libgrubkern_a_CPPFLAGS) $(CPPFLAGS) $(libgrubkern_a_CFLAGS) $(CFLAGS) -c -o grub-core/lib/libgrubkern_a-hwfeatures-gcry.o `test -f 'grub-core/lib/hwfeatures-gcry.c' || echo '$(srcdir)/'`grub-core/lib/hwfeatures-gcry.c
+
+grub-core/lib/libgrubkern_a-hwfeatures-gcry.obj: grub-core/lib/hwfeatures-gcry.c
+@am__fastdepCC_TRUE@	$(AM_V_CC)$(CC) $(DEFS) $(DEFAULT_INCLUDES) $(INCLUDES) $(libgrubkern_a_CPPFLAGS) $(CPPFLAGS) $(libgrubkern_a_CFLAGS) $(CFLAGS) -MT grub-core/lib/libgrubkern_a-hwfeatures-gcry.obj -MD -MP -MF grub-core/lib/$(DEPDIR)/libgrubkern_a-hwfeatures-gcry.Tpo -c -o grub-core/lib/libgrubkern_a-hwfeatures-gcry.obj `if test -f 'grub-core/lib/hwfeatures-gcry.c'; then $(CYGPATH_W) 'grub-core/lib/hwfeatures-gcry.c'; else $(CYGPATH_W) '$(srcdir)/grub-core/lib/hwfeatures-gcry.c'; fi`
+@am__fastdepCC_TRUE@	$(AM_V_at)$(am__mv) grub-core/lib/$(DEPDIR)/libgrubkern_a-hwfeatures-gcry.Tpo grub-core/lib/$(DEPDIR)/libgrubkern_a-hwfeatures-gcry.Po
+@AMDEP_TRUE@@am__fastdepCC_FALSE@	$(AM_V_CC)source='grub-core/lib/hwfeatures-gcry.c' object='grub-core/lib/libgrubkern_a-hwfeatures-gcry.obj' libtool=no @AMDEPBACKSLASH@
+@AMDEP_TRUE@@am__fastdepCC_FALSE@	DEPDIR=$(DEPDIR) $(CCDEPMODE) $(depcomp) @AMDEPBACKSLASH@
+@am__fastdepCC_FALSE@	$(AM_V_CC@am__nodep@)$(CC) $(DEFS) $(DEFAULT_INCLUDES) $(INCLUDES) $(libgrubkern_a_CPPFLAGS) $(CPPFLAGS) $(libgrubkern_a_CFLAGS) $(CFLAGS) -c -o grub-core/lib/libgrubkern_a-hwfeatures-gcry.obj `if test -f 'grub-core/lib/hwfeatures-gcry.c'; then $(CYGPATH_W) 'grub-core/lib/hwfeatures-gcry.c'; else $(CYGPATH_W) '$(srcdir)/grub-core/lib/hwfeatures-gcry.c'; fi`
 
 grub-core/lib/json/libgrubkern_a-json.o: grub-core/lib/json/json.c
 @am__fastdepCC_TRUE@	$(AM_V_CC)$(CC) $(DEFS) $(DEFAULT_INCLUDES) $(INCLUDES) $(libgrubkern_a_CPPFLAGS) $(CPPFLAGS) $(libgrubkern_a_CFLAGS) $(CFLAGS) -MT grub-core/lib/json/libgrubkern_a-json.o -MD -MP -MF grub-core/lib/json/$(DEPDIR)/libgrubkern_a-json.Tpo -c -o grub-core/lib/json/libgrubkern_a-json.o `test -f 'grub-core/lib/json/json.c' || echo '$(srcdir)/'`grub-core/lib/json/json.c
@@ -8410,6 +8519,20 @@ grub-core/io/libgrubmods_a-xzio.obj: grub-core/io/xzio.c
 @AMDEP_TRUE@@am__fastdepCC_FALSE@	$(AM_V_CC)source='grub-core/io/xzio.c' object='grub-core/io/libgrubmods_a-xzio.obj' libtool=no @AMDEPBACKSLASH@
 @AMDEP_TRUE@@am__fastdepCC_FALSE@	DEPDIR=$(DEPDIR) $(CCDEPMODE) $(depcomp) @AMDEPBACKSLASH@
 @am__fastdepCC_FALSE@	$(AM_V_CC@am__nodep@)$(CC) $(DEFS) $(DEFAULT_INCLUDES) $(INCLUDES) $(libgrubmods_a_CPPFLAGS) $(CPPFLAGS) $(libgrubmods_a_CFLAGS) $(CFLAGS) -c -o grub-core/io/libgrubmods_a-xzio.obj `if test -f 'grub-core/io/xzio.c'; then $(CYGPATH_W) 'grub-core/io/xzio.c'; else $(CYGPATH_W) '$(srcdir)/grub-core/io/xzio.c'; fi`
+
+grub-core/io/libgrubmods_a-zstdio.o: grub-core/io/zstdio.c
+@am__fastdepCC_TRUE@	$(AM_V_CC)$(CC) $(DEFS) $(DEFAULT_INCLUDES) $(INCLUDES) $(libgrubmods_a_CPPFLAGS) $(CPPFLAGS) $(libgrubmods_a_CFLAGS) $(CFLAGS) -MT grub-core/io/libgrubmods_a-zstdio.o -MD -MP -MF grub-core/io/$(DEPDIR)/libgrubmods_a-zstdio.Tpo -c -o grub-core/io/libgrubmods_a-zstdio.o `test -f 'grub-core/io/zstdio.c' || echo '$(srcdir)/'`grub-core/io/zstdio.c
+@am__fastdepCC_TRUE@	$(AM_V_at)$(am__mv) grub-core/io/$(DEPDIR)/libgrubmods_a-zstdio.Tpo grub-core/io/$(DEPDIR)/libgrubmods_a-zstdio.Po
+@AMDEP_TRUE@@am__fastdepCC_FALSE@	$(AM_V_CC)source='grub-core/io/zstdio.c' object='grub-core/io/libgrubmods_a-zstdio.o' libtool=no @AMDEPBACKSLASH@
+@AMDEP_TRUE@@am__fastdepCC_FALSE@	DEPDIR=$(DEPDIR) $(CCDEPMODE) $(depcomp) @AMDEPBACKSLASH@
+@am__fastdepCC_FALSE@	$(AM_V_CC@am__nodep@)$(CC) $(DEFS) $(DEFAULT_INCLUDES) $(INCLUDES) $(libgrubmods_a_CPPFLAGS) $(CPPFLAGS) $(libgrubmods_a_CFLAGS) $(CFLAGS) -c -o grub-core/io/libgrubmods_a-zstdio.o `test -f 'grub-core/io/zstdio.c' || echo '$(srcdir)/'`grub-core/io/zstdio.c
+
+grub-core/io/libgrubmods_a-zstdio.obj: grub-core/io/zstdio.c
+@am__fastdepCC_TRUE@	$(AM_V_CC)$(CC) $(DEFS) $(DEFAULT_INCLUDES) $(INCLUDES) $(libgrubmods_a_CPPFLAGS) $(CPPFLAGS) $(libgrubmods_a_CFLAGS) $(CFLAGS) -MT grub-core/io/libgrubmods_a-zstdio.obj -MD -MP -MF grub-core/io/$(DEPDIR)/libgrubmods_a-zstdio.Tpo -c -o grub-core/io/libgrubmods_a-zstdio.obj `if test -f 'grub-core/io/zstdio.c'; then $(CYGPATH_W) 'grub-core/io/zstdio.c'; else $(CYGPATH_W) '$(srcdir)/grub-core/io/zstdio.c'; fi`
+@am__fastdepCC_TRUE@	$(AM_V_at)$(am__mv) grub-core/io/$(DEPDIR)/libgrubmods_a-zstdio.Tpo grub-core/io/$(DEPDIR)/libgrubmods_a-zstdio.Po
+@AMDEP_TRUE@@am__fastdepCC_FALSE@	$(AM_V_CC)source='grub-core/io/zstdio.c' object='grub-core/io/libgrubmods_a-zstdio.obj' libtool=no @AMDEPBACKSLASH@
+@AMDEP_TRUE@@am__fastdepCC_FALSE@	DEPDIR=$(DEPDIR) $(CCDEPMODE) $(depcomp) @AMDEPBACKSLASH@
+@am__fastdepCC_FALSE@	$(AM_V_CC@am__nodep@)$(CC) $(DEFS) $(DEFAULT_INCLUDES) $(INCLUDES) $(libgrubmods_a_CPPFLAGS) $(CPPFLAGS) $(libgrubmods_a_CFLAGS) $(CFLAGS) -c -o grub-core/io/libgrubmods_a-zstdio.obj `if test -f 'grub-core/io/zstdio.c'; then $(CYGPATH_W) 'grub-core/io/zstdio.c'; else $(CYGPATH_W) '$(srcdir)/grub-core/io/zstdio.c'; fi`
 
 grub-core/kern/arm/libgrubmods_a-dl_helper.o: grub-core/kern/arm/dl_helper.c
 @am__fastdepCC_TRUE@	$(AM_V_CC)$(CC) $(DEFS) $(DEFAULT_INCLUDES) $(INCLUDES) $(libgrubmods_a_CPPFLAGS) $(CPPFLAGS) $(libgrubmods_a_CFLAGS) $(CFLAGS) -MT grub-core/kern/arm/libgrubmods_a-dl_helper.o -MD -MP -MF grub-core/kern/arm/$(DEPDIR)/libgrubmods_a-dl_helper.Tpo -c -o grub-core/kern/arm/libgrubmods_a-dl_helper.o `test -f 'grub-core/kern/arm/dl_helper.c' || echo '$(srcdir)/'`grub-core/kern/arm/dl_helper.c
@@ -13037,6 +13160,13 @@ zfs_test.log: zfs_test
 	--log-file $$b.log --trs-file $$b.trs \
 	$(am__common_driver_flags) $(AM_LOG_DRIVER_FLAGS) $(LOG_DRIVER_FLAGS) -- $(LOG_COMPILE) \
 	"$$tst" $(AM_TESTS_FD_REDIRECT)
+zfs_zstd_test.log: zfs_zstd_test
+	@p='zfs_zstd_test'; \
+	b='zfs_zstd_test'; \
+	$(am__check_pre) $(LOG_DRIVER) --test-name "$$f" \
+	--log-file $$b.log --trs-file $$b.trs \
+	$(am__common_driver_flags) $(AM_LOG_DRIVER_FLAGS) $(LOG_DRIVER_FLAGS) -- $(LOG_COMPILE) \
+	"$$tst" $(AM_TESTS_FD_REDIRECT)
 cpio_test.log: cpio_test
 	@p='cpio_test'; \
 	b='cpio_test'; \
@@ -13103,20 +13233,6 @@ luks1_test.log: luks1_test
 luks2_test.log: luks2_test
 	@p='luks2_test'; \
 	b='luks2_test'; \
-	$(am__check_pre) $(LOG_DRIVER) --test-name "$$f" \
-	--log-file $$b.log --trs-file $$b.trs \
-	$(am__common_driver_flags) $(AM_LOG_DRIVER_FLAGS) $(LOG_DRIVER_FLAGS) -- $(LOG_COMPILE) \
-	"$$tst" $(AM_TESTS_FD_REDIRECT)
-asn1_test.log: asn1_test
-	@p='asn1_test'; \
-	b='asn1_test'; \
-	$(am__check_pre) $(LOG_DRIVER) --test-name "$$f" \
-	--log-file $$b.log --trs-file $$b.trs \
-	$(am__common_driver_flags) $(AM_LOG_DRIVER_FLAGS) $(LOG_DRIVER_FLAGS) -- $(LOG_COMPILE) \
-	"$$tst" $(AM_TESTS_FD_REDIRECT)
-tpm2_key_protector_test.log: tpm2_key_protector_test
-	@p='tpm2_key_protector_test'; \
-	b='tpm2_key_protector_test'; \
 	$(am__check_pre) $(LOG_DRIVER) --test-name "$$f" \
 	--log-file $$b.log --trs-file $$b.trs \
 	$(am__common_driver_flags) $(AM_LOG_DRIVER_FLAGS) $(LOG_DRIVER_FLAGS) -- $(LOG_COMPILE) \
@@ -13481,6 +13597,20 @@ file_filter_test.log: file_filter_test
 grub_cmd_test.log: grub_cmd_test
 	@p='grub_cmd_test'; \
 	b='grub_cmd_test'; \
+	$(am__check_pre) $(LOG_DRIVER) --test-name "$$f" \
+	--log-file $$b.log --trs-file $$b.trs \
+	$(am__common_driver_flags) $(AM_LOG_DRIVER_FLAGS) $(LOG_DRIVER_FLAGS) -- $(LOG_COMPILE) \
+	"$$tst" $(AM_TESTS_FD_REDIRECT)
+asn1_test.log: asn1_test
+	@p='asn1_test'; \
+	b='asn1_test'; \
+	$(am__check_pre) $(LOG_DRIVER) --test-name "$$f" \
+	--log-file $$b.log --trs-file $$b.trs \
+	$(am__common_driver_flags) $(AM_LOG_DRIVER_FLAGS) $(LOG_DRIVER_FLAGS) -- $(LOG_COMPILE) \
+	"$$tst" $(AM_TESTS_FD_REDIRECT)
+tpm2_key_protector_test.log: tpm2_key_protector_test
+	@p='tpm2_key_protector_test'; \
+	b='tpm2_key_protector_test'; \
 	$(am__check_pre) $(LOG_DRIVER) --test-name "$$f" \
 	--log-file $$b.log --trs-file $$b.trs \
 	$(am__common_driver_flags) $(AM_LOG_DRIVER_FLAGS) $(LOG_DRIVER_FLAGS) -- $(LOG_COMPILE) \
@@ -13962,6 +14092,7 @@ distclean: distclean-recursive
 	-rm -f grub-core/io/$(DEPDIR)/libgrubmods_a-gzio.Po
 	-rm -f grub-core/io/$(DEPDIR)/libgrubmods_a-lzopio.Po
 	-rm -f grub-core/io/$(DEPDIR)/libgrubmods_a-xzio.Po
+	-rm -f grub-core/io/$(DEPDIR)/libgrubmods_a-zstdio.Po
 	-rm -f grub-core/kern/$(DEPDIR)/cmp_test-list.Po
 	-rm -f grub-core/kern/$(DEPDIR)/cmp_test-misc.Po
 	-rm -f grub-core/kern/$(DEPDIR)/date_test-list.Po
@@ -14026,8 +14157,10 @@ distclean: distclean-recursive
 	-rm -f grub-core/lib/$(DEPDIR)/grub_syslinux2cfg-getline.Po
 	-rm -f grub-core/lib/$(DEPDIR)/grub_syslinux2cfg-syslinux_parse.Po
 	-rm -f grub-core/lib/$(DEPDIR)/libgrubkern_a-arg.Po
+	-rm -f grub-core/lib/$(DEPDIR)/libgrubkern_a-argon2.Po
 	-rm -f grub-core/lib/$(DEPDIR)/libgrubkern_a-crypto.Po
 	-rm -f grub-core/lib/$(DEPDIR)/libgrubkern_a-disk.Po
+	-rm -f grub-core/lib/$(DEPDIR)/libgrubkern_a-hwfeatures-gcry.Po
 	-rm -f grub-core/lib/$(DEPDIR)/libgrubkern_a-pbkdf2.Po
 	-rm -f grub-core/lib/$(DEPDIR)/libgrubmods_a-LzFind.Po
 	-rm -f grub-core/lib/$(DEPDIR)/libgrubmods_a-LzmaEnc.Po
@@ -14054,6 +14187,7 @@ distclean: distclean-recursive
 	-rm -f grub-core/lib/libgcrypt-grub/cipher/$(DEPDIR)/libgrubgcry_a-hash-common.Po
 	-rm -f grub-core/lib/libgcrypt-grub/cipher/$(DEPDIR)/libgrubgcry_a-idea.Po
 	-rm -f grub-core/lib/libgcrypt-grub/cipher/$(DEPDIR)/libgrubgcry_a-init.Po
+	-rm -f grub-core/lib/libgcrypt-grub/cipher/$(DEPDIR)/libgrubgcry_a-kdf.Po
 	-rm -f grub-core/lib/libgcrypt-grub/cipher/$(DEPDIR)/libgrubgcry_a-keccak.Po
 	-rm -f grub-core/lib/libgcrypt-grub/cipher/$(DEPDIR)/libgrubgcry_a-md4.Po
 	-rm -f grub-core/lib/libgcrypt-grub/cipher/$(DEPDIR)/libgrubgcry_a-md5.Po
@@ -14442,6 +14576,7 @@ maintainer-clean: maintainer-clean-recursive
 	-rm -f grub-core/io/$(DEPDIR)/libgrubmods_a-gzio.Po
 	-rm -f grub-core/io/$(DEPDIR)/libgrubmods_a-lzopio.Po
 	-rm -f grub-core/io/$(DEPDIR)/libgrubmods_a-xzio.Po
+	-rm -f grub-core/io/$(DEPDIR)/libgrubmods_a-zstdio.Po
 	-rm -f grub-core/kern/$(DEPDIR)/cmp_test-list.Po
 	-rm -f grub-core/kern/$(DEPDIR)/cmp_test-misc.Po
 	-rm -f grub-core/kern/$(DEPDIR)/date_test-list.Po
@@ -14506,8 +14641,10 @@ maintainer-clean: maintainer-clean-recursive
 	-rm -f grub-core/lib/$(DEPDIR)/grub_syslinux2cfg-getline.Po
 	-rm -f grub-core/lib/$(DEPDIR)/grub_syslinux2cfg-syslinux_parse.Po
 	-rm -f grub-core/lib/$(DEPDIR)/libgrubkern_a-arg.Po
+	-rm -f grub-core/lib/$(DEPDIR)/libgrubkern_a-argon2.Po
 	-rm -f grub-core/lib/$(DEPDIR)/libgrubkern_a-crypto.Po
 	-rm -f grub-core/lib/$(DEPDIR)/libgrubkern_a-disk.Po
+	-rm -f grub-core/lib/$(DEPDIR)/libgrubkern_a-hwfeatures-gcry.Po
 	-rm -f grub-core/lib/$(DEPDIR)/libgrubkern_a-pbkdf2.Po
 	-rm -f grub-core/lib/$(DEPDIR)/libgrubmods_a-LzFind.Po
 	-rm -f grub-core/lib/$(DEPDIR)/libgrubmods_a-LzmaEnc.Po
@@ -14534,6 +14671,7 @@ maintainer-clean: maintainer-clean-recursive
 	-rm -f grub-core/lib/libgcrypt-grub/cipher/$(DEPDIR)/libgrubgcry_a-hash-common.Po
 	-rm -f grub-core/lib/libgcrypt-grub/cipher/$(DEPDIR)/libgrubgcry_a-idea.Po
 	-rm -f grub-core/lib/libgcrypt-grub/cipher/$(DEPDIR)/libgrubgcry_a-init.Po
+	-rm -f grub-core/lib/libgcrypt-grub/cipher/$(DEPDIR)/libgrubgcry_a-kdf.Po
 	-rm -f grub-core/lib/libgcrypt-grub/cipher/$(DEPDIR)/libgrubgcry_a-keccak.Po
 	-rm -f grub-core/lib/libgcrypt-grub/cipher/$(DEPDIR)/libgrubgcry_a-md4.Po
 	-rm -f grub-core/lib/libgcrypt-grub/cipher/$(DEPDIR)/libgrubgcry_a-md5.Po
@@ -15141,6 +15279,10 @@ btrfs_test: $(top_builddir)/config.status tests/btrfs_test.in
 zfs_test: $(top_builddir)/config.status tests/zfs_test.in 
 	(for x in tests/zfs_test.in ; do cat $(srcdir)/"$$x"; done) | $(top_builddir)/config.status --file=$@:-
 	chmod a+x zfs_test
+
+zfs_zstd_test: $(top_builddir)/config.status tests/zfs_zstd_test.in 
+	(for x in tests/zfs_zstd_test.in ; do cat $(srcdir)/"$$x"; done) | $(top_builddir)/config.status --file=$@:-
+	chmod a+x zfs_zstd_test
 
 cpio_test: $(top_builddir)/config.status tests/cpio_test.in 
 	(for x in tests/cpio_test.in ; do cat $(srcdir)/"$$x"; done) | $(top_builddir)/config.status --file=$@:-

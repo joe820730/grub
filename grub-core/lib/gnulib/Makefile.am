@@ -36,6 +36,7 @@
 #  argp \
 #  base64 \
 #  error \
+#  filevercmp \
 #  fnmatch \
 #  getdelim \
 #  getline \
@@ -164,6 +165,12 @@ libgnu_a_SOURCES += btowc.c
 endif
 
 ## end   gnulib module btowc
+
+## begin gnulib module c-ctype
+
+libgnu_a_SOURCES += c-ctype.h c-ctype.c
+
+## end   gnulib module c-ctype
 
 ## begin gnulib module calloc-gnu
 
@@ -460,6 +467,14 @@ libgnu_a_SOURCES += filenamecat-lgpl.c
 EXTRA_DIST += filenamecat.h
 
 ## end   gnulib module filenamecat-lgpl
+
+## begin gnulib module filevercmp
+
+libgnu_a_SOURCES += filevercmp.c
+
+EXTRA_DIST += filevercmp.h
+
+## end   gnulib module filevercmp
 
 ## begin gnulib module flexmember
 

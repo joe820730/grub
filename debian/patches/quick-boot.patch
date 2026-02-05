@@ -32,10 +32,10 @@ Patch-Name: quick-boot.patch
  7 files changed, 140 insertions(+), 13 deletions(-)
 
 diff --git a/configure.ac b/configure.ac
-index b34cbde..c3597eb 100644
+index 6bc49f0..cfbfce6 100644
 --- a/configure.ac
 +++ b/configure.ac
-@@ -2139,6 +2139,17 @@ else
+@@ -2387,6 +2387,17 @@ else
  fi
  AC_SUBST([QUIET_BOOT])
  
@@ -54,7 +54,7 @@ index b34cbde..c3597eb 100644
  
  AC_SUBST([FONT_SOURCE])
 diff --git a/docs/grub.texi b/docs/grub.texi
-index 34b3484..1a67293 100644
+index c948e1e..8752924 100644
 --- a/docs/grub.texi
 +++ b/docs/grub.texi
 @@ -1604,6 +1604,20 @@ This option may be set to a list of GRUB module names separated by spaces.
@@ -114,21 +114,21 @@ index 1b8b91b..3154249 100644
  	{
  	  pos = grub_term_save_pos ();
 diff --git a/util/grub-mkconfig.in b/util/grub-mkconfig.in
-index 3e75e33..0ecf2a7 100644
+index 30b35f2..50a56f6 100644
 --- a/util/grub-mkconfig.in
 +++ b/util/grub-mkconfig.in
-@@ -260,7 +260,8 @@ export GRUB_DEFAULT \
-   GRUB_ENABLE_CRYPTODISK \
+@@ -261,7 +261,8 @@ export GRUB_DEFAULT \
    GRUB_BADRAM \
    GRUB_OS_PROBER_SKIP_LIST \
--  GRUB_DISABLE_SUBMENU
-+  GRUB_DISABLE_SUBMENU \
+   GRUB_DISABLE_SUBMENU \
+-  GRUB_FORCE_EFI_ALL_VIDEO
++  GRUB_FORCE_EFI_ALL_VIDEO \
 +  GRUB_RECORDFAIL_TIMEOUT
  
  if test "x${grub_cfg}" != "x"; then
    rm -f "${grub_cfg}.new"
 diff --git a/util/grub.d/00_header.in b/util/grub.d/00_header.in
-index f86b69b..17fa111 100644
+index 77834cf..99d2678 100644
 --- a/util/grub.d/00_header.in
 +++ b/util/grub.d/00_header.in
 @@ -21,6 +21,8 @@ prefix="@prefix@"
@@ -147,9 +147,9 @@ index f86b69b..17fa111 100644
 +  set have_grubenv=true
    load_env
  fi
- EOF
-@@ -96,7 +99,50 @@ function savedefault {
-     save_env saved_entry
+ 
+@@ -116,7 +119,50 @@ function savedefault {
+ 
    fi
  }
 +EOF
@@ -199,7 +199,7 @@ index f86b69b..17fa111 100644
  function load_video {
  EOF
  if [ -n "${GRUB_VIDEO_BACKEND}" ]; then
-@@ -282,10 +328,16 @@ fi
+@@ -316,10 +362,16 @@ fi
  
  make_timeout ()
  {
@@ -217,7 +217,7 @@ index f86b69b..17fa111 100644
  	# Handle the deprecated GRUB_HIDDEN_TIMEOUT scheme.
  	timeout="${1}"
  	if [ "x${2}" != "x0" ] ; then
-@@ -304,26 +356,27 @@ make_timeout ()
+@@ -338,26 +390,27 @@ make_timeout ()
  	style="menu"
      fi
      cat << EOF
@@ -257,7 +257,7 @@ index f86b69b..17fa111 100644
  EOF
  }
 diff --git a/util/grub.d/10_linux.in b/util/grub.d/10_linux.in
-index 7ef8672..2cb08de 100644
+index d954e88..f3de078 100644
 --- a/util/grub.d/10_linux.in
 +++ b/util/grub.d/10_linux.in
 @@ -22,6 +22,7 @@ exec_prefix="@exec_prefix@"

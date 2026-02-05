@@ -5165,6 +5165,259 @@ blocklist.marker: $(blocklist_module_SOURCES) $(nodist_blocklist_module_SOURCES)
 	grep 'MARKER' $@.new | grep -v '^#' > $@; rm -f $@.new
 
 if COND_emu
+platform_PROGRAMS += blsuki.module
+MODULE_FILES += blsuki.module$(EXEEXT)
+blsuki_module_SOURCES  = commands/blsuki.c lib/gnulib/filevercmp.c  ## platform sources
+nodist_blsuki_module_SOURCES  =  ## platform nodist sources
+blsuki_module_LDADD  = 
+blsuki_module_CFLAGS  = $(AM_CFLAGS) $(CFLAGS_MODULE) $(CFLAGS_POSIX) $(CFLAGS_GNULIB) 
+blsuki_module_LDFLAGS  = $(AM_LDFLAGS) $(LDFLAGS_MODULE) 
+blsuki_module_CPPFLAGS  = $(AM_CPPFLAGS) $(CPPFLAGS_MODULE) $(CPPFLAGS_POSIX) $(CPPFLAGS_GNULIB) 
+blsuki_module_CCASFLAGS  = $(AM_CCASFLAGS) $(CCASFLAGS_MODULE) 
+blsuki_module_DEPENDENCIES  = $(TARGET_OBJ2ELF) 
+dist_noinst_DATA += 
+BUILT_SOURCES += $(nodist_blsuki_module_SOURCES)
+CLEANFILES += $(nodist_blsuki_module_SOURCES)
+MOD_FILES += blsuki.mod
+MARKER_FILES += blsuki.marker
+CLEANFILES += blsuki.marker
+
+blsuki.marker: $(blsuki_module_SOURCES) $(nodist_blsuki_module_SOURCES)
+	$(TARGET_CPP) -DGRUB_LST_GENERATOR $(CPPFLAGS_MARKER) $(DEFS) $(DEFAULT_INCLUDES) $(INCLUDES) $(blsuki_module_CPPFLAGS) $(CPPFLAGS) $^ > $@.new || (rm -f $@; exit 1)
+	grep 'MARKER' $@.new | grep -v '^#' > $@; rm -f $@.new
+endif
+
+if COND_i386_pc
+platform_PROGRAMS += blsuki.module
+MODULE_FILES += blsuki.module$(EXEEXT)
+blsuki_module_SOURCES  = commands/blsuki.c lib/gnulib/filevercmp.c  ## platform sources
+nodist_blsuki_module_SOURCES  =  ## platform nodist sources
+blsuki_module_LDADD  = 
+blsuki_module_CFLAGS  = $(AM_CFLAGS) $(CFLAGS_MODULE) $(CFLAGS_POSIX) $(CFLAGS_GNULIB) 
+blsuki_module_LDFLAGS  = $(AM_LDFLAGS) $(LDFLAGS_MODULE) 
+blsuki_module_CPPFLAGS  = $(AM_CPPFLAGS) $(CPPFLAGS_MODULE) $(CPPFLAGS_POSIX) $(CPPFLAGS_GNULIB) 
+blsuki_module_CCASFLAGS  = $(AM_CCASFLAGS) $(CCASFLAGS_MODULE) 
+blsuki_module_DEPENDENCIES  = $(TARGET_OBJ2ELF) 
+dist_noinst_DATA += 
+BUILT_SOURCES += $(nodist_blsuki_module_SOURCES)
+CLEANFILES += $(nodist_blsuki_module_SOURCES)
+MOD_FILES += blsuki.mod
+MARKER_FILES += blsuki.marker
+CLEANFILES += blsuki.marker
+
+blsuki.marker: $(blsuki_module_SOURCES) $(nodist_blsuki_module_SOURCES)
+	$(TARGET_CPP) -DGRUB_LST_GENERATOR $(CPPFLAGS_MARKER) $(DEFS) $(DEFAULT_INCLUDES) $(INCLUDES) $(blsuki_module_CPPFLAGS) $(CPPFLAGS) $^ > $@.new || (rm -f $@; exit 1)
+	grep 'MARKER' $@.new | grep -v '^#' > $@; rm -f $@.new
+endif
+
+if COND_i386_efi
+platform_PROGRAMS += blsuki.module
+MODULE_FILES += blsuki.module$(EXEEXT)
+blsuki_module_SOURCES  = commands/blsuki.c lib/gnulib/filevercmp.c  ## platform sources
+nodist_blsuki_module_SOURCES  =  ## platform nodist sources
+blsuki_module_LDADD  = 
+blsuki_module_CFLAGS  = $(AM_CFLAGS) $(CFLAGS_MODULE) $(CFLAGS_POSIX) $(CFLAGS_GNULIB) 
+blsuki_module_LDFLAGS  = $(AM_LDFLAGS) $(LDFLAGS_MODULE) 
+blsuki_module_CPPFLAGS  = $(AM_CPPFLAGS) $(CPPFLAGS_MODULE) $(CPPFLAGS_POSIX) $(CPPFLAGS_GNULIB) 
+blsuki_module_CCASFLAGS  = $(AM_CCASFLAGS) $(CCASFLAGS_MODULE) 
+blsuki_module_DEPENDENCIES  = $(TARGET_OBJ2ELF) 
+dist_noinst_DATA += 
+BUILT_SOURCES += $(nodist_blsuki_module_SOURCES)
+CLEANFILES += $(nodist_blsuki_module_SOURCES)
+MOD_FILES += blsuki.mod
+MARKER_FILES += blsuki.marker
+CLEANFILES += blsuki.marker
+
+blsuki.marker: $(blsuki_module_SOURCES) $(nodist_blsuki_module_SOURCES)
+	$(TARGET_CPP) -DGRUB_LST_GENERATOR $(CPPFLAGS_MARKER) $(DEFS) $(DEFAULT_INCLUDES) $(INCLUDES) $(blsuki_module_CPPFLAGS) $(CPPFLAGS) $^ > $@.new || (rm -f $@; exit 1)
+	grep 'MARKER' $@.new | grep -v '^#' > $@; rm -f $@.new
+endif
+
+if COND_x86_64_efi
+platform_PROGRAMS += blsuki.module
+MODULE_FILES += blsuki.module$(EXEEXT)
+blsuki_module_SOURCES  = commands/blsuki.c lib/gnulib/filevercmp.c  ## platform sources
+nodist_blsuki_module_SOURCES  =  ## platform nodist sources
+blsuki_module_LDADD  = 
+blsuki_module_CFLAGS  = $(AM_CFLAGS) $(CFLAGS_MODULE) $(CFLAGS_POSIX) $(CFLAGS_GNULIB) 
+blsuki_module_LDFLAGS  = $(AM_LDFLAGS) $(LDFLAGS_MODULE) 
+blsuki_module_CPPFLAGS  = $(AM_CPPFLAGS) $(CPPFLAGS_MODULE) $(CPPFLAGS_POSIX) $(CPPFLAGS_GNULIB) 
+blsuki_module_CCASFLAGS  = $(AM_CCASFLAGS) $(CCASFLAGS_MODULE) 
+blsuki_module_DEPENDENCIES  = $(TARGET_OBJ2ELF) 
+dist_noinst_DATA += 
+BUILT_SOURCES += $(nodist_blsuki_module_SOURCES)
+CLEANFILES += $(nodist_blsuki_module_SOURCES)
+MOD_FILES += blsuki.mod
+MARKER_FILES += blsuki.marker
+CLEANFILES += blsuki.marker
+
+blsuki.marker: $(blsuki_module_SOURCES) $(nodist_blsuki_module_SOURCES)
+	$(TARGET_CPP) -DGRUB_LST_GENERATOR $(CPPFLAGS_MARKER) $(DEFS) $(DEFAULT_INCLUDES) $(INCLUDES) $(blsuki_module_CPPFLAGS) $(CPPFLAGS) $^ > $@.new || (rm -f $@; exit 1)
+	grep 'MARKER' $@.new | grep -v '^#' > $@; rm -f $@.new
+endif
+
+if COND_powerpc_ieee1275
+platform_PROGRAMS += blsuki.module
+MODULE_FILES += blsuki.module$(EXEEXT)
+blsuki_module_SOURCES  = commands/blsuki.c lib/gnulib/filevercmp.c  ## platform sources
+nodist_blsuki_module_SOURCES  =  ## platform nodist sources
+blsuki_module_LDADD  = 
+blsuki_module_CFLAGS  = $(AM_CFLAGS) $(CFLAGS_MODULE) $(CFLAGS_POSIX) $(CFLAGS_GNULIB) 
+blsuki_module_LDFLAGS  = $(AM_LDFLAGS) $(LDFLAGS_MODULE) 
+blsuki_module_CPPFLAGS  = $(AM_CPPFLAGS) $(CPPFLAGS_MODULE) $(CPPFLAGS_POSIX) $(CPPFLAGS_GNULIB) 
+blsuki_module_CCASFLAGS  = $(AM_CCASFLAGS) $(CCASFLAGS_MODULE) 
+blsuki_module_DEPENDENCIES  = $(TARGET_OBJ2ELF) 
+dist_noinst_DATA += 
+BUILT_SOURCES += $(nodist_blsuki_module_SOURCES)
+CLEANFILES += $(nodist_blsuki_module_SOURCES)
+MOD_FILES += blsuki.mod
+MARKER_FILES += blsuki.marker
+CLEANFILES += blsuki.marker
+
+blsuki.marker: $(blsuki_module_SOURCES) $(nodist_blsuki_module_SOURCES)
+	$(TARGET_CPP) -DGRUB_LST_GENERATOR $(CPPFLAGS_MARKER) $(DEFS) $(DEFAULT_INCLUDES) $(INCLUDES) $(blsuki_module_CPPFLAGS) $(CPPFLAGS) $^ > $@.new || (rm -f $@; exit 1)
+	grep 'MARKER' $@.new | grep -v '^#' > $@; rm -f $@.new
+endif
+
+if COND_ia64_efi
+platform_PROGRAMS += blsuki.module
+MODULE_FILES += blsuki.module$(EXEEXT)
+blsuki_module_SOURCES  = commands/blsuki.c lib/gnulib/filevercmp.c  ## platform sources
+nodist_blsuki_module_SOURCES  =  ## platform nodist sources
+blsuki_module_LDADD  = 
+blsuki_module_CFLAGS  = $(AM_CFLAGS) $(CFLAGS_MODULE) $(CFLAGS_POSIX) $(CFLAGS_GNULIB) 
+blsuki_module_LDFLAGS  = $(AM_LDFLAGS) $(LDFLAGS_MODULE) 
+blsuki_module_CPPFLAGS  = $(AM_CPPFLAGS) $(CPPFLAGS_MODULE) $(CPPFLAGS_POSIX) $(CPPFLAGS_GNULIB) 
+blsuki_module_CCASFLAGS  = $(AM_CCASFLAGS) $(CCASFLAGS_MODULE) 
+blsuki_module_DEPENDENCIES  = $(TARGET_OBJ2ELF) 
+dist_noinst_DATA += 
+BUILT_SOURCES += $(nodist_blsuki_module_SOURCES)
+CLEANFILES += $(nodist_blsuki_module_SOURCES)
+MOD_FILES += blsuki.mod
+MARKER_FILES += blsuki.marker
+CLEANFILES += blsuki.marker
+
+blsuki.marker: $(blsuki_module_SOURCES) $(nodist_blsuki_module_SOURCES)
+	$(TARGET_CPP) -DGRUB_LST_GENERATOR $(CPPFLAGS_MARKER) $(DEFS) $(DEFAULT_INCLUDES) $(INCLUDES) $(blsuki_module_CPPFLAGS) $(CPPFLAGS) $^ > $@.new || (rm -f $@; exit 1)
+	grep 'MARKER' $@.new | grep -v '^#' > $@; rm -f $@.new
+endif
+
+if COND_arm_efi
+platform_PROGRAMS += blsuki.module
+MODULE_FILES += blsuki.module$(EXEEXT)
+blsuki_module_SOURCES  = commands/blsuki.c lib/gnulib/filevercmp.c  ## platform sources
+nodist_blsuki_module_SOURCES  =  ## platform nodist sources
+blsuki_module_LDADD  = 
+blsuki_module_CFLAGS  = $(AM_CFLAGS) $(CFLAGS_MODULE) $(CFLAGS_POSIX) $(CFLAGS_GNULIB) 
+blsuki_module_LDFLAGS  = $(AM_LDFLAGS) $(LDFLAGS_MODULE) 
+blsuki_module_CPPFLAGS  = $(AM_CPPFLAGS) $(CPPFLAGS_MODULE) $(CPPFLAGS_POSIX) $(CPPFLAGS_GNULIB) 
+blsuki_module_CCASFLAGS  = $(AM_CCASFLAGS) $(CCASFLAGS_MODULE) 
+blsuki_module_DEPENDENCIES  = $(TARGET_OBJ2ELF) 
+dist_noinst_DATA += 
+BUILT_SOURCES += $(nodist_blsuki_module_SOURCES)
+CLEANFILES += $(nodist_blsuki_module_SOURCES)
+MOD_FILES += blsuki.mod
+MARKER_FILES += blsuki.marker
+CLEANFILES += blsuki.marker
+
+blsuki.marker: $(blsuki_module_SOURCES) $(nodist_blsuki_module_SOURCES)
+	$(TARGET_CPP) -DGRUB_LST_GENERATOR $(CPPFLAGS_MARKER) $(DEFS) $(DEFAULT_INCLUDES) $(INCLUDES) $(blsuki_module_CPPFLAGS) $(CPPFLAGS) $^ > $@.new || (rm -f $@; exit 1)
+	grep 'MARKER' $@.new | grep -v '^#' > $@; rm -f $@.new
+endif
+
+if COND_arm64_efi
+platform_PROGRAMS += blsuki.module
+MODULE_FILES += blsuki.module$(EXEEXT)
+blsuki_module_SOURCES  = commands/blsuki.c lib/gnulib/filevercmp.c  ## platform sources
+nodist_blsuki_module_SOURCES  =  ## platform nodist sources
+blsuki_module_LDADD  = 
+blsuki_module_CFLAGS  = $(AM_CFLAGS) $(CFLAGS_MODULE) $(CFLAGS_POSIX) $(CFLAGS_GNULIB) 
+blsuki_module_LDFLAGS  = $(AM_LDFLAGS) $(LDFLAGS_MODULE) 
+blsuki_module_CPPFLAGS  = $(AM_CPPFLAGS) $(CPPFLAGS_MODULE) $(CPPFLAGS_POSIX) $(CPPFLAGS_GNULIB) 
+blsuki_module_CCASFLAGS  = $(AM_CCASFLAGS) $(CCASFLAGS_MODULE) 
+blsuki_module_DEPENDENCIES  = $(TARGET_OBJ2ELF) 
+dist_noinst_DATA += 
+BUILT_SOURCES += $(nodist_blsuki_module_SOURCES)
+CLEANFILES += $(nodist_blsuki_module_SOURCES)
+MOD_FILES += blsuki.mod
+MARKER_FILES += blsuki.marker
+CLEANFILES += blsuki.marker
+
+blsuki.marker: $(blsuki_module_SOURCES) $(nodist_blsuki_module_SOURCES)
+	$(TARGET_CPP) -DGRUB_LST_GENERATOR $(CPPFLAGS_MARKER) $(DEFS) $(DEFAULT_INCLUDES) $(INCLUDES) $(blsuki_module_CPPFLAGS) $(CPPFLAGS) $^ > $@.new || (rm -f $@; exit 1)
+	grep 'MARKER' $@.new | grep -v '^#' > $@; rm -f $@.new
+endif
+
+if COND_loongarch64_efi
+platform_PROGRAMS += blsuki.module
+MODULE_FILES += blsuki.module$(EXEEXT)
+blsuki_module_SOURCES  = commands/blsuki.c lib/gnulib/filevercmp.c  ## platform sources
+nodist_blsuki_module_SOURCES  =  ## platform nodist sources
+blsuki_module_LDADD  = 
+blsuki_module_CFLAGS  = $(AM_CFLAGS) $(CFLAGS_MODULE) $(CFLAGS_POSIX) $(CFLAGS_GNULIB) 
+blsuki_module_LDFLAGS  = $(AM_LDFLAGS) $(LDFLAGS_MODULE) 
+blsuki_module_CPPFLAGS  = $(AM_CPPFLAGS) $(CPPFLAGS_MODULE) $(CPPFLAGS_POSIX) $(CPPFLAGS_GNULIB) 
+blsuki_module_CCASFLAGS  = $(AM_CCASFLAGS) $(CCASFLAGS_MODULE) 
+blsuki_module_DEPENDENCIES  = $(TARGET_OBJ2ELF) 
+dist_noinst_DATA += 
+BUILT_SOURCES += $(nodist_blsuki_module_SOURCES)
+CLEANFILES += $(nodist_blsuki_module_SOURCES)
+MOD_FILES += blsuki.mod
+MARKER_FILES += blsuki.marker
+CLEANFILES += blsuki.marker
+
+blsuki.marker: $(blsuki_module_SOURCES) $(nodist_blsuki_module_SOURCES)
+	$(TARGET_CPP) -DGRUB_LST_GENERATOR $(CPPFLAGS_MARKER) $(DEFS) $(DEFAULT_INCLUDES) $(INCLUDES) $(blsuki_module_CPPFLAGS) $(CPPFLAGS) $^ > $@.new || (rm -f $@; exit 1)
+	grep 'MARKER' $@.new | grep -v '^#' > $@; rm -f $@.new
+endif
+
+if COND_riscv32_efi
+platform_PROGRAMS += blsuki.module
+MODULE_FILES += blsuki.module$(EXEEXT)
+blsuki_module_SOURCES  = commands/blsuki.c lib/gnulib/filevercmp.c  ## platform sources
+nodist_blsuki_module_SOURCES  =  ## platform nodist sources
+blsuki_module_LDADD  = 
+blsuki_module_CFLAGS  = $(AM_CFLAGS) $(CFLAGS_MODULE) $(CFLAGS_POSIX) $(CFLAGS_GNULIB) 
+blsuki_module_LDFLAGS  = $(AM_LDFLAGS) $(LDFLAGS_MODULE) 
+blsuki_module_CPPFLAGS  = $(AM_CPPFLAGS) $(CPPFLAGS_MODULE) $(CPPFLAGS_POSIX) $(CPPFLAGS_GNULIB) 
+blsuki_module_CCASFLAGS  = $(AM_CCASFLAGS) $(CCASFLAGS_MODULE) 
+blsuki_module_DEPENDENCIES  = $(TARGET_OBJ2ELF) 
+dist_noinst_DATA += 
+BUILT_SOURCES += $(nodist_blsuki_module_SOURCES)
+CLEANFILES += $(nodist_blsuki_module_SOURCES)
+MOD_FILES += blsuki.mod
+MARKER_FILES += blsuki.marker
+CLEANFILES += blsuki.marker
+
+blsuki.marker: $(blsuki_module_SOURCES) $(nodist_blsuki_module_SOURCES)
+	$(TARGET_CPP) -DGRUB_LST_GENERATOR $(CPPFLAGS_MARKER) $(DEFS) $(DEFAULT_INCLUDES) $(INCLUDES) $(blsuki_module_CPPFLAGS) $(CPPFLAGS) $^ > $@.new || (rm -f $@; exit 1)
+	grep 'MARKER' $@.new | grep -v '^#' > $@; rm -f $@.new
+endif
+
+if COND_riscv64_efi
+platform_PROGRAMS += blsuki.module
+MODULE_FILES += blsuki.module$(EXEEXT)
+blsuki_module_SOURCES  = commands/blsuki.c lib/gnulib/filevercmp.c  ## platform sources
+nodist_blsuki_module_SOURCES  =  ## platform nodist sources
+blsuki_module_LDADD  = 
+blsuki_module_CFLAGS  = $(AM_CFLAGS) $(CFLAGS_MODULE) $(CFLAGS_POSIX) $(CFLAGS_GNULIB) 
+blsuki_module_LDFLAGS  = $(AM_LDFLAGS) $(LDFLAGS_MODULE) 
+blsuki_module_CPPFLAGS  = $(AM_CPPFLAGS) $(CPPFLAGS_MODULE) $(CPPFLAGS_POSIX) $(CPPFLAGS_GNULIB) 
+blsuki_module_CCASFLAGS  = $(AM_CCASFLAGS) $(CCASFLAGS_MODULE) 
+blsuki_module_DEPENDENCIES  = $(TARGET_OBJ2ELF) 
+dist_noinst_DATA += 
+BUILT_SOURCES += $(nodist_blsuki_module_SOURCES)
+CLEANFILES += $(nodist_blsuki_module_SOURCES)
+MOD_FILES += blsuki.mod
+MARKER_FILES += blsuki.marker
+CLEANFILES += blsuki.marker
+
+blsuki.marker: $(blsuki_module_SOURCES) $(nodist_blsuki_module_SOURCES)
+	$(TARGET_CPP) -DGRUB_LST_GENERATOR $(CPPFLAGS_MARKER) $(DEFS) $(DEFAULT_INCLUDES) $(INCLUDES) $(blsuki_module_CPPFLAGS) $(CPPFLAGS) $^ > $@.new || (rm -f $@; exit 1)
+	grep 'MARKER' $@.new | grep -v '^#' > $@; rm -f $@.new
+endif
+
+if COND_emu
 platform_PROGRAMS += boot.module
 MODULE_FILES += boot.module$(EXEEXT)
 boot_module_SOURCES  = commands/boot.c  ## platform sources
@@ -7482,6 +7735,64 @@ CLEANFILES += pgp.marker
 pgp.marker: $(pgp_module_SOURCES) $(nodist_pgp_module_SOURCES)
 	$(TARGET_CPP) -DGRUB_LST_GENERATOR $(CPPFLAGS_MARKER) $(DEFS) $(DEFAULT_INCLUDES) $(INCLUDES) $(pgp_module_CPPFLAGS) $(CPPFLAGS) $^ > $@.new || (rm -f $@; exit 1)
 	grep 'MARKER' $@.new | grep -v '^#' > $@; rm -f $@.new
+
+if COND_emu
+platform_PROGRAMS += appendedsig.module
+MODULE_FILES += appendedsig.module$(EXEEXT)
+appendedsig_module_SOURCES  = commands/appendedsig/appendedsig.c commands/appendedsig/asn1util.c commands/appendedsig/gnutls_asn1_tab.c commands/appendedsig/pkcs7.c commands/appendedsig/pkix_asn1_tab.c commands/appendedsig/x509.c  ## platform sources
+nodist_appendedsig_module_SOURCES  =  ## platform nodist sources
+appendedsig_module_LDADD  = 
+appendedsig_module_CFLAGS  = $(AM_CFLAGS) $(CFLAGS_MODULE) $(CFLAGS_GCRY) -Wno-redundant-decls 
+appendedsig_module_LDFLAGS  = $(AM_LDFLAGS) $(LDFLAGS_MODULE) 
+appendedsig_module_CPPFLAGS  = $(AM_CPPFLAGS) $(CPPFLAGS_MODULE) $(CPPFLAGS_GCRY) -I$(srcdir)/lib/libtasn1-grub 
+appendedsig_module_CCASFLAGS  = $(AM_CCASFLAGS) $(CCASFLAGS_MODULE) 
+appendedsig_module_DEPENDENCIES  = $(TARGET_OBJ2ELF) 
+dist_noinst_DATA += 
+BUILT_SOURCES += $(nodist_appendedsig_module_SOURCES)
+CLEANFILES += $(nodist_appendedsig_module_SOURCES)
+MOD_FILES += appendedsig.mod
+MARKER_FILES += appendedsig.marker
+CLEANFILES += appendedsig.marker
+EXTRA_DEPS += depends appendedsig crypto:
+EXTRA_DEPS += depends appendedsig gcry_rsa:
+EXTRA_DEPS += depends appendedsig gcry_sha256:
+EXTRA_DEPS += depends appendedsig gcry_sha512:
+EXTRA_DEPS += depends appendedsig mpi:
+EXTRA_DEPS += depends appendedsig asn1:
+
+appendedsig.marker: $(appendedsig_module_SOURCES) $(nodist_appendedsig_module_SOURCES)
+	$(TARGET_CPP) -DGRUB_LST_GENERATOR $(CPPFLAGS_MARKER) $(DEFS) $(DEFAULT_INCLUDES) $(INCLUDES) $(appendedsig_module_CPPFLAGS) $(CPPFLAGS) $^ > $@.new || (rm -f $@; exit 1)
+	grep 'MARKER' $@.new | grep -v '^#' > $@; rm -f $@.new
+endif
+
+if COND_powerpc_ieee1275
+platform_PROGRAMS += appendedsig.module
+MODULE_FILES += appendedsig.module$(EXEEXT)
+appendedsig_module_SOURCES  = commands/appendedsig/appendedsig.c commands/appendedsig/asn1util.c commands/appendedsig/gnutls_asn1_tab.c commands/appendedsig/pkcs7.c commands/appendedsig/pkix_asn1_tab.c commands/appendedsig/x509.c  ## platform sources
+nodist_appendedsig_module_SOURCES  =  ## platform nodist sources
+appendedsig_module_LDADD  = 
+appendedsig_module_CFLAGS  = $(AM_CFLAGS) $(CFLAGS_MODULE) $(CFLAGS_GCRY) -Wno-redundant-decls 
+appendedsig_module_LDFLAGS  = $(AM_LDFLAGS) $(LDFLAGS_MODULE) 
+appendedsig_module_CPPFLAGS  = $(AM_CPPFLAGS) $(CPPFLAGS_MODULE) $(CPPFLAGS_GCRY) -I$(srcdir)/lib/libtasn1-grub 
+appendedsig_module_CCASFLAGS  = $(AM_CCASFLAGS) $(CCASFLAGS_MODULE) 
+appendedsig_module_DEPENDENCIES  = $(TARGET_OBJ2ELF) 
+dist_noinst_DATA += 
+BUILT_SOURCES += $(nodist_appendedsig_module_SOURCES)
+CLEANFILES += $(nodist_appendedsig_module_SOURCES)
+MOD_FILES += appendedsig.mod
+MARKER_FILES += appendedsig.marker
+CLEANFILES += appendedsig.marker
+EXTRA_DEPS += depends appendedsig crypto:
+EXTRA_DEPS += depends appendedsig gcry_rsa:
+EXTRA_DEPS += depends appendedsig gcry_sha256:
+EXTRA_DEPS += depends appendedsig gcry_sha512:
+EXTRA_DEPS += depends appendedsig mpi:
+EXTRA_DEPS += depends appendedsig asn1:
+
+appendedsig.marker: $(appendedsig_module_SOURCES) $(nodist_appendedsig_module_SOURCES)
+	$(TARGET_CPP) -DGRUB_LST_GENERATOR $(CPPFLAGS_MARKER) $(DEFS) $(DEFAULT_INCLUDES) $(INCLUDES) $(appendedsig_module_CPPFLAGS) $(CPPFLAGS) $^ > $@.new || (rm -f $@; exit 1)
+	grep 'MARKER' $@.new | grep -v '^#' > $@; rm -f $@.new
+endif
 
 if COND_i386_pc
 platform_PROGRAMS += hdparm.module
@@ -13197,9 +13508,11 @@ CLEANFILES += elf.marker
 elf.marker: $(elf_module_SOURCES) $(nodist_elf_module_SOURCES)
 	$(TARGET_CPP) -DGRUB_LST_GENERATOR $(CPPFLAGS_MARKER) $(DEFS) $(DEFAULT_INCLUDES) $(INCLUDES) $(elf_module_CPPFLAGS) $(CPPFLAGS) $^ > $@.new || (rm -f $@; exit 1)
 	grep 'MARKER' $@.new | grep -v '^#' > $@; rm -f $@.new
+
+if COND_emu
 platform_PROGRAMS += crypto.module
 MODULE_FILES += crypto.module$(EXEEXT)
-crypto_module_SOURCES  = lib/crypto.c  ## platform sources
+crypto_module_SOURCES  = lib/crypto.c lib/hwfeatures-gcry.c  ## platform sources
 nodist_crypto_module_SOURCES  =  ## platform nodist sources
 crypto_module_LDADD  = 
 crypto_module_CFLAGS  = $(AM_CFLAGS) $(CFLAGS_MODULE) 
@@ -13217,6 +13530,536 @@ CLEANFILES += crypto.marker
 crypto.marker: $(crypto_module_SOURCES) $(nodist_crypto_module_SOURCES)
 	$(TARGET_CPP) -DGRUB_LST_GENERATOR $(CPPFLAGS_MARKER) $(DEFS) $(DEFAULT_INCLUDES) $(INCLUDES) $(crypto_module_CPPFLAGS) $(CPPFLAGS) $^ > $@.new || (rm -f $@; exit 1)
 	grep 'MARKER' $@.new | grep -v '^#' > $@; rm -f $@.new
+endif
+
+if COND_i386_pc
+platform_PROGRAMS += crypto.module
+MODULE_FILES += crypto.module$(EXEEXT)
+crypto_module_SOURCES  = lib/crypto.c lib/hwfeatures-gcry.c  ## platform sources
+nodist_crypto_module_SOURCES  =  ## platform nodist sources
+crypto_module_LDADD  = 
+crypto_module_CFLAGS  = $(AM_CFLAGS) $(CFLAGS_MODULE) 
+crypto_module_LDFLAGS  = $(AM_LDFLAGS) $(LDFLAGS_MODULE) 
+crypto_module_CPPFLAGS  = $(AM_CPPFLAGS) $(CPPFLAGS_MODULE) 
+crypto_module_CCASFLAGS  = $(AM_CCASFLAGS) $(CCASFLAGS_MODULE) 
+crypto_module_DEPENDENCIES  = $(TARGET_OBJ2ELF) 
+dist_noinst_DATA += lib/libgcrypt-grub/cipher/crypto.lst 
+BUILT_SOURCES += $(nodist_crypto_module_SOURCES)
+CLEANFILES += $(nodist_crypto_module_SOURCES)
+MOD_FILES += crypto.mod
+MARKER_FILES += crypto.marker
+CLEANFILES += crypto.marker
+
+crypto.marker: $(crypto_module_SOURCES) $(nodist_crypto_module_SOURCES)
+	$(TARGET_CPP) -DGRUB_LST_GENERATOR $(CPPFLAGS_MARKER) $(DEFS) $(DEFAULT_INCLUDES) $(INCLUDES) $(crypto_module_CPPFLAGS) $(CPPFLAGS) $^ > $@.new || (rm -f $@; exit 1)
+	grep 'MARKER' $@.new | grep -v '^#' > $@; rm -f $@.new
+endif
+
+if COND_i386_efi
+platform_PROGRAMS += crypto.module
+MODULE_FILES += crypto.module$(EXEEXT)
+crypto_module_SOURCES  = lib/crypto.c lib/hwfeatures-gcry.c  ## platform sources
+nodist_crypto_module_SOURCES  =  ## platform nodist sources
+crypto_module_LDADD  = 
+crypto_module_CFLAGS  = $(AM_CFLAGS) $(CFLAGS_MODULE) 
+crypto_module_LDFLAGS  = $(AM_LDFLAGS) $(LDFLAGS_MODULE) 
+crypto_module_CPPFLAGS  = $(AM_CPPFLAGS) $(CPPFLAGS_MODULE) 
+crypto_module_CCASFLAGS  = $(AM_CCASFLAGS) $(CCASFLAGS_MODULE) 
+crypto_module_DEPENDENCIES  = $(TARGET_OBJ2ELF) 
+dist_noinst_DATA += lib/libgcrypt-grub/cipher/crypto.lst 
+BUILT_SOURCES += $(nodist_crypto_module_SOURCES)
+CLEANFILES += $(nodist_crypto_module_SOURCES)
+MOD_FILES += crypto.mod
+MARKER_FILES += crypto.marker
+CLEANFILES += crypto.marker
+
+crypto.marker: $(crypto_module_SOURCES) $(nodist_crypto_module_SOURCES)
+	$(TARGET_CPP) -DGRUB_LST_GENERATOR $(CPPFLAGS_MARKER) $(DEFS) $(DEFAULT_INCLUDES) $(INCLUDES) $(crypto_module_CPPFLAGS) $(CPPFLAGS) $^ > $@.new || (rm -f $@; exit 1)
+	grep 'MARKER' $@.new | grep -v '^#' > $@; rm -f $@.new
+endif
+
+if COND_i386_qemu
+platform_PROGRAMS += crypto.module
+MODULE_FILES += crypto.module$(EXEEXT)
+crypto_module_SOURCES  = lib/crypto.c lib/hwfeatures-gcry.c  ## platform sources
+nodist_crypto_module_SOURCES  =  ## platform nodist sources
+crypto_module_LDADD  = 
+crypto_module_CFLAGS  = $(AM_CFLAGS) $(CFLAGS_MODULE) 
+crypto_module_LDFLAGS  = $(AM_LDFLAGS) $(LDFLAGS_MODULE) 
+crypto_module_CPPFLAGS  = $(AM_CPPFLAGS) $(CPPFLAGS_MODULE) 
+crypto_module_CCASFLAGS  = $(AM_CCASFLAGS) $(CCASFLAGS_MODULE) 
+crypto_module_DEPENDENCIES  = $(TARGET_OBJ2ELF) 
+dist_noinst_DATA += lib/libgcrypt-grub/cipher/crypto.lst 
+BUILT_SOURCES += $(nodist_crypto_module_SOURCES)
+CLEANFILES += $(nodist_crypto_module_SOURCES)
+MOD_FILES += crypto.mod
+MARKER_FILES += crypto.marker
+CLEANFILES += crypto.marker
+
+crypto.marker: $(crypto_module_SOURCES) $(nodist_crypto_module_SOURCES)
+	$(TARGET_CPP) -DGRUB_LST_GENERATOR $(CPPFLAGS_MARKER) $(DEFS) $(DEFAULT_INCLUDES) $(INCLUDES) $(crypto_module_CPPFLAGS) $(CPPFLAGS) $^ > $@.new || (rm -f $@; exit 1)
+	grep 'MARKER' $@.new | grep -v '^#' > $@; rm -f $@.new
+endif
+
+if COND_i386_coreboot
+platform_PROGRAMS += crypto.module
+MODULE_FILES += crypto.module$(EXEEXT)
+crypto_module_SOURCES  = lib/crypto.c lib/hwfeatures-gcry.c  ## platform sources
+nodist_crypto_module_SOURCES  =  ## platform nodist sources
+crypto_module_LDADD  = 
+crypto_module_CFLAGS  = $(AM_CFLAGS) $(CFLAGS_MODULE) 
+crypto_module_LDFLAGS  = $(AM_LDFLAGS) $(LDFLAGS_MODULE) 
+crypto_module_CPPFLAGS  = $(AM_CPPFLAGS) $(CPPFLAGS_MODULE) 
+crypto_module_CCASFLAGS  = $(AM_CCASFLAGS) $(CCASFLAGS_MODULE) 
+crypto_module_DEPENDENCIES  = $(TARGET_OBJ2ELF) 
+dist_noinst_DATA += lib/libgcrypt-grub/cipher/crypto.lst 
+BUILT_SOURCES += $(nodist_crypto_module_SOURCES)
+CLEANFILES += $(nodist_crypto_module_SOURCES)
+MOD_FILES += crypto.mod
+MARKER_FILES += crypto.marker
+CLEANFILES += crypto.marker
+
+crypto.marker: $(crypto_module_SOURCES) $(nodist_crypto_module_SOURCES)
+	$(TARGET_CPP) -DGRUB_LST_GENERATOR $(CPPFLAGS_MARKER) $(DEFS) $(DEFAULT_INCLUDES) $(INCLUDES) $(crypto_module_CPPFLAGS) $(CPPFLAGS) $^ > $@.new || (rm -f $@; exit 1)
+	grep 'MARKER' $@.new | grep -v '^#' > $@; rm -f $@.new
+endif
+
+if COND_i386_multiboot
+platform_PROGRAMS += crypto.module
+MODULE_FILES += crypto.module$(EXEEXT)
+crypto_module_SOURCES  = lib/crypto.c lib/hwfeatures-gcry.c  ## platform sources
+nodist_crypto_module_SOURCES  =  ## platform nodist sources
+crypto_module_LDADD  = 
+crypto_module_CFLAGS  = $(AM_CFLAGS) $(CFLAGS_MODULE) 
+crypto_module_LDFLAGS  = $(AM_LDFLAGS) $(LDFLAGS_MODULE) 
+crypto_module_CPPFLAGS  = $(AM_CPPFLAGS) $(CPPFLAGS_MODULE) 
+crypto_module_CCASFLAGS  = $(AM_CCASFLAGS) $(CCASFLAGS_MODULE) 
+crypto_module_DEPENDENCIES  = $(TARGET_OBJ2ELF) 
+dist_noinst_DATA += lib/libgcrypt-grub/cipher/crypto.lst 
+BUILT_SOURCES += $(nodist_crypto_module_SOURCES)
+CLEANFILES += $(nodist_crypto_module_SOURCES)
+MOD_FILES += crypto.mod
+MARKER_FILES += crypto.marker
+CLEANFILES += crypto.marker
+
+crypto.marker: $(crypto_module_SOURCES) $(nodist_crypto_module_SOURCES)
+	$(TARGET_CPP) -DGRUB_LST_GENERATOR $(CPPFLAGS_MARKER) $(DEFS) $(DEFAULT_INCLUDES) $(INCLUDES) $(crypto_module_CPPFLAGS) $(CPPFLAGS) $^ > $@.new || (rm -f $@; exit 1)
+	grep 'MARKER' $@.new | grep -v '^#' > $@; rm -f $@.new
+endif
+
+if COND_i386_ieee1275
+platform_PROGRAMS += crypto.module
+MODULE_FILES += crypto.module$(EXEEXT)
+crypto_module_SOURCES  = lib/crypto.c lib/hwfeatures-gcry.c  ## platform sources
+nodist_crypto_module_SOURCES  =  ## platform nodist sources
+crypto_module_LDADD  = 
+crypto_module_CFLAGS  = $(AM_CFLAGS) $(CFLAGS_MODULE) 
+crypto_module_LDFLAGS  = $(AM_LDFLAGS) $(LDFLAGS_MODULE) 
+crypto_module_CPPFLAGS  = $(AM_CPPFLAGS) $(CPPFLAGS_MODULE) 
+crypto_module_CCASFLAGS  = $(AM_CCASFLAGS) $(CCASFLAGS_MODULE) 
+crypto_module_DEPENDENCIES  = $(TARGET_OBJ2ELF) 
+dist_noinst_DATA += lib/libgcrypt-grub/cipher/crypto.lst 
+BUILT_SOURCES += $(nodist_crypto_module_SOURCES)
+CLEANFILES += $(nodist_crypto_module_SOURCES)
+MOD_FILES += crypto.mod
+MARKER_FILES += crypto.marker
+CLEANFILES += crypto.marker
+
+crypto.marker: $(crypto_module_SOURCES) $(nodist_crypto_module_SOURCES)
+	$(TARGET_CPP) -DGRUB_LST_GENERATOR $(CPPFLAGS_MARKER) $(DEFS) $(DEFAULT_INCLUDES) $(INCLUDES) $(crypto_module_CPPFLAGS) $(CPPFLAGS) $^ > $@.new || (rm -f $@; exit 1)
+	grep 'MARKER' $@.new | grep -v '^#' > $@; rm -f $@.new
+endif
+
+if COND_x86_64_efi
+platform_PROGRAMS += crypto.module
+MODULE_FILES += crypto.module$(EXEEXT)
+crypto_module_SOURCES  = lib/crypto.c lib/hwfeatures-gcry.c lib/x86_64/efi/hwfeatures-gcry.c  ## platform sources
+nodist_crypto_module_SOURCES  =  ## platform nodist sources
+crypto_module_LDADD  = 
+crypto_module_CFLAGS  = $(AM_CFLAGS) $(CFLAGS_MODULE) 
+crypto_module_LDFLAGS  = $(AM_LDFLAGS) $(LDFLAGS_MODULE) 
+crypto_module_CPPFLAGS  = $(AM_CPPFLAGS) $(CPPFLAGS_MODULE) 
+crypto_module_CCASFLAGS  = $(AM_CCASFLAGS) $(CCASFLAGS_MODULE) 
+crypto_module_DEPENDENCIES  = $(TARGET_OBJ2ELF) 
+dist_noinst_DATA += lib/libgcrypt-grub/cipher/crypto.lst 
+BUILT_SOURCES += $(nodist_crypto_module_SOURCES)
+CLEANFILES += $(nodist_crypto_module_SOURCES)
+MOD_FILES += crypto.mod
+MARKER_FILES += crypto.marker
+CLEANFILES += crypto.marker
+
+crypto.marker: $(crypto_module_SOURCES) $(nodist_crypto_module_SOURCES)
+	$(TARGET_CPP) -DGRUB_LST_GENERATOR $(CPPFLAGS_MARKER) $(DEFS) $(DEFAULT_INCLUDES) $(INCLUDES) $(crypto_module_CPPFLAGS) $(CPPFLAGS) $^ > $@.new || (rm -f $@; exit 1)
+	grep 'MARKER' $@.new | grep -v '^#' > $@; rm -f $@.new
+endif
+
+if COND_i386_xen
+platform_PROGRAMS += crypto.module
+MODULE_FILES += crypto.module$(EXEEXT)
+crypto_module_SOURCES  = lib/crypto.c lib/hwfeatures-gcry.c  ## platform sources
+nodist_crypto_module_SOURCES  =  ## platform nodist sources
+crypto_module_LDADD  = 
+crypto_module_CFLAGS  = $(AM_CFLAGS) $(CFLAGS_MODULE) 
+crypto_module_LDFLAGS  = $(AM_LDFLAGS) $(LDFLAGS_MODULE) 
+crypto_module_CPPFLAGS  = $(AM_CPPFLAGS) $(CPPFLAGS_MODULE) 
+crypto_module_CCASFLAGS  = $(AM_CCASFLAGS) $(CCASFLAGS_MODULE) 
+crypto_module_DEPENDENCIES  = $(TARGET_OBJ2ELF) 
+dist_noinst_DATA += lib/libgcrypt-grub/cipher/crypto.lst 
+BUILT_SOURCES += $(nodist_crypto_module_SOURCES)
+CLEANFILES += $(nodist_crypto_module_SOURCES)
+MOD_FILES += crypto.mod
+MARKER_FILES += crypto.marker
+CLEANFILES += crypto.marker
+
+crypto.marker: $(crypto_module_SOURCES) $(nodist_crypto_module_SOURCES)
+	$(TARGET_CPP) -DGRUB_LST_GENERATOR $(CPPFLAGS_MARKER) $(DEFS) $(DEFAULT_INCLUDES) $(INCLUDES) $(crypto_module_CPPFLAGS) $(CPPFLAGS) $^ > $@.new || (rm -f $@; exit 1)
+	grep 'MARKER' $@.new | grep -v '^#' > $@; rm -f $@.new
+endif
+
+if COND_x86_64_xen
+platform_PROGRAMS += crypto.module
+MODULE_FILES += crypto.module$(EXEEXT)
+crypto_module_SOURCES  = lib/crypto.c lib/hwfeatures-gcry.c  ## platform sources
+nodist_crypto_module_SOURCES  =  ## platform nodist sources
+crypto_module_LDADD  = 
+crypto_module_CFLAGS  = $(AM_CFLAGS) $(CFLAGS_MODULE) 
+crypto_module_LDFLAGS  = $(AM_LDFLAGS) $(LDFLAGS_MODULE) 
+crypto_module_CPPFLAGS  = $(AM_CPPFLAGS) $(CPPFLAGS_MODULE) 
+crypto_module_CCASFLAGS  = $(AM_CCASFLAGS) $(CCASFLAGS_MODULE) 
+crypto_module_DEPENDENCIES  = $(TARGET_OBJ2ELF) 
+dist_noinst_DATA += lib/libgcrypt-grub/cipher/crypto.lst 
+BUILT_SOURCES += $(nodist_crypto_module_SOURCES)
+CLEANFILES += $(nodist_crypto_module_SOURCES)
+MOD_FILES += crypto.mod
+MARKER_FILES += crypto.marker
+CLEANFILES += crypto.marker
+
+crypto.marker: $(crypto_module_SOURCES) $(nodist_crypto_module_SOURCES)
+	$(TARGET_CPP) -DGRUB_LST_GENERATOR $(CPPFLAGS_MARKER) $(DEFS) $(DEFAULT_INCLUDES) $(INCLUDES) $(crypto_module_CPPFLAGS) $(CPPFLAGS) $^ > $@.new || (rm -f $@; exit 1)
+	grep 'MARKER' $@.new | grep -v '^#' > $@; rm -f $@.new
+endif
+
+if COND_i386_xen_pvh
+platform_PROGRAMS += crypto.module
+MODULE_FILES += crypto.module$(EXEEXT)
+crypto_module_SOURCES  = lib/crypto.c lib/hwfeatures-gcry.c  ## platform sources
+nodist_crypto_module_SOURCES  =  ## platform nodist sources
+crypto_module_LDADD  = 
+crypto_module_CFLAGS  = $(AM_CFLAGS) $(CFLAGS_MODULE) 
+crypto_module_LDFLAGS  = $(AM_LDFLAGS) $(LDFLAGS_MODULE) 
+crypto_module_CPPFLAGS  = $(AM_CPPFLAGS) $(CPPFLAGS_MODULE) 
+crypto_module_CCASFLAGS  = $(AM_CCASFLAGS) $(CCASFLAGS_MODULE) 
+crypto_module_DEPENDENCIES  = $(TARGET_OBJ2ELF) 
+dist_noinst_DATA += lib/libgcrypt-grub/cipher/crypto.lst 
+BUILT_SOURCES += $(nodist_crypto_module_SOURCES)
+CLEANFILES += $(nodist_crypto_module_SOURCES)
+MOD_FILES += crypto.mod
+MARKER_FILES += crypto.marker
+CLEANFILES += crypto.marker
+
+crypto.marker: $(crypto_module_SOURCES) $(nodist_crypto_module_SOURCES)
+	$(TARGET_CPP) -DGRUB_LST_GENERATOR $(CPPFLAGS_MARKER) $(DEFS) $(DEFAULT_INCLUDES) $(INCLUDES) $(crypto_module_CPPFLAGS) $(CPPFLAGS) $^ > $@.new || (rm -f $@; exit 1)
+	grep 'MARKER' $@.new | grep -v '^#' > $@; rm -f $@.new
+endif
+
+if COND_mips_loongson
+platform_PROGRAMS += crypto.module
+MODULE_FILES += crypto.module$(EXEEXT)
+crypto_module_SOURCES  = lib/crypto.c lib/hwfeatures-gcry.c  ## platform sources
+nodist_crypto_module_SOURCES  =  ## platform nodist sources
+crypto_module_LDADD  = 
+crypto_module_CFLAGS  = $(AM_CFLAGS) $(CFLAGS_MODULE) 
+crypto_module_LDFLAGS  = $(AM_LDFLAGS) $(LDFLAGS_MODULE) 
+crypto_module_CPPFLAGS  = $(AM_CPPFLAGS) $(CPPFLAGS_MODULE) 
+crypto_module_CCASFLAGS  = $(AM_CCASFLAGS) $(CCASFLAGS_MODULE) 
+crypto_module_DEPENDENCIES  = $(TARGET_OBJ2ELF) 
+dist_noinst_DATA += lib/libgcrypt-grub/cipher/crypto.lst 
+BUILT_SOURCES += $(nodist_crypto_module_SOURCES)
+CLEANFILES += $(nodist_crypto_module_SOURCES)
+MOD_FILES += crypto.mod
+MARKER_FILES += crypto.marker
+CLEANFILES += crypto.marker
+
+crypto.marker: $(crypto_module_SOURCES) $(nodist_crypto_module_SOURCES)
+	$(TARGET_CPP) -DGRUB_LST_GENERATOR $(CPPFLAGS_MARKER) $(DEFS) $(DEFAULT_INCLUDES) $(INCLUDES) $(crypto_module_CPPFLAGS) $(CPPFLAGS) $^ > $@.new || (rm -f $@; exit 1)
+	grep 'MARKER' $@.new | grep -v '^#' > $@; rm -f $@.new
+endif
+
+if COND_sparc64_ieee1275
+platform_PROGRAMS += crypto.module
+MODULE_FILES += crypto.module$(EXEEXT)
+crypto_module_SOURCES  = lib/crypto.c lib/hwfeatures-gcry.c  ## platform sources
+nodist_crypto_module_SOURCES  =  ## platform nodist sources
+crypto_module_LDADD  = 
+crypto_module_CFLAGS  = $(AM_CFLAGS) $(CFLAGS_MODULE) 
+crypto_module_LDFLAGS  = $(AM_LDFLAGS) $(LDFLAGS_MODULE) 
+crypto_module_CPPFLAGS  = $(AM_CPPFLAGS) $(CPPFLAGS_MODULE) 
+crypto_module_CCASFLAGS  = $(AM_CCASFLAGS) $(CCASFLAGS_MODULE) 
+crypto_module_DEPENDENCIES  = $(TARGET_OBJ2ELF) 
+dist_noinst_DATA += lib/libgcrypt-grub/cipher/crypto.lst 
+BUILT_SOURCES += $(nodist_crypto_module_SOURCES)
+CLEANFILES += $(nodist_crypto_module_SOURCES)
+MOD_FILES += crypto.mod
+MARKER_FILES += crypto.marker
+CLEANFILES += crypto.marker
+
+crypto.marker: $(crypto_module_SOURCES) $(nodist_crypto_module_SOURCES)
+	$(TARGET_CPP) -DGRUB_LST_GENERATOR $(CPPFLAGS_MARKER) $(DEFS) $(DEFAULT_INCLUDES) $(INCLUDES) $(crypto_module_CPPFLAGS) $(CPPFLAGS) $^ > $@.new || (rm -f $@; exit 1)
+	grep 'MARKER' $@.new | grep -v '^#' > $@; rm -f $@.new
+endif
+
+if COND_powerpc_ieee1275
+platform_PROGRAMS += crypto.module
+MODULE_FILES += crypto.module$(EXEEXT)
+crypto_module_SOURCES  = lib/crypto.c lib/hwfeatures-gcry.c  ## platform sources
+nodist_crypto_module_SOURCES  =  ## platform nodist sources
+crypto_module_LDADD  = 
+crypto_module_CFLAGS  = $(AM_CFLAGS) $(CFLAGS_MODULE) 
+crypto_module_LDFLAGS  = $(AM_LDFLAGS) $(LDFLAGS_MODULE) 
+crypto_module_CPPFLAGS  = $(AM_CPPFLAGS) $(CPPFLAGS_MODULE) 
+crypto_module_CCASFLAGS  = $(AM_CCASFLAGS) $(CCASFLAGS_MODULE) 
+crypto_module_DEPENDENCIES  = $(TARGET_OBJ2ELF) 
+dist_noinst_DATA += lib/libgcrypt-grub/cipher/crypto.lst 
+BUILT_SOURCES += $(nodist_crypto_module_SOURCES)
+CLEANFILES += $(nodist_crypto_module_SOURCES)
+MOD_FILES += crypto.mod
+MARKER_FILES += crypto.marker
+CLEANFILES += crypto.marker
+
+crypto.marker: $(crypto_module_SOURCES) $(nodist_crypto_module_SOURCES)
+	$(TARGET_CPP) -DGRUB_LST_GENERATOR $(CPPFLAGS_MARKER) $(DEFS) $(DEFAULT_INCLUDES) $(INCLUDES) $(crypto_module_CPPFLAGS) $(CPPFLAGS) $^ > $@.new || (rm -f $@; exit 1)
+	grep 'MARKER' $@.new | grep -v '^#' > $@; rm -f $@.new
+endif
+
+if COND_mips_arc
+platform_PROGRAMS += crypto.module
+MODULE_FILES += crypto.module$(EXEEXT)
+crypto_module_SOURCES  = lib/crypto.c lib/hwfeatures-gcry.c  ## platform sources
+nodist_crypto_module_SOURCES  =  ## platform nodist sources
+crypto_module_LDADD  = 
+crypto_module_CFLAGS  = $(AM_CFLAGS) $(CFLAGS_MODULE) 
+crypto_module_LDFLAGS  = $(AM_LDFLAGS) $(LDFLAGS_MODULE) 
+crypto_module_CPPFLAGS  = $(AM_CPPFLAGS) $(CPPFLAGS_MODULE) 
+crypto_module_CCASFLAGS  = $(AM_CCASFLAGS) $(CCASFLAGS_MODULE) 
+crypto_module_DEPENDENCIES  = $(TARGET_OBJ2ELF) 
+dist_noinst_DATA += lib/libgcrypt-grub/cipher/crypto.lst 
+BUILT_SOURCES += $(nodist_crypto_module_SOURCES)
+CLEANFILES += $(nodist_crypto_module_SOURCES)
+MOD_FILES += crypto.mod
+MARKER_FILES += crypto.marker
+CLEANFILES += crypto.marker
+
+crypto.marker: $(crypto_module_SOURCES) $(nodist_crypto_module_SOURCES)
+	$(TARGET_CPP) -DGRUB_LST_GENERATOR $(CPPFLAGS_MARKER) $(DEFS) $(DEFAULT_INCLUDES) $(INCLUDES) $(crypto_module_CPPFLAGS) $(CPPFLAGS) $^ > $@.new || (rm -f $@; exit 1)
+	grep 'MARKER' $@.new | grep -v '^#' > $@; rm -f $@.new
+endif
+
+if COND_ia64_efi
+platform_PROGRAMS += crypto.module
+MODULE_FILES += crypto.module$(EXEEXT)
+crypto_module_SOURCES  = lib/crypto.c lib/hwfeatures-gcry.c  ## platform sources
+nodist_crypto_module_SOURCES  =  ## platform nodist sources
+crypto_module_LDADD  = 
+crypto_module_CFLAGS  = $(AM_CFLAGS) $(CFLAGS_MODULE) 
+crypto_module_LDFLAGS  = $(AM_LDFLAGS) $(LDFLAGS_MODULE) 
+crypto_module_CPPFLAGS  = $(AM_CPPFLAGS) $(CPPFLAGS_MODULE) 
+crypto_module_CCASFLAGS  = $(AM_CCASFLAGS) $(CCASFLAGS_MODULE) 
+crypto_module_DEPENDENCIES  = $(TARGET_OBJ2ELF) 
+dist_noinst_DATA += lib/libgcrypt-grub/cipher/crypto.lst 
+BUILT_SOURCES += $(nodist_crypto_module_SOURCES)
+CLEANFILES += $(nodist_crypto_module_SOURCES)
+MOD_FILES += crypto.mod
+MARKER_FILES += crypto.marker
+CLEANFILES += crypto.marker
+
+crypto.marker: $(crypto_module_SOURCES) $(nodist_crypto_module_SOURCES)
+	$(TARGET_CPP) -DGRUB_LST_GENERATOR $(CPPFLAGS_MARKER) $(DEFS) $(DEFAULT_INCLUDES) $(INCLUDES) $(crypto_module_CPPFLAGS) $(CPPFLAGS) $^ > $@.new || (rm -f $@; exit 1)
+	grep 'MARKER' $@.new | grep -v '^#' > $@; rm -f $@.new
+endif
+
+if COND_mips_qemu_mips
+platform_PROGRAMS += crypto.module
+MODULE_FILES += crypto.module$(EXEEXT)
+crypto_module_SOURCES  = lib/crypto.c lib/hwfeatures-gcry.c  ## platform sources
+nodist_crypto_module_SOURCES  =  ## platform nodist sources
+crypto_module_LDADD  = 
+crypto_module_CFLAGS  = $(AM_CFLAGS) $(CFLAGS_MODULE) 
+crypto_module_LDFLAGS  = $(AM_LDFLAGS) $(LDFLAGS_MODULE) 
+crypto_module_CPPFLAGS  = $(AM_CPPFLAGS) $(CPPFLAGS_MODULE) 
+crypto_module_CCASFLAGS  = $(AM_CCASFLAGS) $(CCASFLAGS_MODULE) 
+crypto_module_DEPENDENCIES  = $(TARGET_OBJ2ELF) 
+dist_noinst_DATA += lib/libgcrypt-grub/cipher/crypto.lst 
+BUILT_SOURCES += $(nodist_crypto_module_SOURCES)
+CLEANFILES += $(nodist_crypto_module_SOURCES)
+MOD_FILES += crypto.mod
+MARKER_FILES += crypto.marker
+CLEANFILES += crypto.marker
+
+crypto.marker: $(crypto_module_SOURCES) $(nodist_crypto_module_SOURCES)
+	$(TARGET_CPP) -DGRUB_LST_GENERATOR $(CPPFLAGS_MARKER) $(DEFS) $(DEFAULT_INCLUDES) $(INCLUDES) $(crypto_module_CPPFLAGS) $(CPPFLAGS) $^ > $@.new || (rm -f $@; exit 1)
+	grep 'MARKER' $@.new | grep -v '^#' > $@; rm -f $@.new
+endif
+
+if COND_arm_uboot
+platform_PROGRAMS += crypto.module
+MODULE_FILES += crypto.module$(EXEEXT)
+crypto_module_SOURCES  = lib/crypto.c lib/hwfeatures-gcry.c  ## platform sources
+nodist_crypto_module_SOURCES  =  ## platform nodist sources
+crypto_module_LDADD  = 
+crypto_module_CFLAGS  = $(AM_CFLAGS) $(CFLAGS_MODULE) 
+crypto_module_LDFLAGS  = $(AM_LDFLAGS) $(LDFLAGS_MODULE) 
+crypto_module_CPPFLAGS  = $(AM_CPPFLAGS) $(CPPFLAGS_MODULE) 
+crypto_module_CCASFLAGS  = $(AM_CCASFLAGS) $(CCASFLAGS_MODULE) 
+crypto_module_DEPENDENCIES  = $(TARGET_OBJ2ELF) 
+dist_noinst_DATA += lib/libgcrypt-grub/cipher/crypto.lst 
+BUILT_SOURCES += $(nodist_crypto_module_SOURCES)
+CLEANFILES += $(nodist_crypto_module_SOURCES)
+MOD_FILES += crypto.mod
+MARKER_FILES += crypto.marker
+CLEANFILES += crypto.marker
+
+crypto.marker: $(crypto_module_SOURCES) $(nodist_crypto_module_SOURCES)
+	$(TARGET_CPP) -DGRUB_LST_GENERATOR $(CPPFLAGS_MARKER) $(DEFS) $(DEFAULT_INCLUDES) $(INCLUDES) $(crypto_module_CPPFLAGS) $(CPPFLAGS) $^ > $@.new || (rm -f $@; exit 1)
+	grep 'MARKER' $@.new | grep -v '^#' > $@; rm -f $@.new
+endif
+
+if COND_arm_efi
+platform_PROGRAMS += crypto.module
+MODULE_FILES += crypto.module$(EXEEXT)
+crypto_module_SOURCES  = lib/crypto.c lib/hwfeatures-gcry.c  ## platform sources
+nodist_crypto_module_SOURCES  =  ## platform nodist sources
+crypto_module_LDADD  = 
+crypto_module_CFLAGS  = $(AM_CFLAGS) $(CFLAGS_MODULE) 
+crypto_module_LDFLAGS  = $(AM_LDFLAGS) $(LDFLAGS_MODULE) 
+crypto_module_CPPFLAGS  = $(AM_CPPFLAGS) $(CPPFLAGS_MODULE) 
+crypto_module_CCASFLAGS  = $(AM_CCASFLAGS) $(CCASFLAGS_MODULE) 
+crypto_module_DEPENDENCIES  = $(TARGET_OBJ2ELF) 
+dist_noinst_DATA += lib/libgcrypt-grub/cipher/crypto.lst 
+BUILT_SOURCES += $(nodist_crypto_module_SOURCES)
+CLEANFILES += $(nodist_crypto_module_SOURCES)
+MOD_FILES += crypto.mod
+MARKER_FILES += crypto.marker
+CLEANFILES += crypto.marker
+
+crypto.marker: $(crypto_module_SOURCES) $(nodist_crypto_module_SOURCES)
+	$(TARGET_CPP) -DGRUB_LST_GENERATOR $(CPPFLAGS_MARKER) $(DEFS) $(DEFAULT_INCLUDES) $(INCLUDES) $(crypto_module_CPPFLAGS) $(CPPFLAGS) $^ > $@.new || (rm -f $@; exit 1)
+	grep 'MARKER' $@.new | grep -v '^#' > $@; rm -f $@.new
+endif
+
+if COND_arm64_efi
+platform_PROGRAMS += crypto.module
+MODULE_FILES += crypto.module$(EXEEXT)
+crypto_module_SOURCES  = lib/crypto.c lib/hwfeatures-gcry.c  ## platform sources
+nodist_crypto_module_SOURCES  =  ## platform nodist sources
+crypto_module_LDADD  = 
+crypto_module_CFLAGS  = $(AM_CFLAGS) $(CFLAGS_MODULE) 
+crypto_module_LDFLAGS  = $(AM_LDFLAGS) $(LDFLAGS_MODULE) 
+crypto_module_CPPFLAGS  = $(AM_CPPFLAGS) $(CPPFLAGS_MODULE) 
+crypto_module_CCASFLAGS  = $(AM_CCASFLAGS) $(CCASFLAGS_MODULE) 
+crypto_module_DEPENDENCIES  = $(TARGET_OBJ2ELF) 
+dist_noinst_DATA += lib/libgcrypt-grub/cipher/crypto.lst 
+BUILT_SOURCES += $(nodist_crypto_module_SOURCES)
+CLEANFILES += $(nodist_crypto_module_SOURCES)
+MOD_FILES += crypto.mod
+MARKER_FILES += crypto.marker
+CLEANFILES += crypto.marker
+
+crypto.marker: $(crypto_module_SOURCES) $(nodist_crypto_module_SOURCES)
+	$(TARGET_CPP) -DGRUB_LST_GENERATOR $(CPPFLAGS_MARKER) $(DEFS) $(DEFAULT_INCLUDES) $(INCLUDES) $(crypto_module_CPPFLAGS) $(CPPFLAGS) $^ > $@.new || (rm -f $@; exit 1)
+	grep 'MARKER' $@.new | grep -v '^#' > $@; rm -f $@.new
+endif
+
+if COND_arm_coreboot
+platform_PROGRAMS += crypto.module
+MODULE_FILES += crypto.module$(EXEEXT)
+crypto_module_SOURCES  = lib/crypto.c lib/hwfeatures-gcry.c  ## platform sources
+nodist_crypto_module_SOURCES  =  ## platform nodist sources
+crypto_module_LDADD  = 
+crypto_module_CFLAGS  = $(AM_CFLAGS) $(CFLAGS_MODULE) 
+crypto_module_LDFLAGS  = $(AM_LDFLAGS) $(LDFLAGS_MODULE) 
+crypto_module_CPPFLAGS  = $(AM_CPPFLAGS) $(CPPFLAGS_MODULE) 
+crypto_module_CCASFLAGS  = $(AM_CCASFLAGS) $(CCASFLAGS_MODULE) 
+crypto_module_DEPENDENCIES  = $(TARGET_OBJ2ELF) 
+dist_noinst_DATA += lib/libgcrypt-grub/cipher/crypto.lst 
+BUILT_SOURCES += $(nodist_crypto_module_SOURCES)
+CLEANFILES += $(nodist_crypto_module_SOURCES)
+MOD_FILES += crypto.mod
+MARKER_FILES += crypto.marker
+CLEANFILES += crypto.marker
+
+crypto.marker: $(crypto_module_SOURCES) $(nodist_crypto_module_SOURCES)
+	$(TARGET_CPP) -DGRUB_LST_GENERATOR $(CPPFLAGS_MARKER) $(DEFS) $(DEFAULT_INCLUDES) $(INCLUDES) $(crypto_module_CPPFLAGS) $(CPPFLAGS) $^ > $@.new || (rm -f $@; exit 1)
+	grep 'MARKER' $@.new | grep -v '^#' > $@; rm -f $@.new
+endif
+
+if COND_loongarch64_efi
+platform_PROGRAMS += crypto.module
+MODULE_FILES += crypto.module$(EXEEXT)
+crypto_module_SOURCES  = lib/crypto.c lib/hwfeatures-gcry.c  ## platform sources
+nodist_crypto_module_SOURCES  =  ## platform nodist sources
+crypto_module_LDADD  = 
+crypto_module_CFLAGS  = $(AM_CFLAGS) $(CFLAGS_MODULE) 
+crypto_module_LDFLAGS  = $(AM_LDFLAGS) $(LDFLAGS_MODULE) 
+crypto_module_CPPFLAGS  = $(AM_CPPFLAGS) $(CPPFLAGS_MODULE) 
+crypto_module_CCASFLAGS  = $(AM_CCASFLAGS) $(CCASFLAGS_MODULE) 
+crypto_module_DEPENDENCIES  = $(TARGET_OBJ2ELF) 
+dist_noinst_DATA += lib/libgcrypt-grub/cipher/crypto.lst 
+BUILT_SOURCES += $(nodist_crypto_module_SOURCES)
+CLEANFILES += $(nodist_crypto_module_SOURCES)
+MOD_FILES += crypto.mod
+MARKER_FILES += crypto.marker
+CLEANFILES += crypto.marker
+
+crypto.marker: $(crypto_module_SOURCES) $(nodist_crypto_module_SOURCES)
+	$(TARGET_CPP) -DGRUB_LST_GENERATOR $(CPPFLAGS_MARKER) $(DEFS) $(DEFAULT_INCLUDES) $(INCLUDES) $(crypto_module_CPPFLAGS) $(CPPFLAGS) $^ > $@.new || (rm -f $@; exit 1)
+	grep 'MARKER' $@.new | grep -v '^#' > $@; rm -f $@.new
+endif
+
+if COND_riscv32_efi
+platform_PROGRAMS += crypto.module
+MODULE_FILES += crypto.module$(EXEEXT)
+crypto_module_SOURCES  = lib/crypto.c lib/hwfeatures-gcry.c  ## platform sources
+nodist_crypto_module_SOURCES  =  ## platform nodist sources
+crypto_module_LDADD  = 
+crypto_module_CFLAGS  = $(AM_CFLAGS) $(CFLAGS_MODULE) 
+crypto_module_LDFLAGS  = $(AM_LDFLAGS) $(LDFLAGS_MODULE) 
+crypto_module_CPPFLAGS  = $(AM_CPPFLAGS) $(CPPFLAGS_MODULE) 
+crypto_module_CCASFLAGS  = $(AM_CCASFLAGS) $(CCASFLAGS_MODULE) 
+crypto_module_DEPENDENCIES  = $(TARGET_OBJ2ELF) 
+dist_noinst_DATA += lib/libgcrypt-grub/cipher/crypto.lst 
+BUILT_SOURCES += $(nodist_crypto_module_SOURCES)
+CLEANFILES += $(nodist_crypto_module_SOURCES)
+MOD_FILES += crypto.mod
+MARKER_FILES += crypto.marker
+CLEANFILES += crypto.marker
+
+crypto.marker: $(crypto_module_SOURCES) $(nodist_crypto_module_SOURCES)
+	$(TARGET_CPP) -DGRUB_LST_GENERATOR $(CPPFLAGS_MARKER) $(DEFS) $(DEFAULT_INCLUDES) $(INCLUDES) $(crypto_module_CPPFLAGS) $(CPPFLAGS) $^ > $@.new || (rm -f $@; exit 1)
+	grep 'MARKER' $@.new | grep -v '^#' > $@; rm -f $@.new
+endif
+
+if COND_riscv64_efi
+platform_PROGRAMS += crypto.module
+MODULE_FILES += crypto.module$(EXEEXT)
+crypto_module_SOURCES  = lib/crypto.c lib/hwfeatures-gcry.c  ## platform sources
+nodist_crypto_module_SOURCES  =  ## platform nodist sources
+crypto_module_LDADD  = 
+crypto_module_CFLAGS  = $(AM_CFLAGS) $(CFLAGS_MODULE) 
+crypto_module_LDFLAGS  = $(AM_LDFLAGS) $(LDFLAGS_MODULE) 
+crypto_module_CPPFLAGS  = $(AM_CPPFLAGS) $(CPPFLAGS_MODULE) 
+crypto_module_CCASFLAGS  = $(AM_CCASFLAGS) $(CCASFLAGS_MODULE) 
+crypto_module_DEPENDENCIES  = $(TARGET_OBJ2ELF) 
+dist_noinst_DATA += lib/libgcrypt-grub/cipher/crypto.lst 
+BUILT_SOURCES += $(nodist_crypto_module_SOURCES)
+CLEANFILES += $(nodist_crypto_module_SOURCES)
+MOD_FILES += crypto.mod
+MARKER_FILES += crypto.marker
+CLEANFILES += crypto.marker
+
+crypto.marker: $(crypto_module_SOURCES) $(nodist_crypto_module_SOURCES)
+	$(TARGET_CPP) -DGRUB_LST_GENERATOR $(CPPFLAGS_MARKER) $(DEFS) $(DEFAULT_INCLUDES) $(INCLUDES) $(crypto_module_CPPFLAGS) $(CPPFLAGS) $^ > $@.new || (rm -f $@; exit 1)
+	grep 'MARKER' $@.new | grep -v '^#' > $@; rm -f $@.new
+endif
 platform_PROGRAMS += pbkdf2.module
 MODULE_FILES += pbkdf2.module$(EXEEXT)
 pbkdf2_module_SOURCES  = lib/pbkdf2.c  ## platform sources
@@ -13236,6 +14079,26 @@ CLEANFILES += pbkdf2.marker
 
 pbkdf2.marker: $(pbkdf2_module_SOURCES) $(nodist_pbkdf2_module_SOURCES)
 	$(TARGET_CPP) -DGRUB_LST_GENERATOR $(CPPFLAGS_MARKER) $(DEFS) $(DEFAULT_INCLUDES) $(INCLUDES) $(pbkdf2_module_CPPFLAGS) $(CPPFLAGS) $^ > $@.new || (rm -f $@; exit 1)
+	grep 'MARKER' $@.new | grep -v '^#' > $@; rm -f $@.new
+platform_PROGRAMS += argon2.module
+MODULE_FILES += argon2.module$(EXEEXT)
+argon2_module_SOURCES  = lib/argon2.c  ## platform sources
+nodist_argon2_module_SOURCES  =  ## platform nodist sources
+argon2_module_LDADD  = 
+argon2_module_CFLAGS  = $(AM_CFLAGS) $(CFLAGS_MODULE) 
+argon2_module_LDFLAGS  = $(AM_LDFLAGS) $(LDFLAGS_MODULE) 
+argon2_module_CPPFLAGS  = $(AM_CPPFLAGS) $(CPPFLAGS_MODULE) 
+argon2_module_CCASFLAGS  = $(AM_CCASFLAGS) $(CCASFLAGS_MODULE) 
+argon2_module_DEPENDENCIES  = $(TARGET_OBJ2ELF) 
+dist_noinst_DATA += 
+BUILT_SOURCES += $(nodist_argon2_module_SOURCES)
+CLEANFILES += $(nodist_argon2_module_SOURCES)
+MOD_FILES += argon2.mod
+MARKER_FILES += argon2.marker
+CLEANFILES += argon2.marker
+
+argon2.marker: $(argon2_module_SOURCES) $(nodist_argon2_module_SOURCES)
+	$(TARGET_CPP) -DGRUB_LST_GENERATOR $(CPPFLAGS_MARKER) $(DEFS) $(DEFAULT_INCLUDES) $(INCLUDES) $(argon2_module_CPPFLAGS) $(CPPFLAGS) $^ > $@.new || (rm -f $@; exit 1)
 	grep 'MARKER' $@.new | grep -v '^#' > $@; rm -f $@.new
 
 if COND_i386_pc
@@ -19220,6 +20083,52 @@ CLEANFILES += rsa_sexp_test.marker
 rsa_sexp_test.marker: $(rsa_sexp_test_module_SOURCES) $(nodist_rsa_sexp_test_module_SOURCES)
 	$(TARGET_CPP) -DGRUB_LST_GENERATOR $(CPPFLAGS_MARKER) $(DEFS) $(DEFAULT_INCLUDES) $(INCLUDES) $(rsa_sexp_test_module_CPPFLAGS) $(CPPFLAGS) $^ > $@.new || (rm -f $@; exit 1)
 	grep 'MARKER' $@.new | grep -v '^#' > $@; rm -f $@.new
+
+if COND_emu
+platform_PROGRAMS += appended_signature_test.module
+MODULE_FILES += appended_signature_test.module$(EXEEXT)
+appended_signature_test_module_SOURCES  = tests/appended_signature_test.c tests/appended_signatures.h  ## platform sources
+nodist_appended_signature_test_module_SOURCES  =  ## platform nodist sources
+appended_signature_test_module_LDADD  = 
+appended_signature_test_module_CFLAGS  = $(AM_CFLAGS) $(CFLAGS_MODULE) 
+appended_signature_test_module_LDFLAGS  = $(AM_LDFLAGS) $(LDFLAGS_MODULE) 
+appended_signature_test_module_CPPFLAGS  = $(AM_CPPFLAGS) $(CPPFLAGS_MODULE) 
+appended_signature_test_module_CCASFLAGS  = $(AM_CCASFLAGS) $(CCASFLAGS_MODULE) 
+appended_signature_test_module_DEPENDENCIES  = $(TARGET_OBJ2ELF) 
+dist_noinst_DATA += 
+BUILT_SOURCES += $(nodist_appended_signature_test_module_SOURCES)
+CLEANFILES += $(nodist_appended_signature_test_module_SOURCES)
+MOD_FILES += appended_signature_test.mod
+MARKER_FILES += appended_signature_test.marker
+CLEANFILES += appended_signature_test.marker
+
+appended_signature_test.marker: $(appended_signature_test_module_SOURCES) $(nodist_appended_signature_test_module_SOURCES)
+	$(TARGET_CPP) -DGRUB_LST_GENERATOR $(CPPFLAGS_MARKER) $(DEFS) $(DEFAULT_INCLUDES) $(INCLUDES) $(appended_signature_test_module_CPPFLAGS) $(CPPFLAGS) $^ > $@.new || (rm -f $@; exit 1)
+	grep 'MARKER' $@.new | grep -v '^#' > $@; rm -f $@.new
+endif
+
+if COND_powerpc_ieee1275
+platform_PROGRAMS += appended_signature_test.module
+MODULE_FILES += appended_signature_test.module$(EXEEXT)
+appended_signature_test_module_SOURCES  = tests/appended_signature_test.c tests/appended_signatures.h  ## platform sources
+nodist_appended_signature_test_module_SOURCES  =  ## platform nodist sources
+appended_signature_test_module_LDADD  = 
+appended_signature_test_module_CFLAGS  = $(AM_CFLAGS) $(CFLAGS_MODULE) 
+appended_signature_test_module_LDFLAGS  = $(AM_LDFLAGS) $(LDFLAGS_MODULE) 
+appended_signature_test_module_CPPFLAGS  = $(AM_CPPFLAGS) $(CPPFLAGS_MODULE) 
+appended_signature_test_module_CCASFLAGS  = $(AM_CCASFLAGS) $(CCASFLAGS_MODULE) 
+appended_signature_test_module_DEPENDENCIES  = $(TARGET_OBJ2ELF) 
+dist_noinst_DATA += 
+BUILT_SOURCES += $(nodist_appended_signature_test_module_SOURCES)
+CLEANFILES += $(nodist_appended_signature_test_module_SOURCES)
+MOD_FILES += appended_signature_test.mod
+MARKER_FILES += appended_signature_test.marker
+CLEANFILES += appended_signature_test.marker
+
+appended_signature_test.marker: $(appended_signature_test_module_SOURCES) $(nodist_appended_signature_test_module_SOURCES)
+	$(TARGET_CPP) -DGRUB_LST_GENERATOR $(CPPFLAGS_MARKER) $(DEFS) $(DEFAULT_INCLUDES) $(INCLUDES) $(appended_signature_test_module_CPPFLAGS) $(CPPFLAGS) $^ > $@.new || (rm -f $@; exit 1)
+	grep 'MARKER' $@.new | grep -v '^#' > $@; rm -f $@.new
+endif
 platform_PROGRAMS += signature_test.module
 MODULE_FILES += signature_test.module$(EXEEXT)
 signature_test_module_SOURCES  = tests/signature_test.c tests/signatures.h  ## platform sources
@@ -19299,6 +20208,46 @@ CLEANFILES += pbkdf2_test.marker
 
 pbkdf2_test.marker: $(pbkdf2_test_module_SOURCES) $(nodist_pbkdf2_test_module_SOURCES)
 	$(TARGET_CPP) -DGRUB_LST_GENERATOR $(CPPFLAGS_MARKER) $(DEFS) $(DEFAULT_INCLUDES) $(INCLUDES) $(pbkdf2_test_module_CPPFLAGS) $(CPPFLAGS) $^ > $@.new || (rm -f $@; exit 1)
+	grep 'MARKER' $@.new | grep -v '^#' > $@; rm -f $@.new
+platform_PROGRAMS += argon2_test.module
+MODULE_FILES += argon2_test.module$(EXEEXT)
+argon2_test_module_SOURCES  = tests/argon2_test.c  ## platform sources
+nodist_argon2_test_module_SOURCES  =  ## platform nodist sources
+argon2_test_module_LDADD  = 
+argon2_test_module_CFLAGS  = $(AM_CFLAGS) $(CFLAGS_MODULE) 
+argon2_test_module_LDFLAGS  = $(AM_LDFLAGS) $(LDFLAGS_MODULE) 
+argon2_test_module_CPPFLAGS  = $(AM_CPPFLAGS) $(CPPFLAGS_MODULE) 
+argon2_test_module_CCASFLAGS  = $(AM_CCASFLAGS) $(CCASFLAGS_MODULE) 
+argon2_test_module_DEPENDENCIES  = $(TARGET_OBJ2ELF) 
+dist_noinst_DATA += 
+BUILT_SOURCES += $(nodist_argon2_test_module_SOURCES)
+CLEANFILES += $(nodist_argon2_test_module_SOURCES)
+MOD_FILES += argon2_test.mod
+MARKER_FILES += argon2_test.marker
+CLEANFILES += argon2_test.marker
+
+argon2_test.marker: $(argon2_test_module_SOURCES) $(nodist_argon2_test_module_SOURCES)
+	$(TARGET_CPP) -DGRUB_LST_GENERATOR $(CPPFLAGS_MARKER) $(DEFS) $(DEFAULT_INCLUDES) $(INCLUDES) $(argon2_test_module_CPPFLAGS) $(CPPFLAGS) $^ > $@.new || (rm -f $@; exit 1)
+	grep 'MARKER' $@.new | grep -v '^#' > $@; rm -f $@.new
+platform_PROGRAMS += crypto_cipher_mode_test.module
+MODULE_FILES += crypto_cipher_mode_test.module$(EXEEXT)
+crypto_cipher_mode_test_module_SOURCES  = tests/crypto_cipher_mode_test.c  ## platform sources
+nodist_crypto_cipher_mode_test_module_SOURCES  =  ## platform nodist sources
+crypto_cipher_mode_test_module_LDADD  = 
+crypto_cipher_mode_test_module_CFLAGS  = $(AM_CFLAGS) $(CFLAGS_MODULE) 
+crypto_cipher_mode_test_module_LDFLAGS  = $(AM_LDFLAGS) $(LDFLAGS_MODULE) 
+crypto_cipher_mode_test_module_CPPFLAGS  = $(AM_CPPFLAGS) $(CPPFLAGS_MODULE) 
+crypto_cipher_mode_test_module_CCASFLAGS  = $(AM_CCASFLAGS) $(CCASFLAGS_MODULE) 
+crypto_cipher_mode_test_module_DEPENDENCIES  = $(TARGET_OBJ2ELF) 
+dist_noinst_DATA += 
+BUILT_SOURCES += $(nodist_crypto_cipher_mode_test_module_SOURCES)
+CLEANFILES += $(nodist_crypto_cipher_mode_test_module_SOURCES)
+MOD_FILES += crypto_cipher_mode_test.mod
+MARKER_FILES += crypto_cipher_mode_test.marker
+CLEANFILES += crypto_cipher_mode_test.marker
+
+crypto_cipher_mode_test.marker: $(crypto_cipher_mode_test_module_SOURCES) $(nodist_crypto_cipher_mode_test_module_SOURCES)
+	$(TARGET_CPP) -DGRUB_LST_GENERATOR $(CPPFLAGS_MARKER) $(DEFS) $(DEFAULT_INCLUDES) $(INCLUDES) $(crypto_cipher_mode_test_module_CPPFLAGS) $(CPPFLAGS) $^ > $@.new || (rm -f $@; exit 1)
 	grep 'MARKER' $@.new | grep -v '^#' > $@; rm -f $@.new
 
 if COND_emu
@@ -22070,6 +23019,26 @@ CLEANFILES += lzopio.marker
 lzopio.marker: $(lzopio_module_SOURCES) $(nodist_lzopio_module_SOURCES)
 	$(TARGET_CPP) -DGRUB_LST_GENERATOR $(CPPFLAGS_MARKER) $(DEFS) $(DEFAULT_INCLUDES) $(INCLUDES) $(lzopio_module_CPPFLAGS) $(CPPFLAGS) $^ > $@.new || (rm -f $@; exit 1)
 	grep 'MARKER' $@.new | grep -v '^#' > $@; rm -f $@.new
+platform_PROGRAMS += zstdio.module
+MODULE_FILES += zstdio.module$(EXEEXT)
+zstdio_module_SOURCES  = io/zstdio.c  ## platform sources
+nodist_zstdio_module_SOURCES  =  ## platform nodist sources
+zstdio_module_LDADD  = 
+zstdio_module_CFLAGS  = $(AM_CFLAGS) $(CFLAGS_MODULE) -Wno-unreachable-code 
+zstdio_module_LDFLAGS  = $(AM_LDFLAGS) $(LDFLAGS_MODULE) 
+zstdio_module_CPPFLAGS  = $(AM_CPPFLAGS) $(CPPFLAGS_MODULE) -I$(srcdir)/lib/posix_wrap -I$(srcdir)/lib/zstd 
+zstdio_module_CCASFLAGS  = $(AM_CCASFLAGS) $(CCASFLAGS_MODULE) 
+zstdio_module_DEPENDENCIES  = $(TARGET_OBJ2ELF) 
+dist_noinst_DATA += 
+BUILT_SOURCES += $(nodist_zstdio_module_SOURCES)
+CLEANFILES += $(nodist_zstdio_module_SOURCES)
+MOD_FILES += zstdio.mod
+MARKER_FILES += zstdio.marker
+CLEANFILES += zstdio.marker
+
+zstdio.marker: $(zstdio_module_SOURCES) $(nodist_zstdio_module_SOURCES)
+	$(TARGET_CPP) -DGRUB_LST_GENERATOR $(CPPFLAGS_MARKER) $(DEFS) $(DEFAULT_INCLUDES) $(INCLUDES) $(zstdio_module_CPPFLAGS) $(CPPFLAGS) $^ > $@.new || (rm -f $@; exit 1)
+	grep 'MARKER' $@.new | grep -v '^#' > $@; rm -f $@.new
 platform_PROGRAMS += testload.module
 MODULE_FILES += testload.module$(EXEEXT)
 testload_module_SOURCES  = commands/testload.c  ## platform sources
@@ -24366,6 +25335,26 @@ CLEANFILES += gcry_idea.marker
 gcry_idea.marker: $(gcry_idea_module_SOURCES) $(nodist_gcry_idea_module_SOURCES)
 	$(TARGET_CPP) -DGRUB_LST_GENERATOR $(CPPFLAGS_MARKER) $(DEFS) $(DEFAULT_INCLUDES) $(INCLUDES) $(gcry_idea_module_CPPFLAGS) $(CPPFLAGS) $^ > $@.new || (rm -f $@; exit 1)
 	grep 'MARKER' $@.new | grep -v '^#' > $@; rm -f $@.new
+platform_PROGRAMS += gcry_kdf.module
+MODULE_FILES += gcry_kdf.module$(EXEEXT)
+gcry_kdf_module_SOURCES  = lib/libgcrypt-grub/cipher/kdf.c  ## platform sources
+nodist_gcry_kdf_module_SOURCES  =  ## platform nodist sources
+gcry_kdf_module_LDADD  = 
+gcry_kdf_module_CFLAGS  = $(AM_CFLAGS) $(CFLAGS_MODULE) $(CFLAGS_GCRY) 
+gcry_kdf_module_LDFLAGS  = $(AM_LDFLAGS) $(LDFLAGS_MODULE) 
+gcry_kdf_module_CPPFLAGS  = $(AM_CPPFLAGS) $(CPPFLAGS_MODULE) $(CPPFLAGS_GCRY) 
+gcry_kdf_module_CCASFLAGS  = $(AM_CCASFLAGS) $(CCASFLAGS_MODULE) 
+gcry_kdf_module_DEPENDENCIES  = $(TARGET_OBJ2ELF) 
+dist_noinst_DATA += 
+BUILT_SOURCES += $(nodist_gcry_kdf_module_SOURCES)
+CLEANFILES += $(nodist_gcry_kdf_module_SOURCES)
+MOD_FILES += gcry_kdf.mod
+MARKER_FILES += gcry_kdf.marker
+CLEANFILES += gcry_kdf.marker
+
+gcry_kdf.marker: $(gcry_kdf_module_SOURCES) $(nodist_gcry_kdf_module_SOURCES)
+	$(TARGET_CPP) -DGRUB_LST_GENERATOR $(CPPFLAGS_MARKER) $(DEFS) $(DEFAULT_INCLUDES) $(INCLUDES) $(gcry_kdf_module_CPPFLAGS) $(CPPFLAGS) $^ > $@.new || (rm -f $@; exit 1)
+	grep 'MARKER' $@.new | grep -v '^#' > $@; rm -f $@.new
 platform_PROGRAMS += gcry_keccak.module
 MODULE_FILES += gcry_keccak.module$(EXEEXT)
 gcry_keccak_module_SOURCES  = lib/libgcrypt-grub/cipher/keccak.c  ## platform sources
@@ -24586,6 +25575,8 @@ CLEANFILES += gcry_sha1.marker
 gcry_sha1.marker: $(gcry_sha1_module_SOURCES) $(nodist_gcry_sha1_module_SOURCES)
 	$(TARGET_CPP) -DGRUB_LST_GENERATOR $(CPPFLAGS_MARKER) $(DEFS) $(DEFAULT_INCLUDES) $(INCLUDES) $(gcry_sha1_module_CPPFLAGS) $(CPPFLAGS) $^ > $@.new || (rm -f $@; exit 1)
 	grep 'MARKER' $@.new | grep -v '^#' > $@; rm -f $@.new
+
+if COND_emu
 platform_PROGRAMS += gcry_sha256.module
 MODULE_FILES += gcry_sha256.module$(EXEEXT)
 gcry_sha256_module_SOURCES  = lib/libgcrypt-grub/cipher/sha256.c  ## platform sources
@@ -24593,7 +25584,7 @@ nodist_gcry_sha256_module_SOURCES  =  ## platform nodist sources
 gcry_sha256_module_LDADD  = 
 gcry_sha256_module_CFLAGS  = $(AM_CFLAGS) $(CFLAGS_MODULE) $(CFLAGS_GCRY) -Wno-cast-align 
 gcry_sha256_module_LDFLAGS  = $(AM_LDFLAGS) $(LDFLAGS_MODULE) 
-gcry_sha256_module_CPPFLAGS  = $(AM_CPPFLAGS) $(CPPFLAGS_MODULE) $(CPPFLAGS_GCRY) 
+gcry_sha256_module_CPPFLAGS  = $(AM_CPPFLAGS) $(CPPFLAGS_MODULE) $(CPPFLAGS_GCRY) -DUSE_SHA256 $(CPPFLAGS_GCRY_ASM) 
 gcry_sha256_module_CCASFLAGS  = $(AM_CCASFLAGS) $(CCASFLAGS_MODULE) 
 gcry_sha256_module_DEPENDENCIES  = $(TARGET_OBJ2ELF) 
 dist_noinst_DATA += 
@@ -24606,6 +25597,538 @@ CLEANFILES += gcry_sha256.marker
 gcry_sha256.marker: $(gcry_sha256_module_SOURCES) $(nodist_gcry_sha256_module_SOURCES)
 	$(TARGET_CPP) -DGRUB_LST_GENERATOR $(CPPFLAGS_MARKER) $(DEFS) $(DEFAULT_INCLUDES) $(INCLUDES) $(gcry_sha256_module_CPPFLAGS) $(CPPFLAGS) $^ > $@.new || (rm -f $@; exit 1)
 	grep 'MARKER' $@.new | grep -v '^#' > $@; rm -f $@.new
+endif
+
+if COND_i386_pc
+platform_PROGRAMS += gcry_sha256.module
+MODULE_FILES += gcry_sha256.module$(EXEEXT)
+gcry_sha256_module_SOURCES  = lib/libgcrypt-grub/cipher/sha256.c  ## platform sources
+nodist_gcry_sha256_module_SOURCES  =  ## platform nodist sources
+gcry_sha256_module_LDADD  = 
+gcry_sha256_module_CFLAGS  = $(AM_CFLAGS) $(CFLAGS_MODULE) $(CFLAGS_GCRY) -Wno-cast-align 
+gcry_sha256_module_LDFLAGS  = $(AM_LDFLAGS) $(LDFLAGS_MODULE) 
+gcry_sha256_module_CPPFLAGS  = $(AM_CPPFLAGS) $(CPPFLAGS_MODULE) $(CPPFLAGS_GCRY) -DUSE_SHA256 $(CPPFLAGS_GCRY_ASM) 
+gcry_sha256_module_CCASFLAGS  = $(AM_CCASFLAGS) $(CCASFLAGS_MODULE) 
+gcry_sha256_module_DEPENDENCIES  = $(TARGET_OBJ2ELF) 
+dist_noinst_DATA += 
+BUILT_SOURCES += $(nodist_gcry_sha256_module_SOURCES)
+CLEANFILES += $(nodist_gcry_sha256_module_SOURCES)
+MOD_FILES += gcry_sha256.mod
+MARKER_FILES += gcry_sha256.marker
+CLEANFILES += gcry_sha256.marker
+
+gcry_sha256.marker: $(gcry_sha256_module_SOURCES) $(nodist_gcry_sha256_module_SOURCES)
+	$(TARGET_CPP) -DGRUB_LST_GENERATOR $(CPPFLAGS_MARKER) $(DEFS) $(DEFAULT_INCLUDES) $(INCLUDES) $(gcry_sha256_module_CPPFLAGS) $(CPPFLAGS) $^ > $@.new || (rm -f $@; exit 1)
+	grep 'MARKER' $@.new | grep -v '^#' > $@; rm -f $@.new
+endif
+
+if COND_i386_efi
+platform_PROGRAMS += gcry_sha256.module
+MODULE_FILES += gcry_sha256.module$(EXEEXT)
+gcry_sha256_module_SOURCES  = lib/libgcrypt-grub/cipher/sha256.c  ## platform sources
+nodist_gcry_sha256_module_SOURCES  =  ## platform nodist sources
+gcry_sha256_module_LDADD  = 
+gcry_sha256_module_CFLAGS  = $(AM_CFLAGS) $(CFLAGS_MODULE) $(CFLAGS_GCRY) -Wno-cast-align 
+gcry_sha256_module_LDFLAGS  = $(AM_LDFLAGS) $(LDFLAGS_MODULE) 
+gcry_sha256_module_CPPFLAGS  = $(AM_CPPFLAGS) $(CPPFLAGS_MODULE) $(CPPFLAGS_GCRY) -DUSE_SHA256 $(CPPFLAGS_GCRY_ASM) 
+gcry_sha256_module_CCASFLAGS  = $(AM_CCASFLAGS) $(CCASFLAGS_MODULE) 
+gcry_sha256_module_DEPENDENCIES  = $(TARGET_OBJ2ELF) 
+dist_noinst_DATA += 
+BUILT_SOURCES += $(nodist_gcry_sha256_module_SOURCES)
+CLEANFILES += $(nodist_gcry_sha256_module_SOURCES)
+MOD_FILES += gcry_sha256.mod
+MARKER_FILES += gcry_sha256.marker
+CLEANFILES += gcry_sha256.marker
+
+gcry_sha256.marker: $(gcry_sha256_module_SOURCES) $(nodist_gcry_sha256_module_SOURCES)
+	$(TARGET_CPP) -DGRUB_LST_GENERATOR $(CPPFLAGS_MARKER) $(DEFS) $(DEFAULT_INCLUDES) $(INCLUDES) $(gcry_sha256_module_CPPFLAGS) $(CPPFLAGS) $^ > $@.new || (rm -f $@; exit 1)
+	grep 'MARKER' $@.new | grep -v '^#' > $@; rm -f $@.new
+endif
+
+if COND_i386_qemu
+platform_PROGRAMS += gcry_sha256.module
+MODULE_FILES += gcry_sha256.module$(EXEEXT)
+gcry_sha256_module_SOURCES  = lib/libgcrypt-grub/cipher/sha256.c  ## platform sources
+nodist_gcry_sha256_module_SOURCES  =  ## platform nodist sources
+gcry_sha256_module_LDADD  = 
+gcry_sha256_module_CFLAGS  = $(AM_CFLAGS) $(CFLAGS_MODULE) $(CFLAGS_GCRY) -Wno-cast-align 
+gcry_sha256_module_LDFLAGS  = $(AM_LDFLAGS) $(LDFLAGS_MODULE) 
+gcry_sha256_module_CPPFLAGS  = $(AM_CPPFLAGS) $(CPPFLAGS_MODULE) $(CPPFLAGS_GCRY) -DUSE_SHA256 $(CPPFLAGS_GCRY_ASM) 
+gcry_sha256_module_CCASFLAGS  = $(AM_CCASFLAGS) $(CCASFLAGS_MODULE) 
+gcry_sha256_module_DEPENDENCIES  = $(TARGET_OBJ2ELF) 
+dist_noinst_DATA += 
+BUILT_SOURCES += $(nodist_gcry_sha256_module_SOURCES)
+CLEANFILES += $(nodist_gcry_sha256_module_SOURCES)
+MOD_FILES += gcry_sha256.mod
+MARKER_FILES += gcry_sha256.marker
+CLEANFILES += gcry_sha256.marker
+
+gcry_sha256.marker: $(gcry_sha256_module_SOURCES) $(nodist_gcry_sha256_module_SOURCES)
+	$(TARGET_CPP) -DGRUB_LST_GENERATOR $(CPPFLAGS_MARKER) $(DEFS) $(DEFAULT_INCLUDES) $(INCLUDES) $(gcry_sha256_module_CPPFLAGS) $(CPPFLAGS) $^ > $@.new || (rm -f $@; exit 1)
+	grep 'MARKER' $@.new | grep -v '^#' > $@; rm -f $@.new
+endif
+
+if COND_i386_coreboot
+platform_PROGRAMS += gcry_sha256.module
+MODULE_FILES += gcry_sha256.module$(EXEEXT)
+gcry_sha256_module_SOURCES  = lib/libgcrypt-grub/cipher/sha256.c  ## platform sources
+nodist_gcry_sha256_module_SOURCES  =  ## platform nodist sources
+gcry_sha256_module_LDADD  = 
+gcry_sha256_module_CFLAGS  = $(AM_CFLAGS) $(CFLAGS_MODULE) $(CFLAGS_GCRY) -Wno-cast-align 
+gcry_sha256_module_LDFLAGS  = $(AM_LDFLAGS) $(LDFLAGS_MODULE) 
+gcry_sha256_module_CPPFLAGS  = $(AM_CPPFLAGS) $(CPPFLAGS_MODULE) $(CPPFLAGS_GCRY) -DUSE_SHA256 $(CPPFLAGS_GCRY_ASM) 
+gcry_sha256_module_CCASFLAGS  = $(AM_CCASFLAGS) $(CCASFLAGS_MODULE) 
+gcry_sha256_module_DEPENDENCIES  = $(TARGET_OBJ2ELF) 
+dist_noinst_DATA += 
+BUILT_SOURCES += $(nodist_gcry_sha256_module_SOURCES)
+CLEANFILES += $(nodist_gcry_sha256_module_SOURCES)
+MOD_FILES += gcry_sha256.mod
+MARKER_FILES += gcry_sha256.marker
+CLEANFILES += gcry_sha256.marker
+
+gcry_sha256.marker: $(gcry_sha256_module_SOURCES) $(nodist_gcry_sha256_module_SOURCES)
+	$(TARGET_CPP) -DGRUB_LST_GENERATOR $(CPPFLAGS_MARKER) $(DEFS) $(DEFAULT_INCLUDES) $(INCLUDES) $(gcry_sha256_module_CPPFLAGS) $(CPPFLAGS) $^ > $@.new || (rm -f $@; exit 1)
+	grep 'MARKER' $@.new | grep -v '^#' > $@; rm -f $@.new
+endif
+
+if COND_i386_multiboot
+platform_PROGRAMS += gcry_sha256.module
+MODULE_FILES += gcry_sha256.module$(EXEEXT)
+gcry_sha256_module_SOURCES  = lib/libgcrypt-grub/cipher/sha256.c  ## platform sources
+nodist_gcry_sha256_module_SOURCES  =  ## platform nodist sources
+gcry_sha256_module_LDADD  = 
+gcry_sha256_module_CFLAGS  = $(AM_CFLAGS) $(CFLAGS_MODULE) $(CFLAGS_GCRY) -Wno-cast-align 
+gcry_sha256_module_LDFLAGS  = $(AM_LDFLAGS) $(LDFLAGS_MODULE) 
+gcry_sha256_module_CPPFLAGS  = $(AM_CPPFLAGS) $(CPPFLAGS_MODULE) $(CPPFLAGS_GCRY) -DUSE_SHA256 $(CPPFLAGS_GCRY_ASM) 
+gcry_sha256_module_CCASFLAGS  = $(AM_CCASFLAGS) $(CCASFLAGS_MODULE) 
+gcry_sha256_module_DEPENDENCIES  = $(TARGET_OBJ2ELF) 
+dist_noinst_DATA += 
+BUILT_SOURCES += $(nodist_gcry_sha256_module_SOURCES)
+CLEANFILES += $(nodist_gcry_sha256_module_SOURCES)
+MOD_FILES += gcry_sha256.mod
+MARKER_FILES += gcry_sha256.marker
+CLEANFILES += gcry_sha256.marker
+
+gcry_sha256.marker: $(gcry_sha256_module_SOURCES) $(nodist_gcry_sha256_module_SOURCES)
+	$(TARGET_CPP) -DGRUB_LST_GENERATOR $(CPPFLAGS_MARKER) $(DEFS) $(DEFAULT_INCLUDES) $(INCLUDES) $(gcry_sha256_module_CPPFLAGS) $(CPPFLAGS) $^ > $@.new || (rm -f $@; exit 1)
+	grep 'MARKER' $@.new | grep -v '^#' > $@; rm -f $@.new
+endif
+
+if COND_i386_ieee1275
+platform_PROGRAMS += gcry_sha256.module
+MODULE_FILES += gcry_sha256.module$(EXEEXT)
+gcry_sha256_module_SOURCES  = lib/libgcrypt-grub/cipher/sha256.c  ## platform sources
+nodist_gcry_sha256_module_SOURCES  =  ## platform nodist sources
+gcry_sha256_module_LDADD  = 
+gcry_sha256_module_CFLAGS  = $(AM_CFLAGS) $(CFLAGS_MODULE) $(CFLAGS_GCRY) -Wno-cast-align 
+gcry_sha256_module_LDFLAGS  = $(AM_LDFLAGS) $(LDFLAGS_MODULE) 
+gcry_sha256_module_CPPFLAGS  = $(AM_CPPFLAGS) $(CPPFLAGS_MODULE) $(CPPFLAGS_GCRY) -DUSE_SHA256 $(CPPFLAGS_GCRY_ASM) 
+gcry_sha256_module_CCASFLAGS  = $(AM_CCASFLAGS) $(CCASFLAGS_MODULE) 
+gcry_sha256_module_DEPENDENCIES  = $(TARGET_OBJ2ELF) 
+dist_noinst_DATA += 
+BUILT_SOURCES += $(nodist_gcry_sha256_module_SOURCES)
+CLEANFILES += $(nodist_gcry_sha256_module_SOURCES)
+MOD_FILES += gcry_sha256.mod
+MARKER_FILES += gcry_sha256.marker
+CLEANFILES += gcry_sha256.marker
+
+gcry_sha256.marker: $(gcry_sha256_module_SOURCES) $(nodist_gcry_sha256_module_SOURCES)
+	$(TARGET_CPP) -DGRUB_LST_GENERATOR $(CPPFLAGS_MARKER) $(DEFS) $(DEFAULT_INCLUDES) $(INCLUDES) $(gcry_sha256_module_CPPFLAGS) $(CPPFLAGS) $^ > $@.new || (rm -f $@; exit 1)
+	grep 'MARKER' $@.new | grep -v '^#' > $@; rm -f $@.new
+endif
+
+if COND_x86_64_efi
+platform_PROGRAMS += gcry_sha256.module
+MODULE_FILES += gcry_sha256.module$(EXEEXT)
+gcry_sha256_module_SOURCES  = lib/libgcrypt-grub/cipher/sha256-avx-amd64.S lib/libgcrypt-grub/cipher/sha256-avx2-bmi2-amd64.S lib/libgcrypt-grub/cipher/sha256-intel-shaext.c lib/libgcrypt-grub/cipher/sha256-ssse3-amd64.S lib/libgcrypt-grub/cipher/sha256.c  ## platform sources
+nodist_gcry_sha256_module_SOURCES  =  ## platform nodist sources
+gcry_sha256_module_LDADD  = 
+gcry_sha256_module_CFLAGS  = $(AM_CFLAGS) $(CFLAGS_MODULE) $(CFLAGS_GCRY) -Wno-cast-align 
+gcry_sha256_module_LDFLAGS  = $(AM_LDFLAGS) $(LDFLAGS_MODULE) 
+gcry_sha256_module_CPPFLAGS  = $(AM_CPPFLAGS) $(CPPFLAGS_MODULE) $(CPPFLAGS_GCRY) -DUSE_SHA256 $(CPPFLAGS_GCRY_ASM) 
+gcry_sha256_module_CCASFLAGS  = $(AM_CCASFLAGS) $(CCASFLAGS_MODULE) 
+gcry_sha256_module_DEPENDENCIES  = $(TARGET_OBJ2ELF) 
+dist_noinst_DATA += 
+BUILT_SOURCES += $(nodist_gcry_sha256_module_SOURCES)
+CLEANFILES += $(nodist_gcry_sha256_module_SOURCES)
+MOD_FILES += gcry_sha256.mod
+MARKER_FILES += gcry_sha256.marker
+CLEANFILES += gcry_sha256.marker
+
+gcry_sha256.marker: $(gcry_sha256_module_SOURCES) $(nodist_gcry_sha256_module_SOURCES)
+	$(TARGET_CPP) -DGRUB_LST_GENERATOR $(CPPFLAGS_MARKER) $(DEFS) $(DEFAULT_INCLUDES) $(INCLUDES) $(gcry_sha256_module_CPPFLAGS) $(CPPFLAGS) $^ > $@.new || (rm -f $@; exit 1)
+	grep 'MARKER' $@.new | grep -v '^#' > $@; rm -f $@.new
+endif
+
+if COND_i386_xen
+platform_PROGRAMS += gcry_sha256.module
+MODULE_FILES += gcry_sha256.module$(EXEEXT)
+gcry_sha256_module_SOURCES  = lib/libgcrypt-grub/cipher/sha256.c  ## platform sources
+nodist_gcry_sha256_module_SOURCES  =  ## platform nodist sources
+gcry_sha256_module_LDADD  = 
+gcry_sha256_module_CFLAGS  = $(AM_CFLAGS) $(CFLAGS_MODULE) $(CFLAGS_GCRY) -Wno-cast-align 
+gcry_sha256_module_LDFLAGS  = $(AM_LDFLAGS) $(LDFLAGS_MODULE) 
+gcry_sha256_module_CPPFLAGS  = $(AM_CPPFLAGS) $(CPPFLAGS_MODULE) $(CPPFLAGS_GCRY) -DUSE_SHA256 $(CPPFLAGS_GCRY_ASM) 
+gcry_sha256_module_CCASFLAGS  = $(AM_CCASFLAGS) $(CCASFLAGS_MODULE) 
+gcry_sha256_module_DEPENDENCIES  = $(TARGET_OBJ2ELF) 
+dist_noinst_DATA += 
+BUILT_SOURCES += $(nodist_gcry_sha256_module_SOURCES)
+CLEANFILES += $(nodist_gcry_sha256_module_SOURCES)
+MOD_FILES += gcry_sha256.mod
+MARKER_FILES += gcry_sha256.marker
+CLEANFILES += gcry_sha256.marker
+
+gcry_sha256.marker: $(gcry_sha256_module_SOURCES) $(nodist_gcry_sha256_module_SOURCES)
+	$(TARGET_CPP) -DGRUB_LST_GENERATOR $(CPPFLAGS_MARKER) $(DEFS) $(DEFAULT_INCLUDES) $(INCLUDES) $(gcry_sha256_module_CPPFLAGS) $(CPPFLAGS) $^ > $@.new || (rm -f $@; exit 1)
+	grep 'MARKER' $@.new | grep -v '^#' > $@; rm -f $@.new
+endif
+
+if COND_x86_64_xen
+platform_PROGRAMS += gcry_sha256.module
+MODULE_FILES += gcry_sha256.module$(EXEEXT)
+gcry_sha256_module_SOURCES  = lib/libgcrypt-grub/cipher/sha256.c  ## platform sources
+nodist_gcry_sha256_module_SOURCES  =  ## platform nodist sources
+gcry_sha256_module_LDADD  = 
+gcry_sha256_module_CFLAGS  = $(AM_CFLAGS) $(CFLAGS_MODULE) $(CFLAGS_GCRY) -Wno-cast-align 
+gcry_sha256_module_LDFLAGS  = $(AM_LDFLAGS) $(LDFLAGS_MODULE) 
+gcry_sha256_module_CPPFLAGS  = $(AM_CPPFLAGS) $(CPPFLAGS_MODULE) $(CPPFLAGS_GCRY) -DUSE_SHA256 $(CPPFLAGS_GCRY_ASM) 
+gcry_sha256_module_CCASFLAGS  = $(AM_CCASFLAGS) $(CCASFLAGS_MODULE) 
+gcry_sha256_module_DEPENDENCIES  = $(TARGET_OBJ2ELF) 
+dist_noinst_DATA += 
+BUILT_SOURCES += $(nodist_gcry_sha256_module_SOURCES)
+CLEANFILES += $(nodist_gcry_sha256_module_SOURCES)
+MOD_FILES += gcry_sha256.mod
+MARKER_FILES += gcry_sha256.marker
+CLEANFILES += gcry_sha256.marker
+
+gcry_sha256.marker: $(gcry_sha256_module_SOURCES) $(nodist_gcry_sha256_module_SOURCES)
+	$(TARGET_CPP) -DGRUB_LST_GENERATOR $(CPPFLAGS_MARKER) $(DEFS) $(DEFAULT_INCLUDES) $(INCLUDES) $(gcry_sha256_module_CPPFLAGS) $(CPPFLAGS) $^ > $@.new || (rm -f $@; exit 1)
+	grep 'MARKER' $@.new | grep -v '^#' > $@; rm -f $@.new
+endif
+
+if COND_i386_xen_pvh
+platform_PROGRAMS += gcry_sha256.module
+MODULE_FILES += gcry_sha256.module$(EXEEXT)
+gcry_sha256_module_SOURCES  = lib/libgcrypt-grub/cipher/sha256.c  ## platform sources
+nodist_gcry_sha256_module_SOURCES  =  ## platform nodist sources
+gcry_sha256_module_LDADD  = 
+gcry_sha256_module_CFLAGS  = $(AM_CFLAGS) $(CFLAGS_MODULE) $(CFLAGS_GCRY) -Wno-cast-align 
+gcry_sha256_module_LDFLAGS  = $(AM_LDFLAGS) $(LDFLAGS_MODULE) 
+gcry_sha256_module_CPPFLAGS  = $(AM_CPPFLAGS) $(CPPFLAGS_MODULE) $(CPPFLAGS_GCRY) -DUSE_SHA256 $(CPPFLAGS_GCRY_ASM) 
+gcry_sha256_module_CCASFLAGS  = $(AM_CCASFLAGS) $(CCASFLAGS_MODULE) 
+gcry_sha256_module_DEPENDENCIES  = $(TARGET_OBJ2ELF) 
+dist_noinst_DATA += 
+BUILT_SOURCES += $(nodist_gcry_sha256_module_SOURCES)
+CLEANFILES += $(nodist_gcry_sha256_module_SOURCES)
+MOD_FILES += gcry_sha256.mod
+MARKER_FILES += gcry_sha256.marker
+CLEANFILES += gcry_sha256.marker
+
+gcry_sha256.marker: $(gcry_sha256_module_SOURCES) $(nodist_gcry_sha256_module_SOURCES)
+	$(TARGET_CPP) -DGRUB_LST_GENERATOR $(CPPFLAGS_MARKER) $(DEFS) $(DEFAULT_INCLUDES) $(INCLUDES) $(gcry_sha256_module_CPPFLAGS) $(CPPFLAGS) $^ > $@.new || (rm -f $@; exit 1)
+	grep 'MARKER' $@.new | grep -v '^#' > $@; rm -f $@.new
+endif
+
+if COND_mips_loongson
+platform_PROGRAMS += gcry_sha256.module
+MODULE_FILES += gcry_sha256.module$(EXEEXT)
+gcry_sha256_module_SOURCES  = lib/libgcrypt-grub/cipher/sha256.c  ## platform sources
+nodist_gcry_sha256_module_SOURCES  =  ## platform nodist sources
+gcry_sha256_module_LDADD  = 
+gcry_sha256_module_CFLAGS  = $(AM_CFLAGS) $(CFLAGS_MODULE) $(CFLAGS_GCRY) -Wno-cast-align 
+gcry_sha256_module_LDFLAGS  = $(AM_LDFLAGS) $(LDFLAGS_MODULE) 
+gcry_sha256_module_CPPFLAGS  = $(AM_CPPFLAGS) $(CPPFLAGS_MODULE) $(CPPFLAGS_GCRY) -DUSE_SHA256 $(CPPFLAGS_GCRY_ASM) 
+gcry_sha256_module_CCASFLAGS  = $(AM_CCASFLAGS) $(CCASFLAGS_MODULE) 
+gcry_sha256_module_DEPENDENCIES  = $(TARGET_OBJ2ELF) 
+dist_noinst_DATA += 
+BUILT_SOURCES += $(nodist_gcry_sha256_module_SOURCES)
+CLEANFILES += $(nodist_gcry_sha256_module_SOURCES)
+MOD_FILES += gcry_sha256.mod
+MARKER_FILES += gcry_sha256.marker
+CLEANFILES += gcry_sha256.marker
+
+gcry_sha256.marker: $(gcry_sha256_module_SOURCES) $(nodist_gcry_sha256_module_SOURCES)
+	$(TARGET_CPP) -DGRUB_LST_GENERATOR $(CPPFLAGS_MARKER) $(DEFS) $(DEFAULT_INCLUDES) $(INCLUDES) $(gcry_sha256_module_CPPFLAGS) $(CPPFLAGS) $^ > $@.new || (rm -f $@; exit 1)
+	grep 'MARKER' $@.new | grep -v '^#' > $@; rm -f $@.new
+endif
+
+if COND_sparc64_ieee1275
+platform_PROGRAMS += gcry_sha256.module
+MODULE_FILES += gcry_sha256.module$(EXEEXT)
+gcry_sha256_module_SOURCES  = lib/libgcrypt-grub/cipher/sha256.c  ## platform sources
+nodist_gcry_sha256_module_SOURCES  =  ## platform nodist sources
+gcry_sha256_module_LDADD  = 
+gcry_sha256_module_CFLAGS  = $(AM_CFLAGS) $(CFLAGS_MODULE) $(CFLAGS_GCRY) -Wno-cast-align 
+gcry_sha256_module_LDFLAGS  = $(AM_LDFLAGS) $(LDFLAGS_MODULE) 
+gcry_sha256_module_CPPFLAGS  = $(AM_CPPFLAGS) $(CPPFLAGS_MODULE) $(CPPFLAGS_GCRY) -DUSE_SHA256 $(CPPFLAGS_GCRY_ASM) 
+gcry_sha256_module_CCASFLAGS  = $(AM_CCASFLAGS) $(CCASFLAGS_MODULE) 
+gcry_sha256_module_DEPENDENCIES  = $(TARGET_OBJ2ELF) 
+dist_noinst_DATA += 
+BUILT_SOURCES += $(nodist_gcry_sha256_module_SOURCES)
+CLEANFILES += $(nodist_gcry_sha256_module_SOURCES)
+MOD_FILES += gcry_sha256.mod
+MARKER_FILES += gcry_sha256.marker
+CLEANFILES += gcry_sha256.marker
+
+gcry_sha256.marker: $(gcry_sha256_module_SOURCES) $(nodist_gcry_sha256_module_SOURCES)
+	$(TARGET_CPP) -DGRUB_LST_GENERATOR $(CPPFLAGS_MARKER) $(DEFS) $(DEFAULT_INCLUDES) $(INCLUDES) $(gcry_sha256_module_CPPFLAGS) $(CPPFLAGS) $^ > $@.new || (rm -f $@; exit 1)
+	grep 'MARKER' $@.new | grep -v '^#' > $@; rm -f $@.new
+endif
+
+if COND_powerpc_ieee1275
+platform_PROGRAMS += gcry_sha256.module
+MODULE_FILES += gcry_sha256.module$(EXEEXT)
+gcry_sha256_module_SOURCES  = lib/libgcrypt-grub/cipher/sha256.c  ## platform sources
+nodist_gcry_sha256_module_SOURCES  =  ## platform nodist sources
+gcry_sha256_module_LDADD  = 
+gcry_sha256_module_CFLAGS  = $(AM_CFLAGS) $(CFLAGS_MODULE) $(CFLAGS_GCRY) -Wno-cast-align 
+gcry_sha256_module_LDFLAGS  = $(AM_LDFLAGS) $(LDFLAGS_MODULE) 
+gcry_sha256_module_CPPFLAGS  = $(AM_CPPFLAGS) $(CPPFLAGS_MODULE) $(CPPFLAGS_GCRY) -DUSE_SHA256 $(CPPFLAGS_GCRY_ASM) 
+gcry_sha256_module_CCASFLAGS  = $(AM_CCASFLAGS) $(CCASFLAGS_MODULE) 
+gcry_sha256_module_DEPENDENCIES  = $(TARGET_OBJ2ELF) 
+dist_noinst_DATA += 
+BUILT_SOURCES += $(nodist_gcry_sha256_module_SOURCES)
+CLEANFILES += $(nodist_gcry_sha256_module_SOURCES)
+MOD_FILES += gcry_sha256.mod
+MARKER_FILES += gcry_sha256.marker
+CLEANFILES += gcry_sha256.marker
+
+gcry_sha256.marker: $(gcry_sha256_module_SOURCES) $(nodist_gcry_sha256_module_SOURCES)
+	$(TARGET_CPP) -DGRUB_LST_GENERATOR $(CPPFLAGS_MARKER) $(DEFS) $(DEFAULT_INCLUDES) $(INCLUDES) $(gcry_sha256_module_CPPFLAGS) $(CPPFLAGS) $^ > $@.new || (rm -f $@; exit 1)
+	grep 'MARKER' $@.new | grep -v '^#' > $@; rm -f $@.new
+endif
+
+if COND_mips_arc
+platform_PROGRAMS += gcry_sha256.module
+MODULE_FILES += gcry_sha256.module$(EXEEXT)
+gcry_sha256_module_SOURCES  = lib/libgcrypt-grub/cipher/sha256.c  ## platform sources
+nodist_gcry_sha256_module_SOURCES  =  ## platform nodist sources
+gcry_sha256_module_LDADD  = 
+gcry_sha256_module_CFLAGS  = $(AM_CFLAGS) $(CFLAGS_MODULE) $(CFLAGS_GCRY) -Wno-cast-align 
+gcry_sha256_module_LDFLAGS  = $(AM_LDFLAGS) $(LDFLAGS_MODULE) 
+gcry_sha256_module_CPPFLAGS  = $(AM_CPPFLAGS) $(CPPFLAGS_MODULE) $(CPPFLAGS_GCRY) -DUSE_SHA256 $(CPPFLAGS_GCRY_ASM) 
+gcry_sha256_module_CCASFLAGS  = $(AM_CCASFLAGS) $(CCASFLAGS_MODULE) 
+gcry_sha256_module_DEPENDENCIES  = $(TARGET_OBJ2ELF) 
+dist_noinst_DATA += 
+BUILT_SOURCES += $(nodist_gcry_sha256_module_SOURCES)
+CLEANFILES += $(nodist_gcry_sha256_module_SOURCES)
+MOD_FILES += gcry_sha256.mod
+MARKER_FILES += gcry_sha256.marker
+CLEANFILES += gcry_sha256.marker
+
+gcry_sha256.marker: $(gcry_sha256_module_SOURCES) $(nodist_gcry_sha256_module_SOURCES)
+	$(TARGET_CPP) -DGRUB_LST_GENERATOR $(CPPFLAGS_MARKER) $(DEFS) $(DEFAULT_INCLUDES) $(INCLUDES) $(gcry_sha256_module_CPPFLAGS) $(CPPFLAGS) $^ > $@.new || (rm -f $@; exit 1)
+	grep 'MARKER' $@.new | grep -v '^#' > $@; rm -f $@.new
+endif
+
+if COND_ia64_efi
+platform_PROGRAMS += gcry_sha256.module
+MODULE_FILES += gcry_sha256.module$(EXEEXT)
+gcry_sha256_module_SOURCES  = lib/libgcrypt-grub/cipher/sha256.c  ## platform sources
+nodist_gcry_sha256_module_SOURCES  =  ## platform nodist sources
+gcry_sha256_module_LDADD  = 
+gcry_sha256_module_CFLAGS  = $(AM_CFLAGS) $(CFLAGS_MODULE) $(CFLAGS_GCRY) -Wno-cast-align 
+gcry_sha256_module_LDFLAGS  = $(AM_LDFLAGS) $(LDFLAGS_MODULE) 
+gcry_sha256_module_CPPFLAGS  = $(AM_CPPFLAGS) $(CPPFLAGS_MODULE) $(CPPFLAGS_GCRY) -DUSE_SHA256 $(CPPFLAGS_GCRY_ASM) 
+gcry_sha256_module_CCASFLAGS  = $(AM_CCASFLAGS) $(CCASFLAGS_MODULE) 
+gcry_sha256_module_DEPENDENCIES  = $(TARGET_OBJ2ELF) 
+dist_noinst_DATA += 
+BUILT_SOURCES += $(nodist_gcry_sha256_module_SOURCES)
+CLEANFILES += $(nodist_gcry_sha256_module_SOURCES)
+MOD_FILES += gcry_sha256.mod
+MARKER_FILES += gcry_sha256.marker
+CLEANFILES += gcry_sha256.marker
+
+gcry_sha256.marker: $(gcry_sha256_module_SOURCES) $(nodist_gcry_sha256_module_SOURCES)
+	$(TARGET_CPP) -DGRUB_LST_GENERATOR $(CPPFLAGS_MARKER) $(DEFS) $(DEFAULT_INCLUDES) $(INCLUDES) $(gcry_sha256_module_CPPFLAGS) $(CPPFLAGS) $^ > $@.new || (rm -f $@; exit 1)
+	grep 'MARKER' $@.new | grep -v '^#' > $@; rm -f $@.new
+endif
+
+if COND_mips_qemu_mips
+platform_PROGRAMS += gcry_sha256.module
+MODULE_FILES += gcry_sha256.module$(EXEEXT)
+gcry_sha256_module_SOURCES  = lib/libgcrypt-grub/cipher/sha256.c  ## platform sources
+nodist_gcry_sha256_module_SOURCES  =  ## platform nodist sources
+gcry_sha256_module_LDADD  = 
+gcry_sha256_module_CFLAGS  = $(AM_CFLAGS) $(CFLAGS_MODULE) $(CFLAGS_GCRY) -Wno-cast-align 
+gcry_sha256_module_LDFLAGS  = $(AM_LDFLAGS) $(LDFLAGS_MODULE) 
+gcry_sha256_module_CPPFLAGS  = $(AM_CPPFLAGS) $(CPPFLAGS_MODULE) $(CPPFLAGS_GCRY) -DUSE_SHA256 $(CPPFLAGS_GCRY_ASM) 
+gcry_sha256_module_CCASFLAGS  = $(AM_CCASFLAGS) $(CCASFLAGS_MODULE) 
+gcry_sha256_module_DEPENDENCIES  = $(TARGET_OBJ2ELF) 
+dist_noinst_DATA += 
+BUILT_SOURCES += $(nodist_gcry_sha256_module_SOURCES)
+CLEANFILES += $(nodist_gcry_sha256_module_SOURCES)
+MOD_FILES += gcry_sha256.mod
+MARKER_FILES += gcry_sha256.marker
+CLEANFILES += gcry_sha256.marker
+
+gcry_sha256.marker: $(gcry_sha256_module_SOURCES) $(nodist_gcry_sha256_module_SOURCES)
+	$(TARGET_CPP) -DGRUB_LST_GENERATOR $(CPPFLAGS_MARKER) $(DEFS) $(DEFAULT_INCLUDES) $(INCLUDES) $(gcry_sha256_module_CPPFLAGS) $(CPPFLAGS) $^ > $@.new || (rm -f $@; exit 1)
+	grep 'MARKER' $@.new | grep -v '^#' > $@; rm -f $@.new
+endif
+
+if COND_arm_uboot
+platform_PROGRAMS += gcry_sha256.module
+MODULE_FILES += gcry_sha256.module$(EXEEXT)
+gcry_sha256_module_SOURCES  = lib/libgcrypt-grub/cipher/sha256.c  ## platform sources
+nodist_gcry_sha256_module_SOURCES  =  ## platform nodist sources
+gcry_sha256_module_LDADD  = 
+gcry_sha256_module_CFLAGS  = $(AM_CFLAGS) $(CFLAGS_MODULE) $(CFLAGS_GCRY) -Wno-cast-align 
+gcry_sha256_module_LDFLAGS  = $(AM_LDFLAGS) $(LDFLAGS_MODULE) 
+gcry_sha256_module_CPPFLAGS  = $(AM_CPPFLAGS) $(CPPFLAGS_MODULE) $(CPPFLAGS_GCRY) -DUSE_SHA256 $(CPPFLAGS_GCRY_ASM) 
+gcry_sha256_module_CCASFLAGS  = $(AM_CCASFLAGS) $(CCASFLAGS_MODULE) 
+gcry_sha256_module_DEPENDENCIES  = $(TARGET_OBJ2ELF) 
+dist_noinst_DATA += 
+BUILT_SOURCES += $(nodist_gcry_sha256_module_SOURCES)
+CLEANFILES += $(nodist_gcry_sha256_module_SOURCES)
+MOD_FILES += gcry_sha256.mod
+MARKER_FILES += gcry_sha256.marker
+CLEANFILES += gcry_sha256.marker
+
+gcry_sha256.marker: $(gcry_sha256_module_SOURCES) $(nodist_gcry_sha256_module_SOURCES)
+	$(TARGET_CPP) -DGRUB_LST_GENERATOR $(CPPFLAGS_MARKER) $(DEFS) $(DEFAULT_INCLUDES) $(INCLUDES) $(gcry_sha256_module_CPPFLAGS) $(CPPFLAGS) $^ > $@.new || (rm -f $@; exit 1)
+	grep 'MARKER' $@.new | grep -v '^#' > $@; rm -f $@.new
+endif
+
+if COND_arm_efi
+platform_PROGRAMS += gcry_sha256.module
+MODULE_FILES += gcry_sha256.module$(EXEEXT)
+gcry_sha256_module_SOURCES  = lib/libgcrypt-grub/cipher/sha256.c  ## platform sources
+nodist_gcry_sha256_module_SOURCES  =  ## platform nodist sources
+gcry_sha256_module_LDADD  = 
+gcry_sha256_module_CFLAGS  = $(AM_CFLAGS) $(CFLAGS_MODULE) $(CFLAGS_GCRY) -Wno-cast-align 
+gcry_sha256_module_LDFLAGS  = $(AM_LDFLAGS) $(LDFLAGS_MODULE) 
+gcry_sha256_module_CPPFLAGS  = $(AM_CPPFLAGS) $(CPPFLAGS_MODULE) $(CPPFLAGS_GCRY) -DUSE_SHA256 $(CPPFLAGS_GCRY_ASM) 
+gcry_sha256_module_CCASFLAGS  = $(AM_CCASFLAGS) $(CCASFLAGS_MODULE) 
+gcry_sha256_module_DEPENDENCIES  = $(TARGET_OBJ2ELF) 
+dist_noinst_DATA += 
+BUILT_SOURCES += $(nodist_gcry_sha256_module_SOURCES)
+CLEANFILES += $(nodist_gcry_sha256_module_SOURCES)
+MOD_FILES += gcry_sha256.mod
+MARKER_FILES += gcry_sha256.marker
+CLEANFILES += gcry_sha256.marker
+
+gcry_sha256.marker: $(gcry_sha256_module_SOURCES) $(nodist_gcry_sha256_module_SOURCES)
+	$(TARGET_CPP) -DGRUB_LST_GENERATOR $(CPPFLAGS_MARKER) $(DEFS) $(DEFAULT_INCLUDES) $(INCLUDES) $(gcry_sha256_module_CPPFLAGS) $(CPPFLAGS) $^ > $@.new || (rm -f $@; exit 1)
+	grep 'MARKER' $@.new | grep -v '^#' > $@; rm -f $@.new
+endif
+
+if COND_arm64_efi
+platform_PROGRAMS += gcry_sha256.module
+MODULE_FILES += gcry_sha256.module$(EXEEXT)
+gcry_sha256_module_SOURCES  = lib/libgcrypt-grub/cipher/sha256.c  ## platform sources
+nodist_gcry_sha256_module_SOURCES  =  ## platform nodist sources
+gcry_sha256_module_LDADD  = 
+gcry_sha256_module_CFLAGS  = $(AM_CFLAGS) $(CFLAGS_MODULE) $(CFLAGS_GCRY) -Wno-cast-align 
+gcry_sha256_module_LDFLAGS  = $(AM_LDFLAGS) $(LDFLAGS_MODULE) 
+gcry_sha256_module_CPPFLAGS  = $(AM_CPPFLAGS) $(CPPFLAGS_MODULE) $(CPPFLAGS_GCRY) -DUSE_SHA256 $(CPPFLAGS_GCRY_ASM) 
+gcry_sha256_module_CCASFLAGS  = $(AM_CCASFLAGS) $(CCASFLAGS_MODULE) 
+gcry_sha256_module_DEPENDENCIES  = $(TARGET_OBJ2ELF) 
+dist_noinst_DATA += 
+BUILT_SOURCES += $(nodist_gcry_sha256_module_SOURCES)
+CLEANFILES += $(nodist_gcry_sha256_module_SOURCES)
+MOD_FILES += gcry_sha256.mod
+MARKER_FILES += gcry_sha256.marker
+CLEANFILES += gcry_sha256.marker
+
+gcry_sha256.marker: $(gcry_sha256_module_SOURCES) $(nodist_gcry_sha256_module_SOURCES)
+	$(TARGET_CPP) -DGRUB_LST_GENERATOR $(CPPFLAGS_MARKER) $(DEFS) $(DEFAULT_INCLUDES) $(INCLUDES) $(gcry_sha256_module_CPPFLAGS) $(CPPFLAGS) $^ > $@.new || (rm -f $@; exit 1)
+	grep 'MARKER' $@.new | grep -v '^#' > $@; rm -f $@.new
+endif
+
+if COND_arm_coreboot
+platform_PROGRAMS += gcry_sha256.module
+MODULE_FILES += gcry_sha256.module$(EXEEXT)
+gcry_sha256_module_SOURCES  = lib/libgcrypt-grub/cipher/sha256.c  ## platform sources
+nodist_gcry_sha256_module_SOURCES  =  ## platform nodist sources
+gcry_sha256_module_LDADD  = 
+gcry_sha256_module_CFLAGS  = $(AM_CFLAGS) $(CFLAGS_MODULE) $(CFLAGS_GCRY) -Wno-cast-align 
+gcry_sha256_module_LDFLAGS  = $(AM_LDFLAGS) $(LDFLAGS_MODULE) 
+gcry_sha256_module_CPPFLAGS  = $(AM_CPPFLAGS) $(CPPFLAGS_MODULE) $(CPPFLAGS_GCRY) -DUSE_SHA256 $(CPPFLAGS_GCRY_ASM) 
+gcry_sha256_module_CCASFLAGS  = $(AM_CCASFLAGS) $(CCASFLAGS_MODULE) 
+gcry_sha256_module_DEPENDENCIES  = $(TARGET_OBJ2ELF) 
+dist_noinst_DATA += 
+BUILT_SOURCES += $(nodist_gcry_sha256_module_SOURCES)
+CLEANFILES += $(nodist_gcry_sha256_module_SOURCES)
+MOD_FILES += gcry_sha256.mod
+MARKER_FILES += gcry_sha256.marker
+CLEANFILES += gcry_sha256.marker
+
+gcry_sha256.marker: $(gcry_sha256_module_SOURCES) $(nodist_gcry_sha256_module_SOURCES)
+	$(TARGET_CPP) -DGRUB_LST_GENERATOR $(CPPFLAGS_MARKER) $(DEFS) $(DEFAULT_INCLUDES) $(INCLUDES) $(gcry_sha256_module_CPPFLAGS) $(CPPFLAGS) $^ > $@.new || (rm -f $@; exit 1)
+	grep 'MARKER' $@.new | grep -v '^#' > $@; rm -f $@.new
+endif
+
+if COND_loongarch64_efi
+platform_PROGRAMS += gcry_sha256.module
+MODULE_FILES += gcry_sha256.module$(EXEEXT)
+gcry_sha256_module_SOURCES  = lib/libgcrypt-grub/cipher/sha256.c  ## platform sources
+nodist_gcry_sha256_module_SOURCES  =  ## platform nodist sources
+gcry_sha256_module_LDADD  = 
+gcry_sha256_module_CFLAGS  = $(AM_CFLAGS) $(CFLAGS_MODULE) $(CFLAGS_GCRY) -Wno-cast-align 
+gcry_sha256_module_LDFLAGS  = $(AM_LDFLAGS) $(LDFLAGS_MODULE) 
+gcry_sha256_module_CPPFLAGS  = $(AM_CPPFLAGS) $(CPPFLAGS_MODULE) $(CPPFLAGS_GCRY) -DUSE_SHA256 $(CPPFLAGS_GCRY_ASM) 
+gcry_sha256_module_CCASFLAGS  = $(AM_CCASFLAGS) $(CCASFLAGS_MODULE) 
+gcry_sha256_module_DEPENDENCIES  = $(TARGET_OBJ2ELF) 
+dist_noinst_DATA += 
+BUILT_SOURCES += $(nodist_gcry_sha256_module_SOURCES)
+CLEANFILES += $(nodist_gcry_sha256_module_SOURCES)
+MOD_FILES += gcry_sha256.mod
+MARKER_FILES += gcry_sha256.marker
+CLEANFILES += gcry_sha256.marker
+
+gcry_sha256.marker: $(gcry_sha256_module_SOURCES) $(nodist_gcry_sha256_module_SOURCES)
+	$(TARGET_CPP) -DGRUB_LST_GENERATOR $(CPPFLAGS_MARKER) $(DEFS) $(DEFAULT_INCLUDES) $(INCLUDES) $(gcry_sha256_module_CPPFLAGS) $(CPPFLAGS) $^ > $@.new || (rm -f $@; exit 1)
+	grep 'MARKER' $@.new | grep -v '^#' > $@; rm -f $@.new
+endif
+
+if COND_riscv32_efi
+platform_PROGRAMS += gcry_sha256.module
+MODULE_FILES += gcry_sha256.module$(EXEEXT)
+gcry_sha256_module_SOURCES  = lib/libgcrypt-grub/cipher/sha256.c  ## platform sources
+nodist_gcry_sha256_module_SOURCES  =  ## platform nodist sources
+gcry_sha256_module_LDADD  = 
+gcry_sha256_module_CFLAGS  = $(AM_CFLAGS) $(CFLAGS_MODULE) $(CFLAGS_GCRY) -Wno-cast-align 
+gcry_sha256_module_LDFLAGS  = $(AM_LDFLAGS) $(LDFLAGS_MODULE) 
+gcry_sha256_module_CPPFLAGS  = $(AM_CPPFLAGS) $(CPPFLAGS_MODULE) $(CPPFLAGS_GCRY) -DUSE_SHA256 $(CPPFLAGS_GCRY_ASM) 
+gcry_sha256_module_CCASFLAGS  = $(AM_CCASFLAGS) $(CCASFLAGS_MODULE) 
+gcry_sha256_module_DEPENDENCIES  = $(TARGET_OBJ2ELF) 
+dist_noinst_DATA += 
+BUILT_SOURCES += $(nodist_gcry_sha256_module_SOURCES)
+CLEANFILES += $(nodist_gcry_sha256_module_SOURCES)
+MOD_FILES += gcry_sha256.mod
+MARKER_FILES += gcry_sha256.marker
+CLEANFILES += gcry_sha256.marker
+
+gcry_sha256.marker: $(gcry_sha256_module_SOURCES) $(nodist_gcry_sha256_module_SOURCES)
+	$(TARGET_CPP) -DGRUB_LST_GENERATOR $(CPPFLAGS_MARKER) $(DEFS) $(DEFAULT_INCLUDES) $(INCLUDES) $(gcry_sha256_module_CPPFLAGS) $(CPPFLAGS) $^ > $@.new || (rm -f $@; exit 1)
+	grep 'MARKER' $@.new | grep -v '^#' > $@; rm -f $@.new
+endif
+
+if COND_riscv64_efi
+platform_PROGRAMS += gcry_sha256.module
+MODULE_FILES += gcry_sha256.module$(EXEEXT)
+gcry_sha256_module_SOURCES  = lib/libgcrypt-grub/cipher/sha256.c  ## platform sources
+nodist_gcry_sha256_module_SOURCES  =  ## platform nodist sources
+gcry_sha256_module_LDADD  = 
+gcry_sha256_module_CFLAGS  = $(AM_CFLAGS) $(CFLAGS_MODULE) $(CFLAGS_GCRY) -Wno-cast-align 
+gcry_sha256_module_LDFLAGS  = $(AM_LDFLAGS) $(LDFLAGS_MODULE) 
+gcry_sha256_module_CPPFLAGS  = $(AM_CPPFLAGS) $(CPPFLAGS_MODULE) $(CPPFLAGS_GCRY) -DUSE_SHA256 $(CPPFLAGS_GCRY_ASM) 
+gcry_sha256_module_CCASFLAGS  = $(AM_CCASFLAGS) $(CCASFLAGS_MODULE) 
+gcry_sha256_module_DEPENDENCIES  = $(TARGET_OBJ2ELF) 
+dist_noinst_DATA += 
+BUILT_SOURCES += $(nodist_gcry_sha256_module_SOURCES)
+CLEANFILES += $(nodist_gcry_sha256_module_SOURCES)
+MOD_FILES += gcry_sha256.mod
+MARKER_FILES += gcry_sha256.marker
+CLEANFILES += gcry_sha256.marker
+
+gcry_sha256.marker: $(gcry_sha256_module_SOURCES) $(nodist_gcry_sha256_module_SOURCES)
+	$(TARGET_CPP) -DGRUB_LST_GENERATOR $(CPPFLAGS_MARKER) $(DEFS) $(DEFAULT_INCLUDES) $(INCLUDES) $(gcry_sha256_module_CPPFLAGS) $(CPPFLAGS) $^ > $@.new || (rm -f $@; exit 1)
+	grep 'MARKER' $@.new | grep -v '^#' > $@; rm -f $@.new
+endif
+
+if COND_emu
 platform_PROGRAMS += gcry_sha512.module
 MODULE_FILES += gcry_sha512.module$(EXEEXT)
 gcry_sha512_module_SOURCES  = lib/libgcrypt-grub/cipher/hash-common.c lib/libgcrypt-grub/cipher/sha512.c  ## platform sources
@@ -24613,7 +26136,7 @@ nodist_gcry_sha512_module_SOURCES  =  ## platform nodist sources
 gcry_sha512_module_LDADD  = 
 gcry_sha512_module_CFLAGS  = $(AM_CFLAGS) $(CFLAGS_MODULE) $(CFLAGS_GCRY) -Wno-cast-align 
 gcry_sha512_module_LDFLAGS  = $(AM_LDFLAGS) $(LDFLAGS_MODULE) 
-gcry_sha512_module_CPPFLAGS  = $(AM_CPPFLAGS) $(CPPFLAGS_MODULE) $(CPPFLAGS_GCRY) 
+gcry_sha512_module_CPPFLAGS  = $(AM_CPPFLAGS) $(CPPFLAGS_MODULE) $(CPPFLAGS_GCRY) -DUSE_SHA512 $(CPPFLAGS_GCRY_ASM) 
 gcry_sha512_module_CCASFLAGS  = $(AM_CCASFLAGS) $(CCASFLAGS_MODULE) 
 gcry_sha512_module_DEPENDENCIES  = $(TARGET_OBJ2ELF) 
 dist_noinst_DATA += 
@@ -24626,6 +26149,536 @@ CLEANFILES += gcry_sha512.marker
 gcry_sha512.marker: $(gcry_sha512_module_SOURCES) $(nodist_gcry_sha512_module_SOURCES)
 	$(TARGET_CPP) -DGRUB_LST_GENERATOR $(CPPFLAGS_MARKER) $(DEFS) $(DEFAULT_INCLUDES) $(INCLUDES) $(gcry_sha512_module_CPPFLAGS) $(CPPFLAGS) $^ > $@.new || (rm -f $@; exit 1)
 	grep 'MARKER' $@.new | grep -v '^#' > $@; rm -f $@.new
+endif
+
+if COND_i386_pc
+platform_PROGRAMS += gcry_sha512.module
+MODULE_FILES += gcry_sha512.module$(EXEEXT)
+gcry_sha512_module_SOURCES  = lib/libgcrypt-grub/cipher/hash-common.c lib/libgcrypt-grub/cipher/sha512.c  ## platform sources
+nodist_gcry_sha512_module_SOURCES  =  ## platform nodist sources
+gcry_sha512_module_LDADD  = 
+gcry_sha512_module_CFLAGS  = $(AM_CFLAGS) $(CFLAGS_MODULE) $(CFLAGS_GCRY) -Wno-cast-align 
+gcry_sha512_module_LDFLAGS  = $(AM_LDFLAGS) $(LDFLAGS_MODULE) 
+gcry_sha512_module_CPPFLAGS  = $(AM_CPPFLAGS) $(CPPFLAGS_MODULE) $(CPPFLAGS_GCRY) -DUSE_SHA512 $(CPPFLAGS_GCRY_ASM) 
+gcry_sha512_module_CCASFLAGS  = $(AM_CCASFLAGS) $(CCASFLAGS_MODULE) 
+gcry_sha512_module_DEPENDENCIES  = $(TARGET_OBJ2ELF) 
+dist_noinst_DATA += 
+BUILT_SOURCES += $(nodist_gcry_sha512_module_SOURCES)
+CLEANFILES += $(nodist_gcry_sha512_module_SOURCES)
+MOD_FILES += gcry_sha512.mod
+MARKER_FILES += gcry_sha512.marker
+CLEANFILES += gcry_sha512.marker
+
+gcry_sha512.marker: $(gcry_sha512_module_SOURCES) $(nodist_gcry_sha512_module_SOURCES)
+	$(TARGET_CPP) -DGRUB_LST_GENERATOR $(CPPFLAGS_MARKER) $(DEFS) $(DEFAULT_INCLUDES) $(INCLUDES) $(gcry_sha512_module_CPPFLAGS) $(CPPFLAGS) $^ > $@.new || (rm -f $@; exit 1)
+	grep 'MARKER' $@.new | grep -v '^#' > $@; rm -f $@.new
+endif
+
+if COND_i386_efi
+platform_PROGRAMS += gcry_sha512.module
+MODULE_FILES += gcry_sha512.module$(EXEEXT)
+gcry_sha512_module_SOURCES  = lib/libgcrypt-grub/cipher/hash-common.c lib/libgcrypt-grub/cipher/sha512.c  ## platform sources
+nodist_gcry_sha512_module_SOURCES  =  ## platform nodist sources
+gcry_sha512_module_LDADD  = 
+gcry_sha512_module_CFLAGS  = $(AM_CFLAGS) $(CFLAGS_MODULE) $(CFLAGS_GCRY) -Wno-cast-align 
+gcry_sha512_module_LDFLAGS  = $(AM_LDFLAGS) $(LDFLAGS_MODULE) 
+gcry_sha512_module_CPPFLAGS  = $(AM_CPPFLAGS) $(CPPFLAGS_MODULE) $(CPPFLAGS_GCRY) -DUSE_SHA512 $(CPPFLAGS_GCRY_ASM) 
+gcry_sha512_module_CCASFLAGS  = $(AM_CCASFLAGS) $(CCASFLAGS_MODULE) 
+gcry_sha512_module_DEPENDENCIES  = $(TARGET_OBJ2ELF) 
+dist_noinst_DATA += 
+BUILT_SOURCES += $(nodist_gcry_sha512_module_SOURCES)
+CLEANFILES += $(nodist_gcry_sha512_module_SOURCES)
+MOD_FILES += gcry_sha512.mod
+MARKER_FILES += gcry_sha512.marker
+CLEANFILES += gcry_sha512.marker
+
+gcry_sha512.marker: $(gcry_sha512_module_SOURCES) $(nodist_gcry_sha512_module_SOURCES)
+	$(TARGET_CPP) -DGRUB_LST_GENERATOR $(CPPFLAGS_MARKER) $(DEFS) $(DEFAULT_INCLUDES) $(INCLUDES) $(gcry_sha512_module_CPPFLAGS) $(CPPFLAGS) $^ > $@.new || (rm -f $@; exit 1)
+	grep 'MARKER' $@.new | grep -v '^#' > $@; rm -f $@.new
+endif
+
+if COND_i386_qemu
+platform_PROGRAMS += gcry_sha512.module
+MODULE_FILES += gcry_sha512.module$(EXEEXT)
+gcry_sha512_module_SOURCES  = lib/libgcrypt-grub/cipher/hash-common.c lib/libgcrypt-grub/cipher/sha512.c  ## platform sources
+nodist_gcry_sha512_module_SOURCES  =  ## platform nodist sources
+gcry_sha512_module_LDADD  = 
+gcry_sha512_module_CFLAGS  = $(AM_CFLAGS) $(CFLAGS_MODULE) $(CFLAGS_GCRY) -Wno-cast-align 
+gcry_sha512_module_LDFLAGS  = $(AM_LDFLAGS) $(LDFLAGS_MODULE) 
+gcry_sha512_module_CPPFLAGS  = $(AM_CPPFLAGS) $(CPPFLAGS_MODULE) $(CPPFLAGS_GCRY) -DUSE_SHA512 $(CPPFLAGS_GCRY_ASM) 
+gcry_sha512_module_CCASFLAGS  = $(AM_CCASFLAGS) $(CCASFLAGS_MODULE) 
+gcry_sha512_module_DEPENDENCIES  = $(TARGET_OBJ2ELF) 
+dist_noinst_DATA += 
+BUILT_SOURCES += $(nodist_gcry_sha512_module_SOURCES)
+CLEANFILES += $(nodist_gcry_sha512_module_SOURCES)
+MOD_FILES += gcry_sha512.mod
+MARKER_FILES += gcry_sha512.marker
+CLEANFILES += gcry_sha512.marker
+
+gcry_sha512.marker: $(gcry_sha512_module_SOURCES) $(nodist_gcry_sha512_module_SOURCES)
+	$(TARGET_CPP) -DGRUB_LST_GENERATOR $(CPPFLAGS_MARKER) $(DEFS) $(DEFAULT_INCLUDES) $(INCLUDES) $(gcry_sha512_module_CPPFLAGS) $(CPPFLAGS) $^ > $@.new || (rm -f $@; exit 1)
+	grep 'MARKER' $@.new | grep -v '^#' > $@; rm -f $@.new
+endif
+
+if COND_i386_coreboot
+platform_PROGRAMS += gcry_sha512.module
+MODULE_FILES += gcry_sha512.module$(EXEEXT)
+gcry_sha512_module_SOURCES  = lib/libgcrypt-grub/cipher/hash-common.c lib/libgcrypt-grub/cipher/sha512.c  ## platform sources
+nodist_gcry_sha512_module_SOURCES  =  ## platform nodist sources
+gcry_sha512_module_LDADD  = 
+gcry_sha512_module_CFLAGS  = $(AM_CFLAGS) $(CFLAGS_MODULE) $(CFLAGS_GCRY) -Wno-cast-align 
+gcry_sha512_module_LDFLAGS  = $(AM_LDFLAGS) $(LDFLAGS_MODULE) 
+gcry_sha512_module_CPPFLAGS  = $(AM_CPPFLAGS) $(CPPFLAGS_MODULE) $(CPPFLAGS_GCRY) -DUSE_SHA512 $(CPPFLAGS_GCRY_ASM) 
+gcry_sha512_module_CCASFLAGS  = $(AM_CCASFLAGS) $(CCASFLAGS_MODULE) 
+gcry_sha512_module_DEPENDENCIES  = $(TARGET_OBJ2ELF) 
+dist_noinst_DATA += 
+BUILT_SOURCES += $(nodist_gcry_sha512_module_SOURCES)
+CLEANFILES += $(nodist_gcry_sha512_module_SOURCES)
+MOD_FILES += gcry_sha512.mod
+MARKER_FILES += gcry_sha512.marker
+CLEANFILES += gcry_sha512.marker
+
+gcry_sha512.marker: $(gcry_sha512_module_SOURCES) $(nodist_gcry_sha512_module_SOURCES)
+	$(TARGET_CPP) -DGRUB_LST_GENERATOR $(CPPFLAGS_MARKER) $(DEFS) $(DEFAULT_INCLUDES) $(INCLUDES) $(gcry_sha512_module_CPPFLAGS) $(CPPFLAGS) $^ > $@.new || (rm -f $@; exit 1)
+	grep 'MARKER' $@.new | grep -v '^#' > $@; rm -f $@.new
+endif
+
+if COND_i386_multiboot
+platform_PROGRAMS += gcry_sha512.module
+MODULE_FILES += gcry_sha512.module$(EXEEXT)
+gcry_sha512_module_SOURCES  = lib/libgcrypt-grub/cipher/hash-common.c lib/libgcrypt-grub/cipher/sha512.c  ## platform sources
+nodist_gcry_sha512_module_SOURCES  =  ## platform nodist sources
+gcry_sha512_module_LDADD  = 
+gcry_sha512_module_CFLAGS  = $(AM_CFLAGS) $(CFLAGS_MODULE) $(CFLAGS_GCRY) -Wno-cast-align 
+gcry_sha512_module_LDFLAGS  = $(AM_LDFLAGS) $(LDFLAGS_MODULE) 
+gcry_sha512_module_CPPFLAGS  = $(AM_CPPFLAGS) $(CPPFLAGS_MODULE) $(CPPFLAGS_GCRY) -DUSE_SHA512 $(CPPFLAGS_GCRY_ASM) 
+gcry_sha512_module_CCASFLAGS  = $(AM_CCASFLAGS) $(CCASFLAGS_MODULE) 
+gcry_sha512_module_DEPENDENCIES  = $(TARGET_OBJ2ELF) 
+dist_noinst_DATA += 
+BUILT_SOURCES += $(nodist_gcry_sha512_module_SOURCES)
+CLEANFILES += $(nodist_gcry_sha512_module_SOURCES)
+MOD_FILES += gcry_sha512.mod
+MARKER_FILES += gcry_sha512.marker
+CLEANFILES += gcry_sha512.marker
+
+gcry_sha512.marker: $(gcry_sha512_module_SOURCES) $(nodist_gcry_sha512_module_SOURCES)
+	$(TARGET_CPP) -DGRUB_LST_GENERATOR $(CPPFLAGS_MARKER) $(DEFS) $(DEFAULT_INCLUDES) $(INCLUDES) $(gcry_sha512_module_CPPFLAGS) $(CPPFLAGS) $^ > $@.new || (rm -f $@; exit 1)
+	grep 'MARKER' $@.new | grep -v '^#' > $@; rm -f $@.new
+endif
+
+if COND_i386_ieee1275
+platform_PROGRAMS += gcry_sha512.module
+MODULE_FILES += gcry_sha512.module$(EXEEXT)
+gcry_sha512_module_SOURCES  = lib/libgcrypt-grub/cipher/hash-common.c lib/libgcrypt-grub/cipher/sha512.c  ## platform sources
+nodist_gcry_sha512_module_SOURCES  =  ## platform nodist sources
+gcry_sha512_module_LDADD  = 
+gcry_sha512_module_CFLAGS  = $(AM_CFLAGS) $(CFLAGS_MODULE) $(CFLAGS_GCRY) -Wno-cast-align 
+gcry_sha512_module_LDFLAGS  = $(AM_LDFLAGS) $(LDFLAGS_MODULE) 
+gcry_sha512_module_CPPFLAGS  = $(AM_CPPFLAGS) $(CPPFLAGS_MODULE) $(CPPFLAGS_GCRY) -DUSE_SHA512 $(CPPFLAGS_GCRY_ASM) 
+gcry_sha512_module_CCASFLAGS  = $(AM_CCASFLAGS) $(CCASFLAGS_MODULE) 
+gcry_sha512_module_DEPENDENCIES  = $(TARGET_OBJ2ELF) 
+dist_noinst_DATA += 
+BUILT_SOURCES += $(nodist_gcry_sha512_module_SOURCES)
+CLEANFILES += $(nodist_gcry_sha512_module_SOURCES)
+MOD_FILES += gcry_sha512.mod
+MARKER_FILES += gcry_sha512.marker
+CLEANFILES += gcry_sha512.marker
+
+gcry_sha512.marker: $(gcry_sha512_module_SOURCES) $(nodist_gcry_sha512_module_SOURCES)
+	$(TARGET_CPP) -DGRUB_LST_GENERATOR $(CPPFLAGS_MARKER) $(DEFS) $(DEFAULT_INCLUDES) $(INCLUDES) $(gcry_sha512_module_CPPFLAGS) $(CPPFLAGS) $^ > $@.new || (rm -f $@; exit 1)
+	grep 'MARKER' $@.new | grep -v '^#' > $@; rm -f $@.new
+endif
+
+if COND_x86_64_efi
+platform_PROGRAMS += gcry_sha512.module
+MODULE_FILES += gcry_sha512.module$(EXEEXT)
+gcry_sha512_module_SOURCES  = lib/libgcrypt-grub/cipher/hash-common.c lib/libgcrypt-grub/cipher/sha512-avx-amd64.S lib/libgcrypt-grub/cipher/sha512-avx2-bmi2-amd64.S lib/libgcrypt-grub/cipher/sha512-avx512-amd64.S lib/libgcrypt-grub/cipher/sha512-ssse3-amd64.S lib/libgcrypt-grub/cipher/sha512.c  ## platform sources
+nodist_gcry_sha512_module_SOURCES  =  ## platform nodist sources
+gcry_sha512_module_LDADD  = 
+gcry_sha512_module_CFLAGS  = $(AM_CFLAGS) $(CFLAGS_MODULE) $(CFLAGS_GCRY) -Wno-cast-align 
+gcry_sha512_module_LDFLAGS  = $(AM_LDFLAGS) $(LDFLAGS_MODULE) 
+gcry_sha512_module_CPPFLAGS  = $(AM_CPPFLAGS) $(CPPFLAGS_MODULE) $(CPPFLAGS_GCRY) -DUSE_SHA512 $(CPPFLAGS_GCRY_ASM) 
+gcry_sha512_module_CCASFLAGS  = $(AM_CCASFLAGS) $(CCASFLAGS_MODULE) 
+gcry_sha512_module_DEPENDENCIES  = $(TARGET_OBJ2ELF) 
+dist_noinst_DATA += 
+BUILT_SOURCES += $(nodist_gcry_sha512_module_SOURCES)
+CLEANFILES += $(nodist_gcry_sha512_module_SOURCES)
+MOD_FILES += gcry_sha512.mod
+MARKER_FILES += gcry_sha512.marker
+CLEANFILES += gcry_sha512.marker
+
+gcry_sha512.marker: $(gcry_sha512_module_SOURCES) $(nodist_gcry_sha512_module_SOURCES)
+	$(TARGET_CPP) -DGRUB_LST_GENERATOR $(CPPFLAGS_MARKER) $(DEFS) $(DEFAULT_INCLUDES) $(INCLUDES) $(gcry_sha512_module_CPPFLAGS) $(CPPFLAGS) $^ > $@.new || (rm -f $@; exit 1)
+	grep 'MARKER' $@.new | grep -v '^#' > $@; rm -f $@.new
+endif
+
+if COND_i386_xen
+platform_PROGRAMS += gcry_sha512.module
+MODULE_FILES += gcry_sha512.module$(EXEEXT)
+gcry_sha512_module_SOURCES  = lib/libgcrypt-grub/cipher/hash-common.c lib/libgcrypt-grub/cipher/sha512.c  ## platform sources
+nodist_gcry_sha512_module_SOURCES  =  ## platform nodist sources
+gcry_sha512_module_LDADD  = 
+gcry_sha512_module_CFLAGS  = $(AM_CFLAGS) $(CFLAGS_MODULE) $(CFLAGS_GCRY) -Wno-cast-align 
+gcry_sha512_module_LDFLAGS  = $(AM_LDFLAGS) $(LDFLAGS_MODULE) 
+gcry_sha512_module_CPPFLAGS  = $(AM_CPPFLAGS) $(CPPFLAGS_MODULE) $(CPPFLAGS_GCRY) -DUSE_SHA512 $(CPPFLAGS_GCRY_ASM) 
+gcry_sha512_module_CCASFLAGS  = $(AM_CCASFLAGS) $(CCASFLAGS_MODULE) 
+gcry_sha512_module_DEPENDENCIES  = $(TARGET_OBJ2ELF) 
+dist_noinst_DATA += 
+BUILT_SOURCES += $(nodist_gcry_sha512_module_SOURCES)
+CLEANFILES += $(nodist_gcry_sha512_module_SOURCES)
+MOD_FILES += gcry_sha512.mod
+MARKER_FILES += gcry_sha512.marker
+CLEANFILES += gcry_sha512.marker
+
+gcry_sha512.marker: $(gcry_sha512_module_SOURCES) $(nodist_gcry_sha512_module_SOURCES)
+	$(TARGET_CPP) -DGRUB_LST_GENERATOR $(CPPFLAGS_MARKER) $(DEFS) $(DEFAULT_INCLUDES) $(INCLUDES) $(gcry_sha512_module_CPPFLAGS) $(CPPFLAGS) $^ > $@.new || (rm -f $@; exit 1)
+	grep 'MARKER' $@.new | grep -v '^#' > $@; rm -f $@.new
+endif
+
+if COND_x86_64_xen
+platform_PROGRAMS += gcry_sha512.module
+MODULE_FILES += gcry_sha512.module$(EXEEXT)
+gcry_sha512_module_SOURCES  = lib/libgcrypt-grub/cipher/hash-common.c lib/libgcrypt-grub/cipher/sha512.c  ## platform sources
+nodist_gcry_sha512_module_SOURCES  =  ## platform nodist sources
+gcry_sha512_module_LDADD  = 
+gcry_sha512_module_CFLAGS  = $(AM_CFLAGS) $(CFLAGS_MODULE) $(CFLAGS_GCRY) -Wno-cast-align 
+gcry_sha512_module_LDFLAGS  = $(AM_LDFLAGS) $(LDFLAGS_MODULE) 
+gcry_sha512_module_CPPFLAGS  = $(AM_CPPFLAGS) $(CPPFLAGS_MODULE) $(CPPFLAGS_GCRY) -DUSE_SHA512 $(CPPFLAGS_GCRY_ASM) 
+gcry_sha512_module_CCASFLAGS  = $(AM_CCASFLAGS) $(CCASFLAGS_MODULE) 
+gcry_sha512_module_DEPENDENCIES  = $(TARGET_OBJ2ELF) 
+dist_noinst_DATA += 
+BUILT_SOURCES += $(nodist_gcry_sha512_module_SOURCES)
+CLEANFILES += $(nodist_gcry_sha512_module_SOURCES)
+MOD_FILES += gcry_sha512.mod
+MARKER_FILES += gcry_sha512.marker
+CLEANFILES += gcry_sha512.marker
+
+gcry_sha512.marker: $(gcry_sha512_module_SOURCES) $(nodist_gcry_sha512_module_SOURCES)
+	$(TARGET_CPP) -DGRUB_LST_GENERATOR $(CPPFLAGS_MARKER) $(DEFS) $(DEFAULT_INCLUDES) $(INCLUDES) $(gcry_sha512_module_CPPFLAGS) $(CPPFLAGS) $^ > $@.new || (rm -f $@; exit 1)
+	grep 'MARKER' $@.new | grep -v '^#' > $@; rm -f $@.new
+endif
+
+if COND_i386_xen_pvh
+platform_PROGRAMS += gcry_sha512.module
+MODULE_FILES += gcry_sha512.module$(EXEEXT)
+gcry_sha512_module_SOURCES  = lib/libgcrypt-grub/cipher/hash-common.c lib/libgcrypt-grub/cipher/sha512.c  ## platform sources
+nodist_gcry_sha512_module_SOURCES  =  ## platform nodist sources
+gcry_sha512_module_LDADD  = 
+gcry_sha512_module_CFLAGS  = $(AM_CFLAGS) $(CFLAGS_MODULE) $(CFLAGS_GCRY) -Wno-cast-align 
+gcry_sha512_module_LDFLAGS  = $(AM_LDFLAGS) $(LDFLAGS_MODULE) 
+gcry_sha512_module_CPPFLAGS  = $(AM_CPPFLAGS) $(CPPFLAGS_MODULE) $(CPPFLAGS_GCRY) -DUSE_SHA512 $(CPPFLAGS_GCRY_ASM) 
+gcry_sha512_module_CCASFLAGS  = $(AM_CCASFLAGS) $(CCASFLAGS_MODULE) 
+gcry_sha512_module_DEPENDENCIES  = $(TARGET_OBJ2ELF) 
+dist_noinst_DATA += 
+BUILT_SOURCES += $(nodist_gcry_sha512_module_SOURCES)
+CLEANFILES += $(nodist_gcry_sha512_module_SOURCES)
+MOD_FILES += gcry_sha512.mod
+MARKER_FILES += gcry_sha512.marker
+CLEANFILES += gcry_sha512.marker
+
+gcry_sha512.marker: $(gcry_sha512_module_SOURCES) $(nodist_gcry_sha512_module_SOURCES)
+	$(TARGET_CPP) -DGRUB_LST_GENERATOR $(CPPFLAGS_MARKER) $(DEFS) $(DEFAULT_INCLUDES) $(INCLUDES) $(gcry_sha512_module_CPPFLAGS) $(CPPFLAGS) $^ > $@.new || (rm -f $@; exit 1)
+	grep 'MARKER' $@.new | grep -v '^#' > $@; rm -f $@.new
+endif
+
+if COND_mips_loongson
+platform_PROGRAMS += gcry_sha512.module
+MODULE_FILES += gcry_sha512.module$(EXEEXT)
+gcry_sha512_module_SOURCES  = lib/libgcrypt-grub/cipher/hash-common.c lib/libgcrypt-grub/cipher/sha512.c  ## platform sources
+nodist_gcry_sha512_module_SOURCES  =  ## platform nodist sources
+gcry_sha512_module_LDADD  = 
+gcry_sha512_module_CFLAGS  = $(AM_CFLAGS) $(CFLAGS_MODULE) $(CFLAGS_GCRY) -Wno-cast-align 
+gcry_sha512_module_LDFLAGS  = $(AM_LDFLAGS) $(LDFLAGS_MODULE) 
+gcry_sha512_module_CPPFLAGS  = $(AM_CPPFLAGS) $(CPPFLAGS_MODULE) $(CPPFLAGS_GCRY) -DUSE_SHA512 $(CPPFLAGS_GCRY_ASM) 
+gcry_sha512_module_CCASFLAGS  = $(AM_CCASFLAGS) $(CCASFLAGS_MODULE) 
+gcry_sha512_module_DEPENDENCIES  = $(TARGET_OBJ2ELF) 
+dist_noinst_DATA += 
+BUILT_SOURCES += $(nodist_gcry_sha512_module_SOURCES)
+CLEANFILES += $(nodist_gcry_sha512_module_SOURCES)
+MOD_FILES += gcry_sha512.mod
+MARKER_FILES += gcry_sha512.marker
+CLEANFILES += gcry_sha512.marker
+
+gcry_sha512.marker: $(gcry_sha512_module_SOURCES) $(nodist_gcry_sha512_module_SOURCES)
+	$(TARGET_CPP) -DGRUB_LST_GENERATOR $(CPPFLAGS_MARKER) $(DEFS) $(DEFAULT_INCLUDES) $(INCLUDES) $(gcry_sha512_module_CPPFLAGS) $(CPPFLAGS) $^ > $@.new || (rm -f $@; exit 1)
+	grep 'MARKER' $@.new | grep -v '^#' > $@; rm -f $@.new
+endif
+
+if COND_sparc64_ieee1275
+platform_PROGRAMS += gcry_sha512.module
+MODULE_FILES += gcry_sha512.module$(EXEEXT)
+gcry_sha512_module_SOURCES  = lib/libgcrypt-grub/cipher/hash-common.c lib/libgcrypt-grub/cipher/sha512.c  ## platform sources
+nodist_gcry_sha512_module_SOURCES  =  ## platform nodist sources
+gcry_sha512_module_LDADD  = 
+gcry_sha512_module_CFLAGS  = $(AM_CFLAGS) $(CFLAGS_MODULE) $(CFLAGS_GCRY) -Wno-cast-align 
+gcry_sha512_module_LDFLAGS  = $(AM_LDFLAGS) $(LDFLAGS_MODULE) 
+gcry_sha512_module_CPPFLAGS  = $(AM_CPPFLAGS) $(CPPFLAGS_MODULE) $(CPPFLAGS_GCRY) -DUSE_SHA512 $(CPPFLAGS_GCRY_ASM) 
+gcry_sha512_module_CCASFLAGS  = $(AM_CCASFLAGS) $(CCASFLAGS_MODULE) 
+gcry_sha512_module_DEPENDENCIES  = $(TARGET_OBJ2ELF) 
+dist_noinst_DATA += 
+BUILT_SOURCES += $(nodist_gcry_sha512_module_SOURCES)
+CLEANFILES += $(nodist_gcry_sha512_module_SOURCES)
+MOD_FILES += gcry_sha512.mod
+MARKER_FILES += gcry_sha512.marker
+CLEANFILES += gcry_sha512.marker
+
+gcry_sha512.marker: $(gcry_sha512_module_SOURCES) $(nodist_gcry_sha512_module_SOURCES)
+	$(TARGET_CPP) -DGRUB_LST_GENERATOR $(CPPFLAGS_MARKER) $(DEFS) $(DEFAULT_INCLUDES) $(INCLUDES) $(gcry_sha512_module_CPPFLAGS) $(CPPFLAGS) $^ > $@.new || (rm -f $@; exit 1)
+	grep 'MARKER' $@.new | grep -v '^#' > $@; rm -f $@.new
+endif
+
+if COND_powerpc_ieee1275
+platform_PROGRAMS += gcry_sha512.module
+MODULE_FILES += gcry_sha512.module$(EXEEXT)
+gcry_sha512_module_SOURCES  = lib/libgcrypt-grub/cipher/hash-common.c lib/libgcrypt-grub/cipher/sha512.c  ## platform sources
+nodist_gcry_sha512_module_SOURCES  =  ## platform nodist sources
+gcry_sha512_module_LDADD  = 
+gcry_sha512_module_CFLAGS  = $(AM_CFLAGS) $(CFLAGS_MODULE) $(CFLAGS_GCRY) -Wno-cast-align 
+gcry_sha512_module_LDFLAGS  = $(AM_LDFLAGS) $(LDFLAGS_MODULE) 
+gcry_sha512_module_CPPFLAGS  = $(AM_CPPFLAGS) $(CPPFLAGS_MODULE) $(CPPFLAGS_GCRY) -DUSE_SHA512 $(CPPFLAGS_GCRY_ASM) 
+gcry_sha512_module_CCASFLAGS  = $(AM_CCASFLAGS) $(CCASFLAGS_MODULE) 
+gcry_sha512_module_DEPENDENCIES  = $(TARGET_OBJ2ELF) 
+dist_noinst_DATA += 
+BUILT_SOURCES += $(nodist_gcry_sha512_module_SOURCES)
+CLEANFILES += $(nodist_gcry_sha512_module_SOURCES)
+MOD_FILES += gcry_sha512.mod
+MARKER_FILES += gcry_sha512.marker
+CLEANFILES += gcry_sha512.marker
+
+gcry_sha512.marker: $(gcry_sha512_module_SOURCES) $(nodist_gcry_sha512_module_SOURCES)
+	$(TARGET_CPP) -DGRUB_LST_GENERATOR $(CPPFLAGS_MARKER) $(DEFS) $(DEFAULT_INCLUDES) $(INCLUDES) $(gcry_sha512_module_CPPFLAGS) $(CPPFLAGS) $^ > $@.new || (rm -f $@; exit 1)
+	grep 'MARKER' $@.new | grep -v '^#' > $@; rm -f $@.new
+endif
+
+if COND_mips_arc
+platform_PROGRAMS += gcry_sha512.module
+MODULE_FILES += gcry_sha512.module$(EXEEXT)
+gcry_sha512_module_SOURCES  = lib/libgcrypt-grub/cipher/hash-common.c lib/libgcrypt-grub/cipher/sha512.c  ## platform sources
+nodist_gcry_sha512_module_SOURCES  =  ## platform nodist sources
+gcry_sha512_module_LDADD  = 
+gcry_sha512_module_CFLAGS  = $(AM_CFLAGS) $(CFLAGS_MODULE) $(CFLAGS_GCRY) -Wno-cast-align 
+gcry_sha512_module_LDFLAGS  = $(AM_LDFLAGS) $(LDFLAGS_MODULE) 
+gcry_sha512_module_CPPFLAGS  = $(AM_CPPFLAGS) $(CPPFLAGS_MODULE) $(CPPFLAGS_GCRY) -DUSE_SHA512 $(CPPFLAGS_GCRY_ASM) 
+gcry_sha512_module_CCASFLAGS  = $(AM_CCASFLAGS) $(CCASFLAGS_MODULE) 
+gcry_sha512_module_DEPENDENCIES  = $(TARGET_OBJ2ELF) 
+dist_noinst_DATA += 
+BUILT_SOURCES += $(nodist_gcry_sha512_module_SOURCES)
+CLEANFILES += $(nodist_gcry_sha512_module_SOURCES)
+MOD_FILES += gcry_sha512.mod
+MARKER_FILES += gcry_sha512.marker
+CLEANFILES += gcry_sha512.marker
+
+gcry_sha512.marker: $(gcry_sha512_module_SOURCES) $(nodist_gcry_sha512_module_SOURCES)
+	$(TARGET_CPP) -DGRUB_LST_GENERATOR $(CPPFLAGS_MARKER) $(DEFS) $(DEFAULT_INCLUDES) $(INCLUDES) $(gcry_sha512_module_CPPFLAGS) $(CPPFLAGS) $^ > $@.new || (rm -f $@; exit 1)
+	grep 'MARKER' $@.new | grep -v '^#' > $@; rm -f $@.new
+endif
+
+if COND_ia64_efi
+platform_PROGRAMS += gcry_sha512.module
+MODULE_FILES += gcry_sha512.module$(EXEEXT)
+gcry_sha512_module_SOURCES  = lib/libgcrypt-grub/cipher/hash-common.c lib/libgcrypt-grub/cipher/sha512.c  ## platform sources
+nodist_gcry_sha512_module_SOURCES  =  ## platform nodist sources
+gcry_sha512_module_LDADD  = 
+gcry_sha512_module_CFLAGS  = $(AM_CFLAGS) $(CFLAGS_MODULE) $(CFLAGS_GCRY) -Wno-cast-align 
+gcry_sha512_module_LDFLAGS  = $(AM_LDFLAGS) $(LDFLAGS_MODULE) 
+gcry_sha512_module_CPPFLAGS  = $(AM_CPPFLAGS) $(CPPFLAGS_MODULE) $(CPPFLAGS_GCRY) -DUSE_SHA512 $(CPPFLAGS_GCRY_ASM) 
+gcry_sha512_module_CCASFLAGS  = $(AM_CCASFLAGS) $(CCASFLAGS_MODULE) 
+gcry_sha512_module_DEPENDENCIES  = $(TARGET_OBJ2ELF) 
+dist_noinst_DATA += 
+BUILT_SOURCES += $(nodist_gcry_sha512_module_SOURCES)
+CLEANFILES += $(nodist_gcry_sha512_module_SOURCES)
+MOD_FILES += gcry_sha512.mod
+MARKER_FILES += gcry_sha512.marker
+CLEANFILES += gcry_sha512.marker
+
+gcry_sha512.marker: $(gcry_sha512_module_SOURCES) $(nodist_gcry_sha512_module_SOURCES)
+	$(TARGET_CPP) -DGRUB_LST_GENERATOR $(CPPFLAGS_MARKER) $(DEFS) $(DEFAULT_INCLUDES) $(INCLUDES) $(gcry_sha512_module_CPPFLAGS) $(CPPFLAGS) $^ > $@.new || (rm -f $@; exit 1)
+	grep 'MARKER' $@.new | grep -v '^#' > $@; rm -f $@.new
+endif
+
+if COND_mips_qemu_mips
+platform_PROGRAMS += gcry_sha512.module
+MODULE_FILES += gcry_sha512.module$(EXEEXT)
+gcry_sha512_module_SOURCES  = lib/libgcrypt-grub/cipher/hash-common.c lib/libgcrypt-grub/cipher/sha512.c  ## platform sources
+nodist_gcry_sha512_module_SOURCES  =  ## platform nodist sources
+gcry_sha512_module_LDADD  = 
+gcry_sha512_module_CFLAGS  = $(AM_CFLAGS) $(CFLAGS_MODULE) $(CFLAGS_GCRY) -Wno-cast-align 
+gcry_sha512_module_LDFLAGS  = $(AM_LDFLAGS) $(LDFLAGS_MODULE) 
+gcry_sha512_module_CPPFLAGS  = $(AM_CPPFLAGS) $(CPPFLAGS_MODULE) $(CPPFLAGS_GCRY) -DUSE_SHA512 $(CPPFLAGS_GCRY_ASM) 
+gcry_sha512_module_CCASFLAGS  = $(AM_CCASFLAGS) $(CCASFLAGS_MODULE) 
+gcry_sha512_module_DEPENDENCIES  = $(TARGET_OBJ2ELF) 
+dist_noinst_DATA += 
+BUILT_SOURCES += $(nodist_gcry_sha512_module_SOURCES)
+CLEANFILES += $(nodist_gcry_sha512_module_SOURCES)
+MOD_FILES += gcry_sha512.mod
+MARKER_FILES += gcry_sha512.marker
+CLEANFILES += gcry_sha512.marker
+
+gcry_sha512.marker: $(gcry_sha512_module_SOURCES) $(nodist_gcry_sha512_module_SOURCES)
+	$(TARGET_CPP) -DGRUB_LST_GENERATOR $(CPPFLAGS_MARKER) $(DEFS) $(DEFAULT_INCLUDES) $(INCLUDES) $(gcry_sha512_module_CPPFLAGS) $(CPPFLAGS) $^ > $@.new || (rm -f $@; exit 1)
+	grep 'MARKER' $@.new | grep -v '^#' > $@; rm -f $@.new
+endif
+
+if COND_arm_uboot
+platform_PROGRAMS += gcry_sha512.module
+MODULE_FILES += gcry_sha512.module$(EXEEXT)
+gcry_sha512_module_SOURCES  = lib/libgcrypt-grub/cipher/hash-common.c lib/libgcrypt-grub/cipher/sha512.c  ## platform sources
+nodist_gcry_sha512_module_SOURCES  =  ## platform nodist sources
+gcry_sha512_module_LDADD  = 
+gcry_sha512_module_CFLAGS  = $(AM_CFLAGS) $(CFLAGS_MODULE) $(CFLAGS_GCRY) -Wno-cast-align 
+gcry_sha512_module_LDFLAGS  = $(AM_LDFLAGS) $(LDFLAGS_MODULE) 
+gcry_sha512_module_CPPFLAGS  = $(AM_CPPFLAGS) $(CPPFLAGS_MODULE) $(CPPFLAGS_GCRY) -DUSE_SHA512 $(CPPFLAGS_GCRY_ASM) 
+gcry_sha512_module_CCASFLAGS  = $(AM_CCASFLAGS) $(CCASFLAGS_MODULE) 
+gcry_sha512_module_DEPENDENCIES  = $(TARGET_OBJ2ELF) 
+dist_noinst_DATA += 
+BUILT_SOURCES += $(nodist_gcry_sha512_module_SOURCES)
+CLEANFILES += $(nodist_gcry_sha512_module_SOURCES)
+MOD_FILES += gcry_sha512.mod
+MARKER_FILES += gcry_sha512.marker
+CLEANFILES += gcry_sha512.marker
+
+gcry_sha512.marker: $(gcry_sha512_module_SOURCES) $(nodist_gcry_sha512_module_SOURCES)
+	$(TARGET_CPP) -DGRUB_LST_GENERATOR $(CPPFLAGS_MARKER) $(DEFS) $(DEFAULT_INCLUDES) $(INCLUDES) $(gcry_sha512_module_CPPFLAGS) $(CPPFLAGS) $^ > $@.new || (rm -f $@; exit 1)
+	grep 'MARKER' $@.new | grep -v '^#' > $@; rm -f $@.new
+endif
+
+if COND_arm_efi
+platform_PROGRAMS += gcry_sha512.module
+MODULE_FILES += gcry_sha512.module$(EXEEXT)
+gcry_sha512_module_SOURCES  = lib/libgcrypt-grub/cipher/hash-common.c lib/libgcrypt-grub/cipher/sha512.c  ## platform sources
+nodist_gcry_sha512_module_SOURCES  =  ## platform nodist sources
+gcry_sha512_module_LDADD  = 
+gcry_sha512_module_CFLAGS  = $(AM_CFLAGS) $(CFLAGS_MODULE) $(CFLAGS_GCRY) -Wno-cast-align 
+gcry_sha512_module_LDFLAGS  = $(AM_LDFLAGS) $(LDFLAGS_MODULE) 
+gcry_sha512_module_CPPFLAGS  = $(AM_CPPFLAGS) $(CPPFLAGS_MODULE) $(CPPFLAGS_GCRY) -DUSE_SHA512 $(CPPFLAGS_GCRY_ASM) 
+gcry_sha512_module_CCASFLAGS  = $(AM_CCASFLAGS) $(CCASFLAGS_MODULE) 
+gcry_sha512_module_DEPENDENCIES  = $(TARGET_OBJ2ELF) 
+dist_noinst_DATA += 
+BUILT_SOURCES += $(nodist_gcry_sha512_module_SOURCES)
+CLEANFILES += $(nodist_gcry_sha512_module_SOURCES)
+MOD_FILES += gcry_sha512.mod
+MARKER_FILES += gcry_sha512.marker
+CLEANFILES += gcry_sha512.marker
+
+gcry_sha512.marker: $(gcry_sha512_module_SOURCES) $(nodist_gcry_sha512_module_SOURCES)
+	$(TARGET_CPP) -DGRUB_LST_GENERATOR $(CPPFLAGS_MARKER) $(DEFS) $(DEFAULT_INCLUDES) $(INCLUDES) $(gcry_sha512_module_CPPFLAGS) $(CPPFLAGS) $^ > $@.new || (rm -f $@; exit 1)
+	grep 'MARKER' $@.new | grep -v '^#' > $@; rm -f $@.new
+endif
+
+if COND_arm64_efi
+platform_PROGRAMS += gcry_sha512.module
+MODULE_FILES += gcry_sha512.module$(EXEEXT)
+gcry_sha512_module_SOURCES  = lib/libgcrypt-grub/cipher/hash-common.c lib/libgcrypt-grub/cipher/sha512.c  ## platform sources
+nodist_gcry_sha512_module_SOURCES  =  ## platform nodist sources
+gcry_sha512_module_LDADD  = 
+gcry_sha512_module_CFLAGS  = $(AM_CFLAGS) $(CFLAGS_MODULE) $(CFLAGS_GCRY) -Wno-cast-align 
+gcry_sha512_module_LDFLAGS  = $(AM_LDFLAGS) $(LDFLAGS_MODULE) 
+gcry_sha512_module_CPPFLAGS  = $(AM_CPPFLAGS) $(CPPFLAGS_MODULE) $(CPPFLAGS_GCRY) -DUSE_SHA512 $(CPPFLAGS_GCRY_ASM) 
+gcry_sha512_module_CCASFLAGS  = $(AM_CCASFLAGS) $(CCASFLAGS_MODULE) 
+gcry_sha512_module_DEPENDENCIES  = $(TARGET_OBJ2ELF) 
+dist_noinst_DATA += 
+BUILT_SOURCES += $(nodist_gcry_sha512_module_SOURCES)
+CLEANFILES += $(nodist_gcry_sha512_module_SOURCES)
+MOD_FILES += gcry_sha512.mod
+MARKER_FILES += gcry_sha512.marker
+CLEANFILES += gcry_sha512.marker
+
+gcry_sha512.marker: $(gcry_sha512_module_SOURCES) $(nodist_gcry_sha512_module_SOURCES)
+	$(TARGET_CPP) -DGRUB_LST_GENERATOR $(CPPFLAGS_MARKER) $(DEFS) $(DEFAULT_INCLUDES) $(INCLUDES) $(gcry_sha512_module_CPPFLAGS) $(CPPFLAGS) $^ > $@.new || (rm -f $@; exit 1)
+	grep 'MARKER' $@.new | grep -v '^#' > $@; rm -f $@.new
+endif
+
+if COND_arm_coreboot
+platform_PROGRAMS += gcry_sha512.module
+MODULE_FILES += gcry_sha512.module$(EXEEXT)
+gcry_sha512_module_SOURCES  = lib/libgcrypt-grub/cipher/hash-common.c lib/libgcrypt-grub/cipher/sha512.c  ## platform sources
+nodist_gcry_sha512_module_SOURCES  =  ## platform nodist sources
+gcry_sha512_module_LDADD  = 
+gcry_sha512_module_CFLAGS  = $(AM_CFLAGS) $(CFLAGS_MODULE) $(CFLAGS_GCRY) -Wno-cast-align 
+gcry_sha512_module_LDFLAGS  = $(AM_LDFLAGS) $(LDFLAGS_MODULE) 
+gcry_sha512_module_CPPFLAGS  = $(AM_CPPFLAGS) $(CPPFLAGS_MODULE) $(CPPFLAGS_GCRY) -DUSE_SHA512 $(CPPFLAGS_GCRY_ASM) 
+gcry_sha512_module_CCASFLAGS  = $(AM_CCASFLAGS) $(CCASFLAGS_MODULE) 
+gcry_sha512_module_DEPENDENCIES  = $(TARGET_OBJ2ELF) 
+dist_noinst_DATA += 
+BUILT_SOURCES += $(nodist_gcry_sha512_module_SOURCES)
+CLEANFILES += $(nodist_gcry_sha512_module_SOURCES)
+MOD_FILES += gcry_sha512.mod
+MARKER_FILES += gcry_sha512.marker
+CLEANFILES += gcry_sha512.marker
+
+gcry_sha512.marker: $(gcry_sha512_module_SOURCES) $(nodist_gcry_sha512_module_SOURCES)
+	$(TARGET_CPP) -DGRUB_LST_GENERATOR $(CPPFLAGS_MARKER) $(DEFS) $(DEFAULT_INCLUDES) $(INCLUDES) $(gcry_sha512_module_CPPFLAGS) $(CPPFLAGS) $^ > $@.new || (rm -f $@; exit 1)
+	grep 'MARKER' $@.new | grep -v '^#' > $@; rm -f $@.new
+endif
+
+if COND_loongarch64_efi
+platform_PROGRAMS += gcry_sha512.module
+MODULE_FILES += gcry_sha512.module$(EXEEXT)
+gcry_sha512_module_SOURCES  = lib/libgcrypt-grub/cipher/hash-common.c lib/libgcrypt-grub/cipher/sha512.c  ## platform sources
+nodist_gcry_sha512_module_SOURCES  =  ## platform nodist sources
+gcry_sha512_module_LDADD  = 
+gcry_sha512_module_CFLAGS  = $(AM_CFLAGS) $(CFLAGS_MODULE) $(CFLAGS_GCRY) -Wno-cast-align 
+gcry_sha512_module_LDFLAGS  = $(AM_LDFLAGS) $(LDFLAGS_MODULE) 
+gcry_sha512_module_CPPFLAGS  = $(AM_CPPFLAGS) $(CPPFLAGS_MODULE) $(CPPFLAGS_GCRY) -DUSE_SHA512 $(CPPFLAGS_GCRY_ASM) 
+gcry_sha512_module_CCASFLAGS  = $(AM_CCASFLAGS) $(CCASFLAGS_MODULE) 
+gcry_sha512_module_DEPENDENCIES  = $(TARGET_OBJ2ELF) 
+dist_noinst_DATA += 
+BUILT_SOURCES += $(nodist_gcry_sha512_module_SOURCES)
+CLEANFILES += $(nodist_gcry_sha512_module_SOURCES)
+MOD_FILES += gcry_sha512.mod
+MARKER_FILES += gcry_sha512.marker
+CLEANFILES += gcry_sha512.marker
+
+gcry_sha512.marker: $(gcry_sha512_module_SOURCES) $(nodist_gcry_sha512_module_SOURCES)
+	$(TARGET_CPP) -DGRUB_LST_GENERATOR $(CPPFLAGS_MARKER) $(DEFS) $(DEFAULT_INCLUDES) $(INCLUDES) $(gcry_sha512_module_CPPFLAGS) $(CPPFLAGS) $^ > $@.new || (rm -f $@; exit 1)
+	grep 'MARKER' $@.new | grep -v '^#' > $@; rm -f $@.new
+endif
+
+if COND_riscv32_efi
+platform_PROGRAMS += gcry_sha512.module
+MODULE_FILES += gcry_sha512.module$(EXEEXT)
+gcry_sha512_module_SOURCES  = lib/libgcrypt-grub/cipher/hash-common.c lib/libgcrypt-grub/cipher/sha512.c  ## platform sources
+nodist_gcry_sha512_module_SOURCES  =  ## platform nodist sources
+gcry_sha512_module_LDADD  = 
+gcry_sha512_module_CFLAGS  = $(AM_CFLAGS) $(CFLAGS_MODULE) $(CFLAGS_GCRY) -Wno-cast-align 
+gcry_sha512_module_LDFLAGS  = $(AM_LDFLAGS) $(LDFLAGS_MODULE) 
+gcry_sha512_module_CPPFLAGS  = $(AM_CPPFLAGS) $(CPPFLAGS_MODULE) $(CPPFLAGS_GCRY) -DUSE_SHA512 $(CPPFLAGS_GCRY_ASM) 
+gcry_sha512_module_CCASFLAGS  = $(AM_CCASFLAGS) $(CCASFLAGS_MODULE) 
+gcry_sha512_module_DEPENDENCIES  = $(TARGET_OBJ2ELF) 
+dist_noinst_DATA += 
+BUILT_SOURCES += $(nodist_gcry_sha512_module_SOURCES)
+CLEANFILES += $(nodist_gcry_sha512_module_SOURCES)
+MOD_FILES += gcry_sha512.mod
+MARKER_FILES += gcry_sha512.marker
+CLEANFILES += gcry_sha512.marker
+
+gcry_sha512.marker: $(gcry_sha512_module_SOURCES) $(nodist_gcry_sha512_module_SOURCES)
+	$(TARGET_CPP) -DGRUB_LST_GENERATOR $(CPPFLAGS_MARKER) $(DEFS) $(DEFAULT_INCLUDES) $(INCLUDES) $(gcry_sha512_module_CPPFLAGS) $(CPPFLAGS) $^ > $@.new || (rm -f $@; exit 1)
+	grep 'MARKER' $@.new | grep -v '^#' > $@; rm -f $@.new
+endif
+
+if COND_riscv64_efi
+platform_PROGRAMS += gcry_sha512.module
+MODULE_FILES += gcry_sha512.module$(EXEEXT)
+gcry_sha512_module_SOURCES  = lib/libgcrypt-grub/cipher/hash-common.c lib/libgcrypt-grub/cipher/sha512.c  ## platform sources
+nodist_gcry_sha512_module_SOURCES  =  ## platform nodist sources
+gcry_sha512_module_LDADD  = 
+gcry_sha512_module_CFLAGS  = $(AM_CFLAGS) $(CFLAGS_MODULE) $(CFLAGS_GCRY) -Wno-cast-align 
+gcry_sha512_module_LDFLAGS  = $(AM_LDFLAGS) $(LDFLAGS_MODULE) 
+gcry_sha512_module_CPPFLAGS  = $(AM_CPPFLAGS) $(CPPFLAGS_MODULE) $(CPPFLAGS_GCRY) -DUSE_SHA512 $(CPPFLAGS_GCRY_ASM) 
+gcry_sha512_module_CCASFLAGS  = $(AM_CCASFLAGS) $(CCASFLAGS_MODULE) 
+gcry_sha512_module_DEPENDENCIES  = $(TARGET_OBJ2ELF) 
+dist_noinst_DATA += 
+BUILT_SOURCES += $(nodist_gcry_sha512_module_SOURCES)
+CLEANFILES += $(nodist_gcry_sha512_module_SOURCES)
+MOD_FILES += gcry_sha512.mod
+MARKER_FILES += gcry_sha512.marker
+CLEANFILES += gcry_sha512.marker
+
+gcry_sha512.marker: $(gcry_sha512_module_SOURCES) $(nodist_gcry_sha512_module_SOURCES)
+	$(TARGET_CPP) -DGRUB_LST_GENERATOR $(CPPFLAGS_MARKER) $(DEFS) $(DEFAULT_INCLUDES) $(INCLUDES) $(gcry_sha512_module_CPPFLAGS) $(CPPFLAGS) $^ > $@.new || (rm -f $@; exit 1)
+	grep 'MARKER' $@.new | grep -v '^#' > $@; rm -f $@.new
+endif
 platform_PROGRAMS += gcry_sm3.module
 MODULE_FILES += gcry_sm3.module$(EXEEXT)
 gcry_sm3_module_SOURCES  = lib/libgcrypt-grub/cipher/sm3.c  ## platform sources
@@ -24748,9 +26801,561 @@ gcry_whirlpool.marker: $(gcry_whirlpool_module_SOURCES) $(nodist_gcry_whirlpool_
 	grep 'MARKER' $@.new | grep -v '^#' > $@; rm -f $@.new
 
 if COND_emu
+platform_PROGRAMS += gcry_hwfeatures.module
+MODULE_FILES += gcry_hwfeatures.module$(EXEEXT)
+gcry_hwfeatures_module_SOURCES  = lib/libgcrypt-grub/src/hwfeatures.c  ## platform sources
+nodist_gcry_hwfeatures_module_SOURCES  =  ## platform nodist sources
+gcry_hwfeatures_module_LDADD  = 
+gcry_hwfeatures_module_CFLAGS  = $(AM_CFLAGS) $(CFLAGS_MODULE) $(CFLAGS_GCRY) 
+gcry_hwfeatures_module_LDFLAGS  = $(AM_LDFLAGS) $(LDFLAGS_MODULE) 
+gcry_hwfeatures_module_CPPFLAGS  = $(AM_CPPFLAGS) $(CPPFLAGS_MODULE) $(CPPFLAGS_GCRY) $(CPPFLAGS_GCRY_ASM) 
+gcry_hwfeatures_module_CCASFLAGS  = $(AM_CCASFLAGS) $(CCASFLAGS_MODULE) 
+gcry_hwfeatures_module_DEPENDENCIES  = $(TARGET_OBJ2ELF) 
+dist_noinst_DATA += 
+BUILT_SOURCES += $(nodist_gcry_hwfeatures_module_SOURCES)
+CLEANFILES += $(nodist_gcry_hwfeatures_module_SOURCES)
+MOD_FILES += gcry_hwfeatures.mod
+MARKER_FILES += gcry_hwfeatures.marker
+CLEANFILES += gcry_hwfeatures.marker
+
+gcry_hwfeatures.marker: $(gcry_hwfeatures_module_SOURCES) $(nodist_gcry_hwfeatures_module_SOURCES)
+	$(TARGET_CPP) -DGRUB_LST_GENERATOR $(CPPFLAGS_MARKER) $(DEFS) $(DEFAULT_INCLUDES) $(INCLUDES) $(gcry_hwfeatures_module_CPPFLAGS) $(CPPFLAGS) $^ > $@.new || (rm -f $@; exit 1)
+	grep 'MARKER' $@.new | grep -v '^#' > $@; rm -f $@.new
+endif
+
+if COND_i386_pc
+platform_PROGRAMS += gcry_hwfeatures.module
+MODULE_FILES += gcry_hwfeatures.module$(EXEEXT)
+gcry_hwfeatures_module_SOURCES  = lib/libgcrypt-grub/src/hwfeatures.c  ## platform sources
+nodist_gcry_hwfeatures_module_SOURCES  =  ## platform nodist sources
+gcry_hwfeatures_module_LDADD  = 
+gcry_hwfeatures_module_CFLAGS  = $(AM_CFLAGS) $(CFLAGS_MODULE) $(CFLAGS_GCRY) 
+gcry_hwfeatures_module_LDFLAGS  = $(AM_LDFLAGS) $(LDFLAGS_MODULE) 
+gcry_hwfeatures_module_CPPFLAGS  = $(AM_CPPFLAGS) $(CPPFLAGS_MODULE) $(CPPFLAGS_GCRY) $(CPPFLAGS_GCRY_ASM) 
+gcry_hwfeatures_module_CCASFLAGS  = $(AM_CCASFLAGS) $(CCASFLAGS_MODULE) 
+gcry_hwfeatures_module_DEPENDENCIES  = $(TARGET_OBJ2ELF) 
+dist_noinst_DATA += 
+BUILT_SOURCES += $(nodist_gcry_hwfeatures_module_SOURCES)
+CLEANFILES += $(nodist_gcry_hwfeatures_module_SOURCES)
+MOD_FILES += gcry_hwfeatures.mod
+MARKER_FILES += gcry_hwfeatures.marker
+CLEANFILES += gcry_hwfeatures.marker
+
+gcry_hwfeatures.marker: $(gcry_hwfeatures_module_SOURCES) $(nodist_gcry_hwfeatures_module_SOURCES)
+	$(TARGET_CPP) -DGRUB_LST_GENERATOR $(CPPFLAGS_MARKER) $(DEFS) $(DEFAULT_INCLUDES) $(INCLUDES) $(gcry_hwfeatures_module_CPPFLAGS) $(CPPFLAGS) $^ > $@.new || (rm -f $@; exit 1)
+	grep 'MARKER' $@.new | grep -v '^#' > $@; rm -f $@.new
+endif
+
+if COND_i386_efi
+platform_PROGRAMS += gcry_hwfeatures.module
+MODULE_FILES += gcry_hwfeatures.module$(EXEEXT)
+gcry_hwfeatures_module_SOURCES  = lib/libgcrypt-grub/src/hwfeatures.c  ## platform sources
+nodist_gcry_hwfeatures_module_SOURCES  =  ## platform nodist sources
+gcry_hwfeatures_module_LDADD  = 
+gcry_hwfeatures_module_CFLAGS  = $(AM_CFLAGS) $(CFLAGS_MODULE) $(CFLAGS_GCRY) 
+gcry_hwfeatures_module_LDFLAGS  = $(AM_LDFLAGS) $(LDFLAGS_MODULE) 
+gcry_hwfeatures_module_CPPFLAGS  = $(AM_CPPFLAGS) $(CPPFLAGS_MODULE) $(CPPFLAGS_GCRY) $(CPPFLAGS_GCRY_ASM) 
+gcry_hwfeatures_module_CCASFLAGS  = $(AM_CCASFLAGS) $(CCASFLAGS_MODULE) 
+gcry_hwfeatures_module_DEPENDENCIES  = $(TARGET_OBJ2ELF) 
+dist_noinst_DATA += 
+BUILT_SOURCES += $(nodist_gcry_hwfeatures_module_SOURCES)
+CLEANFILES += $(nodist_gcry_hwfeatures_module_SOURCES)
+MOD_FILES += gcry_hwfeatures.mod
+MARKER_FILES += gcry_hwfeatures.marker
+CLEANFILES += gcry_hwfeatures.marker
+
+gcry_hwfeatures.marker: $(gcry_hwfeatures_module_SOURCES) $(nodist_gcry_hwfeatures_module_SOURCES)
+	$(TARGET_CPP) -DGRUB_LST_GENERATOR $(CPPFLAGS_MARKER) $(DEFS) $(DEFAULT_INCLUDES) $(INCLUDES) $(gcry_hwfeatures_module_CPPFLAGS) $(CPPFLAGS) $^ > $@.new || (rm -f $@; exit 1)
+	grep 'MARKER' $@.new | grep -v '^#' > $@; rm -f $@.new
+endif
+
+if COND_i386_qemu
+platform_PROGRAMS += gcry_hwfeatures.module
+MODULE_FILES += gcry_hwfeatures.module$(EXEEXT)
+gcry_hwfeatures_module_SOURCES  = lib/libgcrypt-grub/src/hwfeatures.c  ## platform sources
+nodist_gcry_hwfeatures_module_SOURCES  =  ## platform nodist sources
+gcry_hwfeatures_module_LDADD  = 
+gcry_hwfeatures_module_CFLAGS  = $(AM_CFLAGS) $(CFLAGS_MODULE) $(CFLAGS_GCRY) 
+gcry_hwfeatures_module_LDFLAGS  = $(AM_LDFLAGS) $(LDFLAGS_MODULE) 
+gcry_hwfeatures_module_CPPFLAGS  = $(AM_CPPFLAGS) $(CPPFLAGS_MODULE) $(CPPFLAGS_GCRY) $(CPPFLAGS_GCRY_ASM) 
+gcry_hwfeatures_module_CCASFLAGS  = $(AM_CCASFLAGS) $(CCASFLAGS_MODULE) 
+gcry_hwfeatures_module_DEPENDENCIES  = $(TARGET_OBJ2ELF) 
+dist_noinst_DATA += 
+BUILT_SOURCES += $(nodist_gcry_hwfeatures_module_SOURCES)
+CLEANFILES += $(nodist_gcry_hwfeatures_module_SOURCES)
+MOD_FILES += gcry_hwfeatures.mod
+MARKER_FILES += gcry_hwfeatures.marker
+CLEANFILES += gcry_hwfeatures.marker
+
+gcry_hwfeatures.marker: $(gcry_hwfeatures_module_SOURCES) $(nodist_gcry_hwfeatures_module_SOURCES)
+	$(TARGET_CPP) -DGRUB_LST_GENERATOR $(CPPFLAGS_MARKER) $(DEFS) $(DEFAULT_INCLUDES) $(INCLUDES) $(gcry_hwfeatures_module_CPPFLAGS) $(CPPFLAGS) $^ > $@.new || (rm -f $@; exit 1)
+	grep 'MARKER' $@.new | grep -v '^#' > $@; rm -f $@.new
+endif
+
+if COND_i386_coreboot
+platform_PROGRAMS += gcry_hwfeatures.module
+MODULE_FILES += gcry_hwfeatures.module$(EXEEXT)
+gcry_hwfeatures_module_SOURCES  = lib/libgcrypt-grub/src/hwfeatures.c  ## platform sources
+nodist_gcry_hwfeatures_module_SOURCES  =  ## platform nodist sources
+gcry_hwfeatures_module_LDADD  = 
+gcry_hwfeatures_module_CFLAGS  = $(AM_CFLAGS) $(CFLAGS_MODULE) $(CFLAGS_GCRY) 
+gcry_hwfeatures_module_LDFLAGS  = $(AM_LDFLAGS) $(LDFLAGS_MODULE) 
+gcry_hwfeatures_module_CPPFLAGS  = $(AM_CPPFLAGS) $(CPPFLAGS_MODULE) $(CPPFLAGS_GCRY) $(CPPFLAGS_GCRY_ASM) 
+gcry_hwfeatures_module_CCASFLAGS  = $(AM_CCASFLAGS) $(CCASFLAGS_MODULE) 
+gcry_hwfeatures_module_DEPENDENCIES  = $(TARGET_OBJ2ELF) 
+dist_noinst_DATA += 
+BUILT_SOURCES += $(nodist_gcry_hwfeatures_module_SOURCES)
+CLEANFILES += $(nodist_gcry_hwfeatures_module_SOURCES)
+MOD_FILES += gcry_hwfeatures.mod
+MARKER_FILES += gcry_hwfeatures.marker
+CLEANFILES += gcry_hwfeatures.marker
+
+gcry_hwfeatures.marker: $(gcry_hwfeatures_module_SOURCES) $(nodist_gcry_hwfeatures_module_SOURCES)
+	$(TARGET_CPP) -DGRUB_LST_GENERATOR $(CPPFLAGS_MARKER) $(DEFS) $(DEFAULT_INCLUDES) $(INCLUDES) $(gcry_hwfeatures_module_CPPFLAGS) $(CPPFLAGS) $^ > $@.new || (rm -f $@; exit 1)
+	grep 'MARKER' $@.new | grep -v '^#' > $@; rm -f $@.new
+endif
+
+if COND_i386_multiboot
+platform_PROGRAMS += gcry_hwfeatures.module
+MODULE_FILES += gcry_hwfeatures.module$(EXEEXT)
+gcry_hwfeatures_module_SOURCES  = lib/libgcrypt-grub/src/hwfeatures.c  ## platform sources
+nodist_gcry_hwfeatures_module_SOURCES  =  ## platform nodist sources
+gcry_hwfeatures_module_LDADD  = 
+gcry_hwfeatures_module_CFLAGS  = $(AM_CFLAGS) $(CFLAGS_MODULE) $(CFLAGS_GCRY) 
+gcry_hwfeatures_module_LDFLAGS  = $(AM_LDFLAGS) $(LDFLAGS_MODULE) 
+gcry_hwfeatures_module_CPPFLAGS  = $(AM_CPPFLAGS) $(CPPFLAGS_MODULE) $(CPPFLAGS_GCRY) $(CPPFLAGS_GCRY_ASM) 
+gcry_hwfeatures_module_CCASFLAGS  = $(AM_CCASFLAGS) $(CCASFLAGS_MODULE) 
+gcry_hwfeatures_module_DEPENDENCIES  = $(TARGET_OBJ2ELF) 
+dist_noinst_DATA += 
+BUILT_SOURCES += $(nodist_gcry_hwfeatures_module_SOURCES)
+CLEANFILES += $(nodist_gcry_hwfeatures_module_SOURCES)
+MOD_FILES += gcry_hwfeatures.mod
+MARKER_FILES += gcry_hwfeatures.marker
+CLEANFILES += gcry_hwfeatures.marker
+
+gcry_hwfeatures.marker: $(gcry_hwfeatures_module_SOURCES) $(nodist_gcry_hwfeatures_module_SOURCES)
+	$(TARGET_CPP) -DGRUB_LST_GENERATOR $(CPPFLAGS_MARKER) $(DEFS) $(DEFAULT_INCLUDES) $(INCLUDES) $(gcry_hwfeatures_module_CPPFLAGS) $(CPPFLAGS) $^ > $@.new || (rm -f $@; exit 1)
+	grep 'MARKER' $@.new | grep -v '^#' > $@; rm -f $@.new
+endif
+
+if COND_i386_ieee1275
+platform_PROGRAMS += gcry_hwfeatures.module
+MODULE_FILES += gcry_hwfeatures.module$(EXEEXT)
+gcry_hwfeatures_module_SOURCES  = lib/libgcrypt-grub/src/hwfeatures.c  ## platform sources
+nodist_gcry_hwfeatures_module_SOURCES  =  ## platform nodist sources
+gcry_hwfeatures_module_LDADD  = 
+gcry_hwfeatures_module_CFLAGS  = $(AM_CFLAGS) $(CFLAGS_MODULE) $(CFLAGS_GCRY) 
+gcry_hwfeatures_module_LDFLAGS  = $(AM_LDFLAGS) $(LDFLAGS_MODULE) 
+gcry_hwfeatures_module_CPPFLAGS  = $(AM_CPPFLAGS) $(CPPFLAGS_MODULE) $(CPPFLAGS_GCRY) $(CPPFLAGS_GCRY_ASM) 
+gcry_hwfeatures_module_CCASFLAGS  = $(AM_CCASFLAGS) $(CCASFLAGS_MODULE) 
+gcry_hwfeatures_module_DEPENDENCIES  = $(TARGET_OBJ2ELF) 
+dist_noinst_DATA += 
+BUILT_SOURCES += $(nodist_gcry_hwfeatures_module_SOURCES)
+CLEANFILES += $(nodist_gcry_hwfeatures_module_SOURCES)
+MOD_FILES += gcry_hwfeatures.mod
+MARKER_FILES += gcry_hwfeatures.marker
+CLEANFILES += gcry_hwfeatures.marker
+
+gcry_hwfeatures.marker: $(gcry_hwfeatures_module_SOURCES) $(nodist_gcry_hwfeatures_module_SOURCES)
+	$(TARGET_CPP) -DGRUB_LST_GENERATOR $(CPPFLAGS_MARKER) $(DEFS) $(DEFAULT_INCLUDES) $(INCLUDES) $(gcry_hwfeatures_module_CPPFLAGS) $(CPPFLAGS) $^ > $@.new || (rm -f $@; exit 1)
+	grep 'MARKER' $@.new | grep -v '^#' > $@; rm -f $@.new
+endif
+
+if COND_x86_64_efi
+platform_PROGRAMS += gcry_hwfeatures.module
+MODULE_FILES += gcry_hwfeatures.module$(EXEEXT)
+gcry_hwfeatures_module_SOURCES  = lib/libgcrypt-grub/src/hwf-x86.c lib/libgcrypt-grub/src/hwfeatures.c  ## platform sources
+nodist_gcry_hwfeatures_module_SOURCES  =  ## platform nodist sources
+gcry_hwfeatures_module_LDADD  = 
+gcry_hwfeatures_module_CFLAGS  = $(AM_CFLAGS) $(CFLAGS_MODULE) $(CFLAGS_GCRY) 
+gcry_hwfeatures_module_LDFLAGS  = $(AM_LDFLAGS) $(LDFLAGS_MODULE) 
+gcry_hwfeatures_module_CPPFLAGS  = $(AM_CPPFLAGS) $(CPPFLAGS_MODULE) $(CPPFLAGS_GCRY) $(CPPFLAGS_GCRY_ASM) 
+gcry_hwfeatures_module_CCASFLAGS  = $(AM_CCASFLAGS) $(CCASFLAGS_MODULE) 
+gcry_hwfeatures_module_DEPENDENCIES  = $(TARGET_OBJ2ELF) 
+dist_noinst_DATA += 
+BUILT_SOURCES += $(nodist_gcry_hwfeatures_module_SOURCES)
+CLEANFILES += $(nodist_gcry_hwfeatures_module_SOURCES)
+MOD_FILES += gcry_hwfeatures.mod
+MARKER_FILES += gcry_hwfeatures.marker
+CLEANFILES += gcry_hwfeatures.marker
+
+gcry_hwfeatures.marker: $(gcry_hwfeatures_module_SOURCES) $(nodist_gcry_hwfeatures_module_SOURCES)
+	$(TARGET_CPP) -DGRUB_LST_GENERATOR $(CPPFLAGS_MARKER) $(DEFS) $(DEFAULT_INCLUDES) $(INCLUDES) $(gcry_hwfeatures_module_CPPFLAGS) $(CPPFLAGS) $^ > $@.new || (rm -f $@; exit 1)
+	grep 'MARKER' $@.new | grep -v '^#' > $@; rm -f $@.new
+endif
+
+if COND_i386_xen
+platform_PROGRAMS += gcry_hwfeatures.module
+MODULE_FILES += gcry_hwfeatures.module$(EXEEXT)
+gcry_hwfeatures_module_SOURCES  = lib/libgcrypt-grub/src/hwfeatures.c  ## platform sources
+nodist_gcry_hwfeatures_module_SOURCES  =  ## platform nodist sources
+gcry_hwfeatures_module_LDADD  = 
+gcry_hwfeatures_module_CFLAGS  = $(AM_CFLAGS) $(CFLAGS_MODULE) $(CFLAGS_GCRY) 
+gcry_hwfeatures_module_LDFLAGS  = $(AM_LDFLAGS) $(LDFLAGS_MODULE) 
+gcry_hwfeatures_module_CPPFLAGS  = $(AM_CPPFLAGS) $(CPPFLAGS_MODULE) $(CPPFLAGS_GCRY) $(CPPFLAGS_GCRY_ASM) 
+gcry_hwfeatures_module_CCASFLAGS  = $(AM_CCASFLAGS) $(CCASFLAGS_MODULE) 
+gcry_hwfeatures_module_DEPENDENCIES  = $(TARGET_OBJ2ELF) 
+dist_noinst_DATA += 
+BUILT_SOURCES += $(nodist_gcry_hwfeatures_module_SOURCES)
+CLEANFILES += $(nodist_gcry_hwfeatures_module_SOURCES)
+MOD_FILES += gcry_hwfeatures.mod
+MARKER_FILES += gcry_hwfeatures.marker
+CLEANFILES += gcry_hwfeatures.marker
+
+gcry_hwfeatures.marker: $(gcry_hwfeatures_module_SOURCES) $(nodist_gcry_hwfeatures_module_SOURCES)
+	$(TARGET_CPP) -DGRUB_LST_GENERATOR $(CPPFLAGS_MARKER) $(DEFS) $(DEFAULT_INCLUDES) $(INCLUDES) $(gcry_hwfeatures_module_CPPFLAGS) $(CPPFLAGS) $^ > $@.new || (rm -f $@; exit 1)
+	grep 'MARKER' $@.new | grep -v '^#' > $@; rm -f $@.new
+endif
+
+if COND_x86_64_xen
+platform_PROGRAMS += gcry_hwfeatures.module
+MODULE_FILES += gcry_hwfeatures.module$(EXEEXT)
+gcry_hwfeatures_module_SOURCES  = lib/libgcrypt-grub/src/hwfeatures.c  ## platform sources
+nodist_gcry_hwfeatures_module_SOURCES  =  ## platform nodist sources
+gcry_hwfeatures_module_LDADD  = 
+gcry_hwfeatures_module_CFLAGS  = $(AM_CFLAGS) $(CFLAGS_MODULE) $(CFLAGS_GCRY) 
+gcry_hwfeatures_module_LDFLAGS  = $(AM_LDFLAGS) $(LDFLAGS_MODULE) 
+gcry_hwfeatures_module_CPPFLAGS  = $(AM_CPPFLAGS) $(CPPFLAGS_MODULE) $(CPPFLAGS_GCRY) $(CPPFLAGS_GCRY_ASM) 
+gcry_hwfeatures_module_CCASFLAGS  = $(AM_CCASFLAGS) $(CCASFLAGS_MODULE) 
+gcry_hwfeatures_module_DEPENDENCIES  = $(TARGET_OBJ2ELF) 
+dist_noinst_DATA += 
+BUILT_SOURCES += $(nodist_gcry_hwfeatures_module_SOURCES)
+CLEANFILES += $(nodist_gcry_hwfeatures_module_SOURCES)
+MOD_FILES += gcry_hwfeatures.mod
+MARKER_FILES += gcry_hwfeatures.marker
+CLEANFILES += gcry_hwfeatures.marker
+
+gcry_hwfeatures.marker: $(gcry_hwfeatures_module_SOURCES) $(nodist_gcry_hwfeatures_module_SOURCES)
+	$(TARGET_CPP) -DGRUB_LST_GENERATOR $(CPPFLAGS_MARKER) $(DEFS) $(DEFAULT_INCLUDES) $(INCLUDES) $(gcry_hwfeatures_module_CPPFLAGS) $(CPPFLAGS) $^ > $@.new || (rm -f $@; exit 1)
+	grep 'MARKER' $@.new | grep -v '^#' > $@; rm -f $@.new
+endif
+
+if COND_i386_xen_pvh
+platform_PROGRAMS += gcry_hwfeatures.module
+MODULE_FILES += gcry_hwfeatures.module$(EXEEXT)
+gcry_hwfeatures_module_SOURCES  = lib/libgcrypt-grub/src/hwfeatures.c  ## platform sources
+nodist_gcry_hwfeatures_module_SOURCES  =  ## platform nodist sources
+gcry_hwfeatures_module_LDADD  = 
+gcry_hwfeatures_module_CFLAGS  = $(AM_CFLAGS) $(CFLAGS_MODULE) $(CFLAGS_GCRY) 
+gcry_hwfeatures_module_LDFLAGS  = $(AM_LDFLAGS) $(LDFLAGS_MODULE) 
+gcry_hwfeatures_module_CPPFLAGS  = $(AM_CPPFLAGS) $(CPPFLAGS_MODULE) $(CPPFLAGS_GCRY) $(CPPFLAGS_GCRY_ASM) 
+gcry_hwfeatures_module_CCASFLAGS  = $(AM_CCASFLAGS) $(CCASFLAGS_MODULE) 
+gcry_hwfeatures_module_DEPENDENCIES  = $(TARGET_OBJ2ELF) 
+dist_noinst_DATA += 
+BUILT_SOURCES += $(nodist_gcry_hwfeatures_module_SOURCES)
+CLEANFILES += $(nodist_gcry_hwfeatures_module_SOURCES)
+MOD_FILES += gcry_hwfeatures.mod
+MARKER_FILES += gcry_hwfeatures.marker
+CLEANFILES += gcry_hwfeatures.marker
+
+gcry_hwfeatures.marker: $(gcry_hwfeatures_module_SOURCES) $(nodist_gcry_hwfeatures_module_SOURCES)
+	$(TARGET_CPP) -DGRUB_LST_GENERATOR $(CPPFLAGS_MARKER) $(DEFS) $(DEFAULT_INCLUDES) $(INCLUDES) $(gcry_hwfeatures_module_CPPFLAGS) $(CPPFLAGS) $^ > $@.new || (rm -f $@; exit 1)
+	grep 'MARKER' $@.new | grep -v '^#' > $@; rm -f $@.new
+endif
+
+if COND_mips_loongson
+platform_PROGRAMS += gcry_hwfeatures.module
+MODULE_FILES += gcry_hwfeatures.module$(EXEEXT)
+gcry_hwfeatures_module_SOURCES  = lib/libgcrypt-grub/src/hwfeatures.c  ## platform sources
+nodist_gcry_hwfeatures_module_SOURCES  =  ## platform nodist sources
+gcry_hwfeatures_module_LDADD  = 
+gcry_hwfeatures_module_CFLAGS  = $(AM_CFLAGS) $(CFLAGS_MODULE) $(CFLAGS_GCRY) 
+gcry_hwfeatures_module_LDFLAGS  = $(AM_LDFLAGS) $(LDFLAGS_MODULE) 
+gcry_hwfeatures_module_CPPFLAGS  = $(AM_CPPFLAGS) $(CPPFLAGS_MODULE) $(CPPFLAGS_GCRY) $(CPPFLAGS_GCRY_ASM) 
+gcry_hwfeatures_module_CCASFLAGS  = $(AM_CCASFLAGS) $(CCASFLAGS_MODULE) 
+gcry_hwfeatures_module_DEPENDENCIES  = $(TARGET_OBJ2ELF) 
+dist_noinst_DATA += 
+BUILT_SOURCES += $(nodist_gcry_hwfeatures_module_SOURCES)
+CLEANFILES += $(nodist_gcry_hwfeatures_module_SOURCES)
+MOD_FILES += gcry_hwfeatures.mod
+MARKER_FILES += gcry_hwfeatures.marker
+CLEANFILES += gcry_hwfeatures.marker
+
+gcry_hwfeatures.marker: $(gcry_hwfeatures_module_SOURCES) $(nodist_gcry_hwfeatures_module_SOURCES)
+	$(TARGET_CPP) -DGRUB_LST_GENERATOR $(CPPFLAGS_MARKER) $(DEFS) $(DEFAULT_INCLUDES) $(INCLUDES) $(gcry_hwfeatures_module_CPPFLAGS) $(CPPFLAGS) $^ > $@.new || (rm -f $@; exit 1)
+	grep 'MARKER' $@.new | grep -v '^#' > $@; rm -f $@.new
+endif
+
+if COND_sparc64_ieee1275
+platform_PROGRAMS += gcry_hwfeatures.module
+MODULE_FILES += gcry_hwfeatures.module$(EXEEXT)
+gcry_hwfeatures_module_SOURCES  = lib/libgcrypt-grub/src/hwfeatures.c  ## platform sources
+nodist_gcry_hwfeatures_module_SOURCES  =  ## platform nodist sources
+gcry_hwfeatures_module_LDADD  = 
+gcry_hwfeatures_module_CFLAGS  = $(AM_CFLAGS) $(CFLAGS_MODULE) $(CFLAGS_GCRY) 
+gcry_hwfeatures_module_LDFLAGS  = $(AM_LDFLAGS) $(LDFLAGS_MODULE) 
+gcry_hwfeatures_module_CPPFLAGS  = $(AM_CPPFLAGS) $(CPPFLAGS_MODULE) $(CPPFLAGS_GCRY) $(CPPFLAGS_GCRY_ASM) 
+gcry_hwfeatures_module_CCASFLAGS  = $(AM_CCASFLAGS) $(CCASFLAGS_MODULE) 
+gcry_hwfeatures_module_DEPENDENCIES  = $(TARGET_OBJ2ELF) 
+dist_noinst_DATA += 
+BUILT_SOURCES += $(nodist_gcry_hwfeatures_module_SOURCES)
+CLEANFILES += $(nodist_gcry_hwfeatures_module_SOURCES)
+MOD_FILES += gcry_hwfeatures.mod
+MARKER_FILES += gcry_hwfeatures.marker
+CLEANFILES += gcry_hwfeatures.marker
+
+gcry_hwfeatures.marker: $(gcry_hwfeatures_module_SOURCES) $(nodist_gcry_hwfeatures_module_SOURCES)
+	$(TARGET_CPP) -DGRUB_LST_GENERATOR $(CPPFLAGS_MARKER) $(DEFS) $(DEFAULT_INCLUDES) $(INCLUDES) $(gcry_hwfeatures_module_CPPFLAGS) $(CPPFLAGS) $^ > $@.new || (rm -f $@; exit 1)
+	grep 'MARKER' $@.new | grep -v '^#' > $@; rm -f $@.new
+endif
+
+if COND_powerpc_ieee1275
+platform_PROGRAMS += gcry_hwfeatures.module
+MODULE_FILES += gcry_hwfeatures.module$(EXEEXT)
+gcry_hwfeatures_module_SOURCES  = lib/libgcrypt-grub/src/hwfeatures.c  ## platform sources
+nodist_gcry_hwfeatures_module_SOURCES  =  ## platform nodist sources
+gcry_hwfeatures_module_LDADD  = 
+gcry_hwfeatures_module_CFLAGS  = $(AM_CFLAGS) $(CFLAGS_MODULE) $(CFLAGS_GCRY) 
+gcry_hwfeatures_module_LDFLAGS  = $(AM_LDFLAGS) $(LDFLAGS_MODULE) 
+gcry_hwfeatures_module_CPPFLAGS  = $(AM_CPPFLAGS) $(CPPFLAGS_MODULE) $(CPPFLAGS_GCRY) $(CPPFLAGS_GCRY_ASM) 
+gcry_hwfeatures_module_CCASFLAGS  = $(AM_CCASFLAGS) $(CCASFLAGS_MODULE) 
+gcry_hwfeatures_module_DEPENDENCIES  = $(TARGET_OBJ2ELF) 
+dist_noinst_DATA += 
+BUILT_SOURCES += $(nodist_gcry_hwfeatures_module_SOURCES)
+CLEANFILES += $(nodist_gcry_hwfeatures_module_SOURCES)
+MOD_FILES += gcry_hwfeatures.mod
+MARKER_FILES += gcry_hwfeatures.marker
+CLEANFILES += gcry_hwfeatures.marker
+
+gcry_hwfeatures.marker: $(gcry_hwfeatures_module_SOURCES) $(nodist_gcry_hwfeatures_module_SOURCES)
+	$(TARGET_CPP) -DGRUB_LST_GENERATOR $(CPPFLAGS_MARKER) $(DEFS) $(DEFAULT_INCLUDES) $(INCLUDES) $(gcry_hwfeatures_module_CPPFLAGS) $(CPPFLAGS) $^ > $@.new || (rm -f $@; exit 1)
+	grep 'MARKER' $@.new | grep -v '^#' > $@; rm -f $@.new
+endif
+
+if COND_mips_arc
+platform_PROGRAMS += gcry_hwfeatures.module
+MODULE_FILES += gcry_hwfeatures.module$(EXEEXT)
+gcry_hwfeatures_module_SOURCES  = lib/libgcrypt-grub/src/hwfeatures.c  ## platform sources
+nodist_gcry_hwfeatures_module_SOURCES  =  ## platform nodist sources
+gcry_hwfeatures_module_LDADD  = 
+gcry_hwfeatures_module_CFLAGS  = $(AM_CFLAGS) $(CFLAGS_MODULE) $(CFLAGS_GCRY) 
+gcry_hwfeatures_module_LDFLAGS  = $(AM_LDFLAGS) $(LDFLAGS_MODULE) 
+gcry_hwfeatures_module_CPPFLAGS  = $(AM_CPPFLAGS) $(CPPFLAGS_MODULE) $(CPPFLAGS_GCRY) $(CPPFLAGS_GCRY_ASM) 
+gcry_hwfeatures_module_CCASFLAGS  = $(AM_CCASFLAGS) $(CCASFLAGS_MODULE) 
+gcry_hwfeatures_module_DEPENDENCIES  = $(TARGET_OBJ2ELF) 
+dist_noinst_DATA += 
+BUILT_SOURCES += $(nodist_gcry_hwfeatures_module_SOURCES)
+CLEANFILES += $(nodist_gcry_hwfeatures_module_SOURCES)
+MOD_FILES += gcry_hwfeatures.mod
+MARKER_FILES += gcry_hwfeatures.marker
+CLEANFILES += gcry_hwfeatures.marker
+
+gcry_hwfeatures.marker: $(gcry_hwfeatures_module_SOURCES) $(nodist_gcry_hwfeatures_module_SOURCES)
+	$(TARGET_CPP) -DGRUB_LST_GENERATOR $(CPPFLAGS_MARKER) $(DEFS) $(DEFAULT_INCLUDES) $(INCLUDES) $(gcry_hwfeatures_module_CPPFLAGS) $(CPPFLAGS) $^ > $@.new || (rm -f $@; exit 1)
+	grep 'MARKER' $@.new | grep -v '^#' > $@; rm -f $@.new
+endif
+
+if COND_ia64_efi
+platform_PROGRAMS += gcry_hwfeatures.module
+MODULE_FILES += gcry_hwfeatures.module$(EXEEXT)
+gcry_hwfeatures_module_SOURCES  = lib/libgcrypt-grub/src/hwfeatures.c  ## platform sources
+nodist_gcry_hwfeatures_module_SOURCES  =  ## platform nodist sources
+gcry_hwfeatures_module_LDADD  = 
+gcry_hwfeatures_module_CFLAGS  = $(AM_CFLAGS) $(CFLAGS_MODULE) $(CFLAGS_GCRY) 
+gcry_hwfeatures_module_LDFLAGS  = $(AM_LDFLAGS) $(LDFLAGS_MODULE) 
+gcry_hwfeatures_module_CPPFLAGS  = $(AM_CPPFLAGS) $(CPPFLAGS_MODULE) $(CPPFLAGS_GCRY) $(CPPFLAGS_GCRY_ASM) 
+gcry_hwfeatures_module_CCASFLAGS  = $(AM_CCASFLAGS) $(CCASFLAGS_MODULE) 
+gcry_hwfeatures_module_DEPENDENCIES  = $(TARGET_OBJ2ELF) 
+dist_noinst_DATA += 
+BUILT_SOURCES += $(nodist_gcry_hwfeatures_module_SOURCES)
+CLEANFILES += $(nodist_gcry_hwfeatures_module_SOURCES)
+MOD_FILES += gcry_hwfeatures.mod
+MARKER_FILES += gcry_hwfeatures.marker
+CLEANFILES += gcry_hwfeatures.marker
+
+gcry_hwfeatures.marker: $(gcry_hwfeatures_module_SOURCES) $(nodist_gcry_hwfeatures_module_SOURCES)
+	$(TARGET_CPP) -DGRUB_LST_GENERATOR $(CPPFLAGS_MARKER) $(DEFS) $(DEFAULT_INCLUDES) $(INCLUDES) $(gcry_hwfeatures_module_CPPFLAGS) $(CPPFLAGS) $^ > $@.new || (rm -f $@; exit 1)
+	grep 'MARKER' $@.new | grep -v '^#' > $@; rm -f $@.new
+endif
+
+if COND_mips_qemu_mips
+platform_PROGRAMS += gcry_hwfeatures.module
+MODULE_FILES += gcry_hwfeatures.module$(EXEEXT)
+gcry_hwfeatures_module_SOURCES  = lib/libgcrypt-grub/src/hwfeatures.c  ## platform sources
+nodist_gcry_hwfeatures_module_SOURCES  =  ## platform nodist sources
+gcry_hwfeatures_module_LDADD  = 
+gcry_hwfeatures_module_CFLAGS  = $(AM_CFLAGS) $(CFLAGS_MODULE) $(CFLAGS_GCRY) 
+gcry_hwfeatures_module_LDFLAGS  = $(AM_LDFLAGS) $(LDFLAGS_MODULE) 
+gcry_hwfeatures_module_CPPFLAGS  = $(AM_CPPFLAGS) $(CPPFLAGS_MODULE) $(CPPFLAGS_GCRY) $(CPPFLAGS_GCRY_ASM) 
+gcry_hwfeatures_module_CCASFLAGS  = $(AM_CCASFLAGS) $(CCASFLAGS_MODULE) 
+gcry_hwfeatures_module_DEPENDENCIES  = $(TARGET_OBJ2ELF) 
+dist_noinst_DATA += 
+BUILT_SOURCES += $(nodist_gcry_hwfeatures_module_SOURCES)
+CLEANFILES += $(nodist_gcry_hwfeatures_module_SOURCES)
+MOD_FILES += gcry_hwfeatures.mod
+MARKER_FILES += gcry_hwfeatures.marker
+CLEANFILES += gcry_hwfeatures.marker
+
+gcry_hwfeatures.marker: $(gcry_hwfeatures_module_SOURCES) $(nodist_gcry_hwfeatures_module_SOURCES)
+	$(TARGET_CPP) -DGRUB_LST_GENERATOR $(CPPFLAGS_MARKER) $(DEFS) $(DEFAULT_INCLUDES) $(INCLUDES) $(gcry_hwfeatures_module_CPPFLAGS) $(CPPFLAGS) $^ > $@.new || (rm -f $@; exit 1)
+	grep 'MARKER' $@.new | grep -v '^#' > $@; rm -f $@.new
+endif
+
+if COND_arm_uboot
+platform_PROGRAMS += gcry_hwfeatures.module
+MODULE_FILES += gcry_hwfeatures.module$(EXEEXT)
+gcry_hwfeatures_module_SOURCES  = lib/libgcrypt-grub/src/hwfeatures.c  ## platform sources
+nodist_gcry_hwfeatures_module_SOURCES  =  ## platform nodist sources
+gcry_hwfeatures_module_LDADD  = 
+gcry_hwfeatures_module_CFLAGS  = $(AM_CFLAGS) $(CFLAGS_MODULE) $(CFLAGS_GCRY) 
+gcry_hwfeatures_module_LDFLAGS  = $(AM_LDFLAGS) $(LDFLAGS_MODULE) 
+gcry_hwfeatures_module_CPPFLAGS  = $(AM_CPPFLAGS) $(CPPFLAGS_MODULE) $(CPPFLAGS_GCRY) $(CPPFLAGS_GCRY_ASM) 
+gcry_hwfeatures_module_CCASFLAGS  = $(AM_CCASFLAGS) $(CCASFLAGS_MODULE) 
+gcry_hwfeatures_module_DEPENDENCIES  = $(TARGET_OBJ2ELF) 
+dist_noinst_DATA += 
+BUILT_SOURCES += $(nodist_gcry_hwfeatures_module_SOURCES)
+CLEANFILES += $(nodist_gcry_hwfeatures_module_SOURCES)
+MOD_FILES += gcry_hwfeatures.mod
+MARKER_FILES += gcry_hwfeatures.marker
+CLEANFILES += gcry_hwfeatures.marker
+
+gcry_hwfeatures.marker: $(gcry_hwfeatures_module_SOURCES) $(nodist_gcry_hwfeatures_module_SOURCES)
+	$(TARGET_CPP) -DGRUB_LST_GENERATOR $(CPPFLAGS_MARKER) $(DEFS) $(DEFAULT_INCLUDES) $(INCLUDES) $(gcry_hwfeatures_module_CPPFLAGS) $(CPPFLAGS) $^ > $@.new || (rm -f $@; exit 1)
+	grep 'MARKER' $@.new | grep -v '^#' > $@; rm -f $@.new
+endif
+
+if COND_arm_efi
+platform_PROGRAMS += gcry_hwfeatures.module
+MODULE_FILES += gcry_hwfeatures.module$(EXEEXT)
+gcry_hwfeatures_module_SOURCES  = lib/libgcrypt-grub/src/hwfeatures.c  ## platform sources
+nodist_gcry_hwfeatures_module_SOURCES  =  ## platform nodist sources
+gcry_hwfeatures_module_LDADD  = 
+gcry_hwfeatures_module_CFLAGS  = $(AM_CFLAGS) $(CFLAGS_MODULE) $(CFLAGS_GCRY) 
+gcry_hwfeatures_module_LDFLAGS  = $(AM_LDFLAGS) $(LDFLAGS_MODULE) 
+gcry_hwfeatures_module_CPPFLAGS  = $(AM_CPPFLAGS) $(CPPFLAGS_MODULE) $(CPPFLAGS_GCRY) $(CPPFLAGS_GCRY_ASM) 
+gcry_hwfeatures_module_CCASFLAGS  = $(AM_CCASFLAGS) $(CCASFLAGS_MODULE) 
+gcry_hwfeatures_module_DEPENDENCIES  = $(TARGET_OBJ2ELF) 
+dist_noinst_DATA += 
+BUILT_SOURCES += $(nodist_gcry_hwfeatures_module_SOURCES)
+CLEANFILES += $(nodist_gcry_hwfeatures_module_SOURCES)
+MOD_FILES += gcry_hwfeatures.mod
+MARKER_FILES += gcry_hwfeatures.marker
+CLEANFILES += gcry_hwfeatures.marker
+
+gcry_hwfeatures.marker: $(gcry_hwfeatures_module_SOURCES) $(nodist_gcry_hwfeatures_module_SOURCES)
+	$(TARGET_CPP) -DGRUB_LST_GENERATOR $(CPPFLAGS_MARKER) $(DEFS) $(DEFAULT_INCLUDES) $(INCLUDES) $(gcry_hwfeatures_module_CPPFLAGS) $(CPPFLAGS) $^ > $@.new || (rm -f $@; exit 1)
+	grep 'MARKER' $@.new | grep -v '^#' > $@; rm -f $@.new
+endif
+
+if COND_arm64_efi
+platform_PROGRAMS += gcry_hwfeatures.module
+MODULE_FILES += gcry_hwfeatures.module$(EXEEXT)
+gcry_hwfeatures_module_SOURCES  = lib/libgcrypt-grub/src/hwfeatures.c  ## platform sources
+nodist_gcry_hwfeatures_module_SOURCES  =  ## platform nodist sources
+gcry_hwfeatures_module_LDADD  = 
+gcry_hwfeatures_module_CFLAGS  = $(AM_CFLAGS) $(CFLAGS_MODULE) $(CFLAGS_GCRY) 
+gcry_hwfeatures_module_LDFLAGS  = $(AM_LDFLAGS) $(LDFLAGS_MODULE) 
+gcry_hwfeatures_module_CPPFLAGS  = $(AM_CPPFLAGS) $(CPPFLAGS_MODULE) $(CPPFLAGS_GCRY) $(CPPFLAGS_GCRY_ASM) 
+gcry_hwfeatures_module_CCASFLAGS  = $(AM_CCASFLAGS) $(CCASFLAGS_MODULE) 
+gcry_hwfeatures_module_DEPENDENCIES  = $(TARGET_OBJ2ELF) 
+dist_noinst_DATA += 
+BUILT_SOURCES += $(nodist_gcry_hwfeatures_module_SOURCES)
+CLEANFILES += $(nodist_gcry_hwfeatures_module_SOURCES)
+MOD_FILES += gcry_hwfeatures.mod
+MARKER_FILES += gcry_hwfeatures.marker
+CLEANFILES += gcry_hwfeatures.marker
+
+gcry_hwfeatures.marker: $(gcry_hwfeatures_module_SOURCES) $(nodist_gcry_hwfeatures_module_SOURCES)
+	$(TARGET_CPP) -DGRUB_LST_GENERATOR $(CPPFLAGS_MARKER) $(DEFS) $(DEFAULT_INCLUDES) $(INCLUDES) $(gcry_hwfeatures_module_CPPFLAGS) $(CPPFLAGS) $^ > $@.new || (rm -f $@; exit 1)
+	grep 'MARKER' $@.new | grep -v '^#' > $@; rm -f $@.new
+endif
+
+if COND_arm_coreboot
+platform_PROGRAMS += gcry_hwfeatures.module
+MODULE_FILES += gcry_hwfeatures.module$(EXEEXT)
+gcry_hwfeatures_module_SOURCES  = lib/libgcrypt-grub/src/hwfeatures.c  ## platform sources
+nodist_gcry_hwfeatures_module_SOURCES  =  ## platform nodist sources
+gcry_hwfeatures_module_LDADD  = 
+gcry_hwfeatures_module_CFLAGS  = $(AM_CFLAGS) $(CFLAGS_MODULE) $(CFLAGS_GCRY) 
+gcry_hwfeatures_module_LDFLAGS  = $(AM_LDFLAGS) $(LDFLAGS_MODULE) 
+gcry_hwfeatures_module_CPPFLAGS  = $(AM_CPPFLAGS) $(CPPFLAGS_MODULE) $(CPPFLAGS_GCRY) $(CPPFLAGS_GCRY_ASM) 
+gcry_hwfeatures_module_CCASFLAGS  = $(AM_CCASFLAGS) $(CCASFLAGS_MODULE) 
+gcry_hwfeatures_module_DEPENDENCIES  = $(TARGET_OBJ2ELF) 
+dist_noinst_DATA += 
+BUILT_SOURCES += $(nodist_gcry_hwfeatures_module_SOURCES)
+CLEANFILES += $(nodist_gcry_hwfeatures_module_SOURCES)
+MOD_FILES += gcry_hwfeatures.mod
+MARKER_FILES += gcry_hwfeatures.marker
+CLEANFILES += gcry_hwfeatures.marker
+
+gcry_hwfeatures.marker: $(gcry_hwfeatures_module_SOURCES) $(nodist_gcry_hwfeatures_module_SOURCES)
+	$(TARGET_CPP) -DGRUB_LST_GENERATOR $(CPPFLAGS_MARKER) $(DEFS) $(DEFAULT_INCLUDES) $(INCLUDES) $(gcry_hwfeatures_module_CPPFLAGS) $(CPPFLAGS) $^ > $@.new || (rm -f $@; exit 1)
+	grep 'MARKER' $@.new | grep -v '^#' > $@; rm -f $@.new
+endif
+
+if COND_loongarch64_efi
+platform_PROGRAMS += gcry_hwfeatures.module
+MODULE_FILES += gcry_hwfeatures.module$(EXEEXT)
+gcry_hwfeatures_module_SOURCES  = lib/libgcrypt-grub/src/hwfeatures.c  ## platform sources
+nodist_gcry_hwfeatures_module_SOURCES  =  ## platform nodist sources
+gcry_hwfeatures_module_LDADD  = 
+gcry_hwfeatures_module_CFLAGS  = $(AM_CFLAGS) $(CFLAGS_MODULE) $(CFLAGS_GCRY) 
+gcry_hwfeatures_module_LDFLAGS  = $(AM_LDFLAGS) $(LDFLAGS_MODULE) 
+gcry_hwfeatures_module_CPPFLAGS  = $(AM_CPPFLAGS) $(CPPFLAGS_MODULE) $(CPPFLAGS_GCRY) $(CPPFLAGS_GCRY_ASM) 
+gcry_hwfeatures_module_CCASFLAGS  = $(AM_CCASFLAGS) $(CCASFLAGS_MODULE) 
+gcry_hwfeatures_module_DEPENDENCIES  = $(TARGET_OBJ2ELF) 
+dist_noinst_DATA += 
+BUILT_SOURCES += $(nodist_gcry_hwfeatures_module_SOURCES)
+CLEANFILES += $(nodist_gcry_hwfeatures_module_SOURCES)
+MOD_FILES += gcry_hwfeatures.mod
+MARKER_FILES += gcry_hwfeatures.marker
+CLEANFILES += gcry_hwfeatures.marker
+
+gcry_hwfeatures.marker: $(gcry_hwfeatures_module_SOURCES) $(nodist_gcry_hwfeatures_module_SOURCES)
+	$(TARGET_CPP) -DGRUB_LST_GENERATOR $(CPPFLAGS_MARKER) $(DEFS) $(DEFAULT_INCLUDES) $(INCLUDES) $(gcry_hwfeatures_module_CPPFLAGS) $(CPPFLAGS) $^ > $@.new || (rm -f $@; exit 1)
+	grep 'MARKER' $@.new | grep -v '^#' > $@; rm -f $@.new
+endif
+
+if COND_riscv32_efi
+platform_PROGRAMS += gcry_hwfeatures.module
+MODULE_FILES += gcry_hwfeatures.module$(EXEEXT)
+gcry_hwfeatures_module_SOURCES  = lib/libgcrypt-grub/src/hwfeatures.c  ## platform sources
+nodist_gcry_hwfeatures_module_SOURCES  =  ## platform nodist sources
+gcry_hwfeatures_module_LDADD  = 
+gcry_hwfeatures_module_CFLAGS  = $(AM_CFLAGS) $(CFLAGS_MODULE) $(CFLAGS_GCRY) 
+gcry_hwfeatures_module_LDFLAGS  = $(AM_LDFLAGS) $(LDFLAGS_MODULE) 
+gcry_hwfeatures_module_CPPFLAGS  = $(AM_CPPFLAGS) $(CPPFLAGS_MODULE) $(CPPFLAGS_GCRY) $(CPPFLAGS_GCRY_ASM) 
+gcry_hwfeatures_module_CCASFLAGS  = $(AM_CCASFLAGS) $(CCASFLAGS_MODULE) 
+gcry_hwfeatures_module_DEPENDENCIES  = $(TARGET_OBJ2ELF) 
+dist_noinst_DATA += 
+BUILT_SOURCES += $(nodist_gcry_hwfeatures_module_SOURCES)
+CLEANFILES += $(nodist_gcry_hwfeatures_module_SOURCES)
+MOD_FILES += gcry_hwfeatures.mod
+MARKER_FILES += gcry_hwfeatures.marker
+CLEANFILES += gcry_hwfeatures.marker
+
+gcry_hwfeatures.marker: $(gcry_hwfeatures_module_SOURCES) $(nodist_gcry_hwfeatures_module_SOURCES)
+	$(TARGET_CPP) -DGRUB_LST_GENERATOR $(CPPFLAGS_MARKER) $(DEFS) $(DEFAULT_INCLUDES) $(INCLUDES) $(gcry_hwfeatures_module_CPPFLAGS) $(CPPFLAGS) $^ > $@.new || (rm -f $@; exit 1)
+	grep 'MARKER' $@.new | grep -v '^#' > $@; rm -f $@.new
+endif
+
+if COND_riscv64_efi
+platform_PROGRAMS += gcry_hwfeatures.module
+MODULE_FILES += gcry_hwfeatures.module$(EXEEXT)
+gcry_hwfeatures_module_SOURCES  = lib/libgcrypt-grub/src/hwfeatures.c  ## platform sources
+nodist_gcry_hwfeatures_module_SOURCES  =  ## platform nodist sources
+gcry_hwfeatures_module_LDADD  = 
+gcry_hwfeatures_module_CFLAGS  = $(AM_CFLAGS) $(CFLAGS_MODULE) $(CFLAGS_GCRY) 
+gcry_hwfeatures_module_LDFLAGS  = $(AM_LDFLAGS) $(LDFLAGS_MODULE) 
+gcry_hwfeatures_module_CPPFLAGS  = $(AM_CPPFLAGS) $(CPPFLAGS_MODULE) $(CPPFLAGS_GCRY) $(CPPFLAGS_GCRY_ASM) 
+gcry_hwfeatures_module_CCASFLAGS  = $(AM_CCASFLAGS) $(CCASFLAGS_MODULE) 
+gcry_hwfeatures_module_DEPENDENCIES  = $(TARGET_OBJ2ELF) 
+dist_noinst_DATA += 
+BUILT_SOURCES += $(nodist_gcry_hwfeatures_module_SOURCES)
+CLEANFILES += $(nodist_gcry_hwfeatures_module_SOURCES)
+MOD_FILES += gcry_hwfeatures.mod
+MARKER_FILES += gcry_hwfeatures.marker
+CLEANFILES += gcry_hwfeatures.marker
+
+gcry_hwfeatures.marker: $(gcry_hwfeatures_module_SOURCES) $(nodist_gcry_hwfeatures_module_SOURCES)
+	$(TARGET_CPP) -DGRUB_LST_GENERATOR $(CPPFLAGS_MARKER) $(DEFS) $(DEFAULT_INCLUDES) $(INCLUDES) $(gcry_hwfeatures_module_CPPFLAGS) $(CPPFLAGS) $^ > $@.new || (rm -f $@; exit 1)
+	grep 'MARKER' $@.new | grep -v '^#' > $@; rm -f $@.new
+endif
+
+if COND_emu
 platform_PROGRAMS += kernel.exec
 kernel_exec_SOURCES  = 
-kernel_exec_SOURCES += commands/extcmd.c disk/host.c kern/buffer.c kern/command.c kern/corecmd.c kern/device.c kern/disk.c kern/dl.c kern/emu/argp_common.c kern/emu/cache.c kern/emu/cache_s.S kern/emu/hostdisk.c kern/emu/hostfs.c kern/emu/main.c kern/emu/misc.c kern/emu/mm.c kern/emu/time.c kern/env.c kern/err.c kern/file.c kern/fs.c kern/list.c kern/main.c kern/misc.c kern/parser.c kern/partition.c kern/rescue_parser.c kern/rescue_reader.c kern/term.c kern/verifiers.c lib/arg.c osdep/cputime.c osdep/devmapper/hostdisk.c osdep/dl.c osdep/emuconsole.c osdep/emunet.c osdep/exec.c osdep/hostdisk.c osdep/init.c osdep/sleep.c osdep/unix/hostdisk.c term/terminfo.c term/tparm.c 
+kernel_exec_SOURCES += commands/extcmd.c disk/host.c kern/buffer.c kern/command.c kern/corecmd.c kern/device.c kern/disk.c kern/dl.c kern/emu/argp_common.c kern/emu/cache.c kern/emu/cache_s.S kern/emu/hostdisk.c kern/emu/hostfs.c kern/emu/main.c kern/emu/misc.c kern/emu/mm.c kern/emu/time.c kern/env.c kern/err.c kern/file.c kern/fs.c kern/list.c kern/main.c kern/misc.c kern/parser.c kern/partition.c kern/rescue_parser.c kern/rescue_reader.c kern/term.c kern/verifiers.c lib/arg.c osdep/cputime.c osdep/devmapper/hostdisk.c osdep/dl.c osdep/emuconsole.c osdep/emunet.c osdep/exec.c osdep/getroot.c osdep/hostdisk.c osdep/init.c osdep/relpath.c osdep/sleep.c osdep/unix/getroot.c osdep/unix/hostdisk.c term/terminfo.c term/tparm.c 
 nodist_kernel_exec_SOURCES  =  ## platform nodist sources
 kernel_exec_LDADD  = 
 kernel_exec_CFLAGS  = $(AM_CFLAGS) $(CFLAGS_KERNEL) $(CFLAGS_GNULIB) 
@@ -24926,7 +27531,7 @@ endif
 if COND_i386_xen
 platform_PROGRAMS += kernel.exec
 kernel_exec_SOURCES  = kern/i386/xen/startup.S 
-kernel_exec_SOURCES += commands/boot.c commands/extcmd.c disk/xen/xendisk.c kern/buffer.c kern/command.c kern/compiler-rt.c kern/corecmd.c kern/device.c kern/disk.c kern/dl.c kern/env.c kern/err.c kern/file.c kern/fs.c kern/generic/millisleep.c kern/i386/dl.c kern/i386/tsc.c kern/i386/xen/hypercall.S kern/i386/xen/tsc.c kern/list.c kern/main.c kern/misc.c kern/mm.c kern/parser.c kern/partition.c kern/rescue_parser.c kern/rescue_reader.c kern/term.c kern/time.c kern/verifiers.c kern/xen/init.c lib/arg.c term/terminfo.c term/tparm.c term/xen/console.c 
+kernel_exec_SOURCES += commands/boot.c commands/extcmd.c disk/xen/xendisk.c kern/buffer.c kern/command.c kern/compiler-rt.c kern/corecmd.c kern/device.c kern/disk.c kern/dl.c kern/env.c kern/err.c kern/file.c kern/fs.c kern/generic/millisleep.c kern/i386/dl.c kern/i386/tsc.c kern/i386/xen/hypercall.S kern/i386/xen/tsc.c kern/list.c kern/main.c kern/misc.c kern/mm.c kern/parser.c kern/partition.c kern/rescue_parser.c kern/rescue_reader.c kern/term.c kern/time.c kern/verifiers.c kern/xen/cmdline.c kern/xen/init.c lib/arg.c term/terminfo.c term/tparm.c term/xen/console.c 
 nodist_kernel_exec_SOURCES  = symlist.c  ## platform nodist sources
 kernel_exec_LDADD  = 
 kernel_exec_CFLAGS  = $(AM_CFLAGS) $(CFLAGS_KERNEL) 
@@ -24948,7 +27553,7 @@ endif
 if COND_x86_64_xen
 platform_PROGRAMS += kernel.exec
 kernel_exec_SOURCES  = kern/x86_64/xen/startup.S 
-kernel_exec_SOURCES += commands/boot.c commands/extcmd.c disk/xen/xendisk.c kern/buffer.c kern/command.c kern/compiler-rt.c kern/corecmd.c kern/device.c kern/disk.c kern/dl.c kern/env.c kern/err.c kern/file.c kern/fs.c kern/generic/millisleep.c kern/i386/tsc.c kern/i386/xen/tsc.c kern/list.c kern/main.c kern/misc.c kern/mm.c kern/parser.c kern/partition.c kern/rescue_parser.c kern/rescue_reader.c kern/term.c kern/time.c kern/verifiers.c kern/x86_64/dl.c kern/x86_64/xen/hypercall.S kern/xen/init.c lib/arg.c term/terminfo.c term/tparm.c term/xen/console.c 
+kernel_exec_SOURCES += commands/boot.c commands/extcmd.c disk/xen/xendisk.c kern/buffer.c kern/command.c kern/compiler-rt.c kern/corecmd.c kern/device.c kern/disk.c kern/dl.c kern/env.c kern/err.c kern/file.c kern/fs.c kern/generic/millisleep.c kern/i386/tsc.c kern/i386/xen/tsc.c kern/list.c kern/main.c kern/misc.c kern/mm.c kern/parser.c kern/partition.c kern/rescue_parser.c kern/rescue_reader.c kern/term.c kern/time.c kern/verifiers.c kern/x86_64/dl.c kern/x86_64/xen/hypercall.S kern/xen/cmdline.c kern/xen/init.c lib/arg.c term/terminfo.c term/tparm.c term/xen/console.c 
 nodist_kernel_exec_SOURCES  = symlist.c  ## platform nodist sources
 kernel_exec_LDADD  = 
 kernel_exec_CFLAGS  = $(AM_CFLAGS) $(CFLAGS_KERNEL) 
@@ -24970,7 +27575,7 @@ endif
 if COND_i386_xen_pvh
 platform_PROGRAMS += kernel.exec
 kernel_exec_SOURCES  = kern/i386/xen/startup_pvh.S 
-kernel_exec_SOURCES += commands/boot.c commands/extcmd.c disk/xen/xendisk.c kern/buffer.c kern/command.c kern/compiler-rt.c kern/corecmd.c kern/device.c kern/disk.c kern/dl.c kern/env.c kern/err.c kern/file.c kern/fs.c kern/generic/millisleep.c kern/i386/dl.c kern/i386/tsc.c kern/i386/xen/pvh.c kern/i386/xen/tsc.c kern/list.c kern/main.c kern/misc.c kern/mm.c kern/parser.c kern/partition.c kern/rescue_parser.c kern/rescue_reader.c kern/term.c kern/time.c kern/verifiers.c kern/xen/init.c lib/arg.c term/terminfo.c term/tparm.c term/xen/console.c 
+kernel_exec_SOURCES += commands/boot.c commands/extcmd.c disk/xen/xendisk.c kern/buffer.c kern/command.c kern/compiler-rt.c kern/corecmd.c kern/device.c kern/disk.c kern/dl.c kern/env.c kern/err.c kern/file.c kern/fs.c kern/generic/millisleep.c kern/i386/dl.c kern/i386/tsc.c kern/i386/xen/pvh.c kern/i386/xen/tsc.c kern/list.c kern/main.c kern/misc.c kern/mm.c kern/parser.c kern/partition.c kern/rescue_parser.c kern/rescue_reader.c kern/term.c kern/time.c kern/verifiers.c kern/xen/cmdline.c kern/xen/init.c lib/arg.c term/terminfo.c term/tparm.c term/xen/console.c 
 nodist_kernel_exec_SOURCES  = symlist.c  ## platform nodist sources
 kernel_exec_LDADD  = 
 kernel_exec_CFLAGS  = $(AM_CFLAGS) $(CFLAGS_KERNEL) 
@@ -25036,7 +27641,7 @@ endif
 if COND_powerpc_ieee1275
 platform_PROGRAMS += kernel.exec
 kernel_exec_SOURCES  = kern/powerpc/ieee1275/startup.S 
-kernel_exec_SOURCES += commands/extcmd.c disk/ieee1275/ofdisk.c kern/buffer.c kern/command.c kern/compiler-rt.c kern/corecmd.c kern/device.c kern/disk.c kern/dl.c kern/env.c kern/err.c kern/file.c kern/fs.c kern/generic/millisleep.c kern/ieee1275/cmain.c kern/ieee1275/ieee1275.c kern/ieee1275/init.c kern/ieee1275/mmap.c kern/ieee1275/openfw.c kern/list.c kern/main.c kern/misc.c kern/mm.c kern/parser.c kern/partition.c kern/powerpc/cache.S kern/powerpc/compiler-rt.S kern/powerpc/dl.c kern/rescue_parser.c kern/rescue_reader.c kern/term.c kern/time.c kern/verifiers.c lib/arg.c term/ieee1275/console.c term/terminfo.c term/tparm.c 
+kernel_exec_SOURCES += commands/extcmd.c disk/ieee1275/ofdisk.c kern/buffer.c kern/command.c kern/compiler-rt.c kern/corecmd.c kern/device.c kern/disk.c kern/dl.c kern/env.c kern/err.c kern/file.c kern/fs.c kern/generic/millisleep.c kern/ieee1275/cmain.c kern/ieee1275/ieee1275.c kern/ieee1275/init.c kern/ieee1275/mmap.c kern/ieee1275/openfw.c kern/list.c kern/lockdown.c kern/main.c kern/misc.c kern/mm.c kern/parser.c kern/partition.c kern/powerpc/cache.S kern/powerpc/compiler-rt.S kern/powerpc/dl.c kern/powerpc/ieee1275/ieee1275.c kern/powerpc/ieee1275/platform_keystore.c kern/rescue_parser.c kern/rescue_reader.c kern/term.c kern/time.c kern/verifiers.c lib/arg.c term/ieee1275/console.c term/terminfo.c term/tparm.c 
 nodist_kernel_exec_SOURCES  = symlist.c  ## platform nodist sources
 kernel_exec_LDADD  = 
 kernel_exec_CFLAGS  = $(AM_CFLAGS) $(CFLAGS_KERNEL) 

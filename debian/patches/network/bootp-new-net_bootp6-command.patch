@@ -22,7 +22,7 @@ Signed-off-by: Robbie Harwood <rharwood@redhat.com>
  7 files changed, 1267 insertions(+), 16 deletions(-)
 
 diff --git a/grub-core/net/bootp.c b/grub-core/net/bootp.c
-index 2f45a3c..53656ee 100644
+index fa3834f..d5a5c24 100644
 --- a/grub-core/net/bootp.c
 +++ b/grub-core/net/bootp.c
 @@ -25,6 +25,98 @@
@@ -786,7 +786,7 @@ index 2f45a3c..53656ee 100644
  static grub_err_t
  grub_cmd_dhcpopt (struct grub_command *cmd __attribute__ ((unused)),
  		  int argc, char **args)
-@@ -915,7 +1655,171 @@ grub_cmd_bootp (struct grub_command *cmd __attribute__ ((unused)),
+@@ -918,7 +1658,171 @@ grub_cmd_bootp (struct grub_command *cmd __attribute__ ((unused)),
    return err;
  }
  
@@ -959,7 +959,7 @@ index 2f45a3c..53656ee 100644
  
  void
  grub_bootp_init (void)
-@@ -929,11 +1833,15 @@ grub_bootp_init (void)
+@@ -932,11 +1836,15 @@ grub_bootp_init (void)
    cmd_getdhcp = grub_register_command ("net_get_dhcp_option", grub_cmd_dhcpopt,
  				       N_("VAR INTERFACE NUMBER DESCRIPTION"),
  				       N_("retrieve DHCP option and save it into VAR. If VAR is - then print the value."));
@@ -1133,7 +1133,7 @@ index 3c3d0be..f967618 100644
        {
  	const struct grub_net_bootp_packet *bootp;
 diff --git a/grub-core/net/net.c b/grub-core/net/net.c
-index 6ea33d1..4a305a7 100644
+index 6c94a3b..f28bab6 100644
 --- a/grub-core/net/net.c
 +++ b/grub-core/net/net.c
 @@ -1037,6 +1037,79 @@ grub_net_network_level_interface_unregister (struct grub_net_network_level_inter
@@ -1217,7 +1217,7 @@ index 6ea33d1..4a305a7 100644
  grub_net_add_ipv4_local (struct grub_net_network_level_interface *inter,
  			 int mask)
 diff --git a/grub-core/net/tftp.c b/grub-core/net/tftp.c
-index 336b786..3d96e50 100644
+index 63953bc..3080e0a 100644
 --- a/grub-core/net/tftp.c
 +++ b/grub-core/net/tftp.c
 @@ -369,6 +369,7 @@ tftp_open (struct grub_file *file, const char *filename)
@@ -1243,10 +1243,10 @@ index 336b786..3d96e50 100644
        return grub_errno;
      }
 diff --git a/include/grub/efi/api.h b/include/grub/efi/api.h
-index 9ae9087..0ed5af8 100644
+index f7e9c46..0aaaa21 100644
 --- a/include/grub/efi/api.h
 +++ b/include/grub/efi/api.h
-@@ -647,10 +647,16 @@ typedef void *grub_efi_handle_t;
+@@ -657,10 +657,16 @@ typedef void *grub_efi_handle_t;
  typedef void *grub_efi_event_t;
  typedef grub_efi_uint64_t grub_efi_lba_t;
  typedef grub_efi_uintn_t grub_efi_tpl_t;
@@ -1267,7 +1267,7 @@ index 9ae9087..0ed5af8 100644
  typedef grub_efi_uint64_t grub_efi_physical_address_t;
  typedef grub_efi_uint64_t grub_efi_virtual_address_t;
  
-@@ -1531,16 +1537,127 @@ struct grub_efi_simple_text_output_interface
+@@ -1541,16 +1547,127 @@ struct grub_efi_simple_text_output_interface
  };
  typedef struct grub_efi_simple_text_output_interface grub_efi_simple_text_output_interface_t;
  

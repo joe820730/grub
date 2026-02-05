@@ -21,10 +21,10 @@ Patch-Name: gfxpayload-dynamic.patch
  create mode 100644 grub-core/commands/i386/pc/hwmatch.c
 
 diff --git a/configure.ac b/configure.ac
-index c3597eb..52de262 100644
+index cfbfce6..0f3580e 100644
 --- a/configure.ac
 +++ b/configure.ac
-@@ -2150,6 +2150,17 @@ else
+@@ -2398,6 +2398,17 @@ else
  fi
  AC_SUBST([QUICK_BOOT])
  
@@ -43,10 +43,10 @@ index c3597eb..52de262 100644
  
  AC_SUBST([FONT_SOURCE])
 diff --git a/grub-core/Makefile.core.def b/grub-core/Makefile.core.def
-index b3f7119..c83bece 100644
+index 0cf1551..56d47ea 100644
 --- a/grub-core/Makefile.core.def
 +++ b/grub-core/Makefile.core.def
-@@ -997,6 +997,14 @@ module = {
+@@ -1032,6 +1032,14 @@ module = {
    common = lib/hexdump.c;
  };
  
@@ -214,10 +214,10 @@ index 0000000..6de07ce
 +  grub_unregister_command (cmd);
 +}
 diff --git a/include/grub/file.h b/include/grub/file.h
-index a5bf3a7..59d53f6 100644
+index d51834e..907ecd1 100644
 --- a/include/grub/file.h
 +++ b/include/grub/file.h
-@@ -126,6 +126,7 @@ enum grub_file_type
+@@ -130,6 +130,7 @@ enum grub_file_type
      GRUB_FILE_TYPE_FS_SEARCH,
      GRUB_FILE_TYPE_AUDIO,
      GRUB_FILE_TYPE_VBE_DUMP,
@@ -226,7 +226,7 @@ index a5bf3a7..59d53f6 100644
      GRUB_FILE_TYPE_LOADENV,
      GRUB_FILE_TYPE_SAVEENV,
 diff --git a/util/grub.d/10_linux.in b/util/grub.d/10_linux.in
-index 2cb08de..28d5103 100644
+index f3de078..0596618 100644
 --- a/util/grub.d/10_linux.in
 +++ b/util/grub.d/10_linux.in
 @@ -23,6 +23,7 @@ datarootdir="@datarootdir@"

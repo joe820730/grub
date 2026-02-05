@@ -59,10 +59,10 @@ Patch-Name: efi-variable-storage-minimise-writes.patch
  create mode 100644 grub-core/osdep/unix/efivar.c
 
 diff --git a/INSTALL b/INSTALL
-index 724584c..f0930ef 100644
+index 7ac1c7c..8ca96a0 100644
 --- a/INSTALL
 +++ b/INSTALL
-@@ -28,6 +28,11 @@ configuring the GRUB.
+@@ -29,6 +29,11 @@ configuring the GRUB.
  * Other standard GNU/Unix tools
  * a libc with large file support (e.g. glibc 2.1 or later)
  
@@ -75,10 +75,10 @@ index 724584c..f0930ef 100644
  
  * libdevmapper 1.02.34 or later (recommended)
 diff --git a/Makefile.util.def b/Makefile.util.def
-index 9ff9294..3981317 100644
+index ecee548..c251ba6 100644
 --- a/Makefile.util.def
 +++ b/Makefile.util.def
-@@ -607,6 +607,8 @@ program = {
+@@ -610,6 +610,8 @@ program = {
    common = grub-core/osdep/compress.c;
    extra_dist = grub-core/osdep/unix/compress.c;
    extra_dist = grub-core/osdep/basic/compress.c;
@@ -87,7 +87,7 @@ index 9ff9294..3981317 100644
    common = util/editenv.c;
    common = grub-core/osdep/blocklist.c;
    common = grub-core/osdep/config.c;
-@@ -620,12 +622,15 @@ program = {
+@@ -623,12 +625,15 @@ program = {
    common = grub-core/kern/emu/argp_common.c;
    common = grub-core/osdep/init.c;
  
@@ -95,15 +95,15 @@ index 9ff9294..3981317 100644
 +
    ldadd = '$(LIBLZMA)';
    ldadd = libgrubmods.a;
-   ldadd = libgrubgcry.a;
    ldadd = libgrubkern.a;
+   ldadd = libgrubgcry.a;
    ldadd = grub-core/lib/gnulib/libgnu.a;
    ldadd = '$(LIBINTL) $(LIBDEVMAPPER) $(LIBUTIL) $(LIBZFS) $(LIBNVPAIR) $(LIBGEOM)';
 +  ldadd = '$(EFIVAR_LIBS)';
  
    condition = COND_HAVE_EXEC;
  };
-@@ -654,6 +659,8 @@ program = {
+@@ -657,6 +662,8 @@ program = {
    extra_dist = grub-core/osdep/basic/no_platform.c;
    extra_dist = grub-core/osdep/unix/platform.c;
    common = grub-core/osdep/compress.c;
@@ -112,7 +112,7 @@ index 9ff9294..3981317 100644
    common = util/editenv.c;
    common = grub-core/osdep/blocklist.c;
    common = grub-core/osdep/config.c;
-@@ -667,12 +674,15 @@ program = {
+@@ -670,12 +677,15 @@ program = {
    common = grub-core/kern/emu/argp_common.c;
    common = grub-core/osdep/init.c;
  
@@ -120,15 +120,15 @@ index 9ff9294..3981317 100644
 +
    ldadd = '$(LIBLZMA)';
    ldadd = libgrubmods.a;
-   ldadd = libgrubgcry.a;
    ldadd = libgrubkern.a;
+   ldadd = libgrubgcry.a;
    ldadd = grub-core/lib/gnulib/libgnu.a;
    ldadd = '$(LIBINTL) $(LIBDEVMAPPER) $(LIBUTIL) $(LIBZFS) $(LIBNVPAIR) $(LIBGEOM)';
 +  ldadd = '$(EFIVAR_LIBS)';
  };
  
  program = {
-@@ -694,6 +704,8 @@ program = {
+@@ -697,6 +707,8 @@ program = {
    common = grub-core/osdep/platform.c;
    common = grub-core/osdep/platform_unix.c;
    common = grub-core/osdep/compress.c;
@@ -137,7 +137,7 @@ index 9ff9294..3981317 100644
    common = util/editenv.c;
    common = grub-core/osdep/blocklist.c;
    common = grub-core/osdep/config.c;
-@@ -706,12 +718,15 @@ program = {
+@@ -709,12 +721,15 @@ program = {
    common = grub-core/kern/emu/argp_common.c;
    common = grub-core/osdep/init.c;
  
@@ -145,15 +145,15 @@ index 9ff9294..3981317 100644
 +
    ldadd = '$(LIBLZMA)';
    ldadd = libgrubmods.a;
-   ldadd = libgrubgcry.a;
    ldadd = libgrubkern.a;
+   ldadd = libgrubgcry.a;
    ldadd = grub-core/lib/gnulib/libgnu.a;
    ldadd = '$(LIBINTL) $(LIBDEVMAPPER) $(LIBUTIL) $(LIBZFS) $(LIBNVPAIR) $(LIBGEOM)';
 +  ldadd = '$(EFIVAR_LIBS)';
  };
  
  program = {
-@@ -733,6 +748,8 @@ program = {
+@@ -736,6 +751,8 @@ program = {
    common = grub-core/osdep/platform.c;
    common = grub-core/osdep/platform_unix.c;
    common = grub-core/osdep/compress.c;
@@ -162,7 +162,7 @@ index 9ff9294..3981317 100644
    common = util/editenv.c;
    common = grub-core/osdep/blocklist.c;
    common = grub-core/osdep/config.c;
-@@ -742,12 +759,15 @@ program = {
+@@ -745,12 +762,15 @@ program = {
    common = grub-core/kern/emu/argp_common.c;
    common = grub-core/osdep/init.c;
  
@@ -170,8 +170,8 @@ index 9ff9294..3981317 100644
 +
    ldadd = '$(LIBLZMA)';
    ldadd = libgrubmods.a;
-   ldadd = libgrubgcry.a;
    ldadd = libgrubkern.a;
+   ldadd = libgrubgcry.a;
    ldadd = grub-core/lib/gnulib/libgnu.a;
    ldadd = '$(LIBINTL) $(LIBDEVMAPPER) $(LIBUTIL) $(LIBZFS) $(LIBNVPAIR) $(LIBGEOM)';
 +  ldadd = '$(EFIVAR_LIBS)';
@@ -179,7 +179,7 @@ index 9ff9294..3981317 100644
  
  script = {
 diff --git a/configure.ac b/configure.ac
-index ae73d67..0166545 100644
+index 1501bbd..74c1788 100644
 --- a/configure.ac
 +++ b/configure.ac
 @@ -462,6 +462,18 @@ AC_CHECK_HEADER([util.h], [
@@ -855,10 +855,10 @@ index 035a99f..302446b 100644
  
  void
 diff --git a/include/grub/util/install.h b/include/grub/util/install.h
-index fea65da..ea4a6aa 100644
+index a8d8579..5401d22 100644
 --- a/include/grub/util/install.h
 +++ b/include/grub/util/install.h
-@@ -231,6 +231,11 @@ grub_install_get_default_x86_platform (void);
+@@ -237,6 +237,11 @@ grub_install_get_default_x86_platform (void);
  const char *
  grub_install_get_default_powerpc_machtype (void);
  

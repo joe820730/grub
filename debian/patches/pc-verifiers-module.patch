@@ -31,14 +31,14 @@ Last-Update: 2025-07-21
 Patch-Name: pc-verifiers-module.patch
 ---
  grub-core/Makefile.am       |  2 ++
- grub-core/Makefile.core.def |  8 +++++++-
+ grub-core/Makefile.core.def | 10 ++++++++--
  grub-core/kern/main.c       |  6 +++++-
  grub-core/kern/verifiers.c  | 17 +++++++++++++++++
  include/grub/verify.h       |  9 +++++++++
- 5 files changed, 40 insertions(+), 2 deletions(-)
+ 5 files changed, 41 insertions(+), 3 deletions(-)
 
 diff --git a/grub-core/Makefile.am b/grub-core/Makefile.am
-index e50db81..5b862de 100644
+index 8577462..7d9c022 100644
 --- a/grub-core/Makefile.am
 +++ b/grub-core/Makefile.am
 @@ -94,7 +94,9 @@ KERNEL_HEADER_FILES += $(top_srcdir)/include/grub/key_protector.h
@@ -52,7 +52,7 @@ index e50db81..5b862de 100644
  KERNEL_HEADER_FILES += $(top_srcdir)/include/grub/net.h
  KERNEL_HEADER_FILES += $(top_srcdir)/include/grub/memory.h
 diff --git a/grub-core/Makefile.core.def b/grub-core/Makefile.core.def
-index 9a2eb1d..b8bd4b3 100644
+index 394ea6b..67bcbf0 100644
 --- a/grub-core/Makefile.core.def
 +++ b/grub-core/Makefile.core.def
 @@ -152,7 +152,7 @@ kernel = {
@@ -64,8 +64,17 @@ index 9a2eb1d..b8bd4b3 100644
  
    noemu = kern/compiler-rt.c;
    noemu = kern/mm.c;
-@@ -979,6 +979,12 @@ module = {
-   cppflags = '$(CPPFLAGS_GCRY)';
+@@ -476,7 +476,7 @@ image = {
+   i386_pc = boot/i386/pc/boot.S;
+ 
+   cppflags = '-DHYBRID_BOOT=1';
+-  
++
+   i386_pc_ldflags = '$(TARGET_IMG_LDFLAGS)';
+   i386_pc_ldflags = '$(TARGET_IMG_BASE_LDOPT),0x7C00';
+ 
+@@ -1014,6 +1014,12 @@ module = {
+   depends = crypto, gcry_rsa, gcry_sha256, gcry_sha512, mpi, asn1;
  };
  
 +module = {

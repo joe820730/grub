@@ -1,4 +1,4 @@
-2025-07-18  Automatic import tool
+2026-01-14  Automatic import tool
 
 	Imported ciphers to GRUB
 
@@ -242,7 +242,47 @@
 	(GRUB_MOD_FINI(gcry_idea)): New function
 
 	Unregister cipher _gcry_cipher_spec_idea
-	* kdf.c: Removed
+	* kdf.c: Removed including of config.h
+	Removed including of stdio.h
+	Removed including of stdlib.h
+	Removed including of string.h
+	Removed including of errno.h
+	(openpgp_s2k): Removed.
+	(_gcry_kdf_pkdf2): Removed.
+	(_gcry_kdf_derive): Removed.
+	(prng_aes_ctr_init): Removed.
+	(prng_aes_ctr_get_rand64): Removed.
+	(prng_aes_ctr_fini): Removed.
+	(ballon_context_size): Removed.
+	(balloon_open): Removed.
+	(balloon_xor_block): Removed.
+	(balloon_compress): Removed.
+	(balloon_expand): Removed.
+	(balloon_compute_fill): Removed.
+	(balloon_compute_mix): Removed.
+	(balloon_compute): Removed.
+	(balloon_compute_all): Removed.
+	(balloon_final): Removed.
+	(balloon_close): Removed.
+	(onestep_kdf_open): Removed.
+	(onestep_kdf_compute): Removed.
+	(onestep_kdf_final): Removed.
+	(onestep_kdf_close): Removed.
+	(onestep_kdf_mac_open): Removed.
+	(onestep_kdf_mac_compute): Removed.
+	(onestep_kdf_mac_final): Removed.
+	(onestep_kdf_mac_close): Removed.
+	(hkdf_open): Removed.
+	(hkdf_compute): Removed.
+	(hkdf_final): Removed.
+	(hkdf_close): Removed.
+	(x963_kdf_open): Removed.
+	(x963_kdf_compute): Removed.
+	(x963_kdf_final): Removed.
+	(x963_kdf_close): Removed.
+	(check_one): Removed.
+	(selftest_pbkdf2): Removed.
+	(_gcry_kdf_selftest): Removed.
 	* keccak-amd64-avx512.S: Removed
 	* keccak-armv7-neon.S: Removed
 	* keccak.c: Removed including of config.h

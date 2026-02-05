@@ -17,10 +17,10 @@ Patch-Name: vt-handoff.patch
  2 files changed, 38 insertions(+), 1 deletion(-)
 
 diff --git a/configure.ac b/configure.ac
-index 52de262..ae73d67 100644
+index 0f3580e..1501bbd 100644
 --- a/configure.ac
 +++ b/configure.ac
-@@ -2161,6 +2161,17 @@ else
+@@ -2409,6 +2409,17 @@ else
  fi
  AC_SUBST([GFXPAYLOAD_DYNAMIC])
  
@@ -39,7 +39,7 @@ index 52de262..ae73d67 100644
  
  AC_SUBST([FONT_SOURCE])
 diff --git a/util/grub.d/10_linux.in b/util/grub.d/10_linux.in
-index 28d5103..c1b1c29 100644
+index 0596618..7923dd0 100644
 --- a/util/grub.d/10_linux.in
 +++ b/util/grub.d/10_linux.in
 @@ -24,6 +24,7 @@ ubuntu_recovery="@UBUNTU_RECOVERY@"
