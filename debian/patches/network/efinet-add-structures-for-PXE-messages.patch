@@ -33,10 +33,10 @@ index f9ccd41..35bd66c 100644
      else
        {
 diff --git a/include/grub/efi/api.h b/include/grub/efi/api.h
-index 0ed5af8..de6a581 100644
+index 0aaaa21..9feb761 100644
 --- a/include/grub/efi/api.h
 +++ b/include/grub/efi/api.h
-@@ -1572,31 +1572,6 @@ typedef union
+@@ -1582,31 +1582,6 @@ typedef union
    grub_efi_pxe_dhcpv6_packet_t dhcpv6;
  } grub_efi_pxe_packet_t;
  
@@ -68,7 +68,7 @@ index 0ed5af8..de6a581 100644
  typedef struct grub_efi_pxe_icmp_error
  {
    grub_efi_uint8_t type;
-@@ -1622,6 +1597,48 @@ typedef struct grub_efi_pxe_tftp_error
+@@ -1632,6 +1607,48 @@ typedef struct grub_efi_pxe_tftp_error
    grub_efi_char8_t error_string[127];
  } grub_efi_pxe_tftp_error_t;
  
@@ -117,7 +117,7 @@ index 0ed5af8..de6a581 100644
  typedef struct grub_efi_pxe_mode
  {
    grub_efi_boolean_t started;
-@@ -1653,9 +1670,9 @@ typedef struct grub_efi_pxe_mode
+@@ -1663,9 +1680,9 @@ typedef struct grub_efi_pxe_mode
    grub_efi_pxe_packet_t pxe_bis_reply;
    grub_efi_pxe_ip_filter_t ip_filter;
    grub_efi_uint32_t arp_cache_entries;

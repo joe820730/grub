@@ -25,10 +25,10 @@ Patch-Name: quick-boot-lvm.patch
  1 file changed, 15 insertions(+), 3 deletions(-)
 
 diff --git a/util/grub.d/00_header.in b/util/grub.d/00_header.in
-index 17fa111..61fcadf 100644
+index 99d2678..fddf384 100644
 --- a/util/grub.d/00_header.in
 +++ b/util/grub.d/00_header.in
-@@ -115,7 +115,7 @@ EOF
+@@ -135,7 +135,7 @@ EOF
            cat <<EOF
    # GRUB lacks write support for $abstraction, so recordfail support is disabled.
  EOF
@@ -37,7 +37,7 @@ index 17fa111..61fcadf 100644
            ;;
        esac
      done
-@@ -126,7 +126,7 @@ EOF
+@@ -146,7 +146,7 @@ EOF
  	cat <<EOF
    # GRUB lacks write support for $FS, so recordfail support is disabled.
  EOF
@@ -46,7 +46,7 @@ index 17fa111..61fcadf 100644
  	;;
      esac
  
-@@ -135,7 +135,9 @@ EOF
+@@ -155,7 +155,9 @@ EOF
  EOF
    }
  
@@ -57,7 +57,7 @@ index 17fa111..61fcadf 100644
  
    cat <<EOF
  }
-@@ -379,6 +381,16 @@ EOF
+@@ -413,6 +415,16 @@ EOF
    fi
  fi
  EOF

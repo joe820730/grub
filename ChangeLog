@@ -1,3 +1,2820 @@
+2026-01-14  Daniel Kiper  <daniel.kiper@oracle.com>
+
+	Release 2.14
+
+2026-01-14  Daniel Kiper  <daniel.kiper@oracle.com>
+
+	build: Add grub-core/tests/crypto_cipher_mode_vectors.h file to EXTRA_DIST
+	This file was not added to EXTRA_DIST during test creation.
+
+	Fixes: 51ebc6f67 (tests: Add functional tests for ecb/cbc helpers)
+
+	Reviewed-by: Alec Brown <alec.r.brown@oracle.com>
+	Reviewed-by: Srish Srinivasan <ssrish@linux.ibm.com>
+	Reviewed-by: Sudhakar Kuppusamy <sudhakar@linux.ibm.com>
+
+2026-01-13  Radoslav Kolev  <radoslav.kolev@suse.com>
+
+	configure: Print a more helpful error if autoconf-archive is not installed
+	... because an undefined macro receives another macro as parameter and
+	autoconf is not smart enough to produce a useful error message.
+
+	Reviewed-by: Daniel Kiper <daniel.kiper@oracle.com>
+
+2026-01-13  Avnish Chouhan  <avnish@linux.ibm.com>
+
+	kern/ieee1275/openfw: Add a check for invalid partition number
+	The grub_strtoul() may fail in several scenarios like invalid input,
+	overflow, etc. Lack of proper check may lead to unexpected failures
+	in the code further.
+
+	Reviewed-by: Daniel Kiper <daniel.kiper@oracle.com>
+
+2026-01-08  Sudhakar Kuppusamy  <sudhakar@linux.ibm.com>
+
+	grub-mkimage: Do not generate empty SBAT metadata
+	When creating core.elf with SBAT the grub-mkimage does not check if
+	an SBAT metadata file contains at least an SBAT header or not. It leads to
+	adding an empty SBAT ELF note for PowerPC and the .sbat section for EFI.
+	Fix this by checking the SBAT metadata file size against the SBAT header
+	size before adding SBAT contents to the ELF note or .sbat section.
+
+	Reviewed-by: Daniel Kiper <daniel.kiper@oracle.com>
+
+2026-01-08  Yao Zi  <me@ziyao.cc>
+
+	configure: Defer check for -mcmodel=large until PIC/PIE checks are done
+	On RISC-V, large code model is only compatible with position-depedent
+	code. However, the configure script checks availability of -mcmodel=large
+	before determining whether PIC/PIE is enabled, and disable them.
+
+	This is problematic with toolchains that enable PIE by default, where
+	check for -mcmodel=large will always fail with,
+
+	  cc1: sorry, unimplemented: code model 'large' with '-fPIC'
+
+	and -mcmodel=medany will be silently used instead, causing relocation
+	failures at runtime with some memory layouts since -mcmodel=medany
+	requires all data and code to stay within a contiguous 4 GiB range.
+
+	Let's defer the check for -mcmodel=large until PIC/PIE is ensured disabled.
+
+	Fixes: f1957dc8a334 (RISC-V: Add to build system)
+
+	Reported-by: Han Gao <gaohan@iscas.ac.cn>
+	Reviewed-by: Daniel Kiper <daniel.kiper@oracle.com>
+
+2026-01-08  Sudhakar Kuppusamy  <sudhakar@linux.ibm.com>
+
+	util/grub-mkimagexx: Stop generating unaligned appended signatures
+	When creating the core image with an unaligned appended signature size,
+	e.g. 479, for PowerPC, the grub-mkimage aligns the appended signature
+	size to a multiple of 4 bytes, but it does not add a padding needed to
+	align to multiple of 4 bytes appended signature size in the appended
+	signature ELF note. Therefore, after signing and installing this core
+	image, the firmware tries to read the magic string "~Module signature
+	appended~" from the appended signature ELF note but gets the partial
+	magic string like "Module signature appended~". It leads to the appended
+	signature magic string match failure.
+
+	Example:
+	  grub-mkimage -O powerpc-ieee1275 -o core.elf -p /grub -x \
+	    kernel.der --appended-signature-size 479 ...
+
+	  sign-file SHA256 ./grub.key ./grub.pem ./core.elf ./core.elf.signed
+
+	Without padding: hexdump -C ./core.elf.signed
+	  ...
+	  00383550  00 00 00 13 00 00 01 e0  41 53 69 67 41 70 70 65  |........ASigAppe|
+	  00383560  6e 64 65 64 2d 53 69 67  6e 61 74 75 72 65 00 00  |nded-Signature..|
+	  ...
+	  003836f0  dd 47 cd ed 02 8e 15 af  5b 09 2e 44 6f da 67 88  |.G......[..Do.g.|
+	  00383700  4d 94 17 31 26 9d 47 95  d8 7c ad 36 00 d2 9c 53  |M..1&.G..|.6...S|
+	  00383710  20 e0 af 60 78 cd 22 e6  ed 45 1e b1 e7 7e cf b5  | ..`x."..E...~..|
+	  00383720  fc 58 ec df 1b ab 7a 00  00 02 00 00 00 00 00 00  |.X....z.........|
+	  00383730  00 01 b7 7e 4d 6f 64 75  6c 65 20 73 69 67 6e 61  |...~Module signa|
+	  00383740  74 75 72 65 20 61 70 70  65 6e 64 65 64 7e 0a     |ture appended~.|
+
+	Fix this by adding a padding required to align appended signature size in the
+	appended signature ELF note to multiple of 4 bytes.
+
+	Example:
+	  grub-mkimage -O powerpc-ieee1275 -o core.elf -p /grub -x \
+	    kernel.der --appended-signature-size 479 ...
+
+	  sign-file SHA256 ./grub.key ./grub.pem ./core.elf ./core.elf.signed
+
+	With padding: hexdump -C ./core.elf.signed
+	  ...
+	  00137460  62 00 00 00 00 00 00 13  00 00 01 ec 41 53 69 67  |b...........ASig|
+	  00137470  41 70 70 65 6e 64 65 64  2d 53 69 67 6e 61 74 75  |Appended-Signatu|
+	  ...
+	  00137610  b7 07 cd b6 c8 ca 9a 5b  7c 13 8c 75 1d 1c 54 81  |.......[|..u..T.|
+	  00137620  7f c4 9a 8b bd d7 73 8d  2f 7d d2 e6 d1 3c 52 a9  |......s./}...<R.|
+	  00137630  4e 0b e5 24 ba 0a 82 aa  8e c5 86 fa e1 19 50 ec  |N..$..........P.|
+	  00137640  9f a7 9a ed e5 ed 13 35  00 00 02 00 00 00 00 00  |.......5........|
+	  00137650  00 00 01 c2 7e 4d 6f 64  75 6c 65 20 73 69 67 6e  |....~Module sign|
+	  00137660  61 74 75 72 65 20 61 70  70 65 6e 64 65 64 7e 0a  |ature appended~.|
+
+	Reviewed-by: Daniel Kiper <daniel.kiper@oracle.com>
+
+2026-01-08  Srish Srinivasan  <ssrish@linux.ibm.com>
+
+	tests: Add functional tests for ecb/cbc helpers
+	Test the following helper functions using AES with 128, 192, and
+	256 bit keys:
+	  - grub_crypto_ecb_encrypt(),
+	  - grub_crypto_ecb_decrypt(),
+	  - grub_crypto_cbc_encrypt(),
+	  - grub_crypto_cbc_decrypt().
+
+	Reviewed-by: Sudhakar Kuppusamy <sudhakar@linux.ibm.com>
+	Reviewed-by: Daniel Kiper <daniel.kiper@oracle.com>
+	Reviewed-by: Glenn Washburn <development@efficientek.com>
+
+2026-01-08  Srish Srinivasan  <ssrish@linux.ibm.com>
+
+	osdep/aros/hostdisk: Fix use-after-free bug during MsgPort deletion
+	... in function grub_util_fd_open() when creation of an I/O request or
+	opening a device fails. The "ret", the file descriptor, will be freed
+	before its associated MsgPort is deleted resulting in a use-after-free
+	condition.
+
+	Fix this issue by freeing "ret" after its associated MsgPort has been
+	deleted.
+
+	Reviewed-by: Avnish Chouhan <avnish@linux.ibm.com>
+	Reviewed-by: Sudhakar Kuppusamy <sudhakar@linux.ibm.com>
+	Reviewed-by: Daniel Kiper <daniel.kiper@oracle.com>
+
+2026-01-08  Ingo Breßler  <dev@ingobressler.net>
+
+	kern/efi/sb: Enable loading GRUB_FILE_TYPE_CRYPTODISK_ENCRYPTION_KEY and GRUB_FILE_TYPE_CRYPTODISK_DETACHED_HEADER
+	... file types when UEFI Secure Boot is enabled. Otherwise it is not
+	possible to load cryptodisk encryption key or detached header.
+
+	Fixes: https://savannah.gnu.org/bugs/?65889
+
+	Reviewed-by: Alec Brown <alec.r.brown@oracle.com>
+
+2025-12-21  Radoslav Kolev  <radoslav.kolev@suse.com>
+
+	blsuki: Error out if unexpected arguments are supplied
+	This can be especially helpful, as the Fedora version of the blscfg
+	actually made use of positional arguments, but current implementation
+	switched to parameters. For example what used to be "blscfg (hd0,gpt2)/..."
+	now should be "blscfg --path (hd0,gpt2)/...)". In case of old configs/scripts
+	still supplying positional arguments we will now error out instead of just
+	ignoring them and falling back to defaults silently.
+
+	Reviewed-by: Daniel Kiper <daniel.kiper@oracle.com>
+
+2025-12-21  Radoslav Kolev  <radoslav.kolev@suse.com>
+
+	blsuki: Fix default location in comment to /loader/entries
+	Reviewed-by: Daniel Kiper <daniel.kiper@oracle.com>
+
+2025-12-21  Radoslav Kolev  <radoslav.kolev@suse.com>
+
+	blsuki: Use specified device in case of fallback
+	Currently if the fallback option is enabled and no files are found in
+	the specified directory it searches the default (loader/conf) directory
+	but always in the device set by the root environment variable. It makes
+	more sense and also the comment in the code implies, that the default
+	directory on the current device should be searched.
+
+	Reviewed-by: Daniel Kiper <daniel.kiper@oracle.com>
+
+2025-12-21  Radoslav Kolev  <radoslav.kolev@suse.com>
+
+	blsuki: Fix position of DIR parameter in blscfg command summary
+	The DIR parameter in the example should be specified after the -p|--path option
+	instead of after -f|fallback.
+
+	Reviewed-by: Daniel Kiper <daniel.kiper@oracle.com>
+
+2025-12-21  Radoslav Kolev  <radoslav.kolev@suse.com>
+
+	blsuki: Fix typo in entry parameter description
+	Change "specificUKII entries" to "specific UKI entries".
+
+	Reviewed-by: Daniel Kiper <daniel.kiper@oracle.com>
+
+2025-12-21  Khalid Ali  <khaliidcaliy@gmail.com>
+
+	efi: Fix several memory leaks of UEFI handles
+	Fix possible and absolute memory leaks of "handles"
+	returned by grub_efi_locate_handle() using grub_malloc().
+
+	Reviewed-by: Sudhakar Kuppusamy <sudhakar@linux.ibm.com>
+	Reviewed-by: Daniel Kiper <daniel.kiper@oracle.com>
+
+2025-12-21  Andreas K. Hüttel  <dilfridge@gentoo.org>
+
+	util/grub-install: Allow recursive copying of theme dirs
+	grub-install allows to pass a parameter to install a theme in the boot partition.
+	This works fine for the default starfield theme. However, in general themes can
+	contain subdirectories, as, e.g. "icons", and these are not copied by grub-install.
+	As a result, the icons are missing on the screen.
+
+	Fix this by simple recursive copying.
+
+	Reviewed-by: Daniel Kiper <daniel.kiper@oracle.com>
+
+2025-12-21  Heinrich Schuchardt  <heinrich.schuchardt@canonical.com>
+
+	commands/efi/lsefisystab: Recognize EFI_MEMORY_ATTRIBUTES_TABLE_GUID and EFI_TCG2_FINAL_EVENTS_TABLE_GUID
+	Let the lsefisystab command recognize the following table GUIDs:
+	  - EFI_MEMORY_ATTRIBUTES_TABLE_GUID,
+	  - EFI_TCG2_FINAL_EVENTS_TABLE_GUID.
+
+	Reviewed-by: Vladimir Serbinenko <phcoder@gmail.com>
+	Reviewed-by: Daniel Kiper <daniel.kiper@oracle.com>
+
+2025-12-21  Glenn Washburn  <development@efficientek.com>
+
+	tests/util/grub-fs-tester: Use CSMACINTOSH encoding instead of macroman
+	From Debian 12 to 13, recode had a major overhaul and now does not support
+	the macroman encoding. Its unclear if this is a bug or intentional.
+	Regardless, use the CSMACINTOSH encoding instead as MacRoman and it are
+	aliases and CSMACINTOSH is supported on both Debian 12 and 13.
+
+	Reviewed-by: Daniel Kiper <daniel.kiper@oracle.com>
+
+2025-12-21  Luca Boccassi  <luca.boccassi@gmail.com>
+
+	commands/bli: Set UINT32_MAX in LoaderTpm2ActivePcrBanks if TPM2 present but no banks protocol
+	The implementation in sd-boot was changed to return UINT32_MAX when
+	the EFI environment detects a working TPM2, but with an older firmware
+	that doesn't implement the protocol to get the list of active banks.
+	This allows distinguishing with the case where there is no working TPM2,
+	in which case userspace just gives up, and instead lets userspace try to
+	figure it out later.
+
+	Fixes: f326c5c47 (commands/bli: Set LoaderTpm2ActivePcrBanks runtime variable)
+
+	Reviewed-by: Daniel Kiper <daniel.kiper@oracle.com>
+
+2025-12-21  Sridhar Markonda  <sridharm@linux.ibm.com>
+
+	script/execute: Add a NULL check after grub_calloc() call
+	... in gettext_append() to handle allocation errors. This prevents NULL
+	pointer dereference and stops crashes during string translation.
+
+	Reviewed-by: Daniel Kiper <daniel.kiper@oracle.com>
+
+2025-12-21  Avnish Chouhan  <avnish@linux.ibm.com>
+
+	disk/ieee1275/ofdisk: Fix memory leaks
+	In case of an overflow "p" and "p->grub_devpath" will not be freed.
+	Fix both issues.
+
+	Reviewed-by: Alec Brown <alec.r.brown@oracle.com>
+	Reviewed-by: Daniel Kiper <daniel.kiper@oracle.com>
+	Reviewed-by: Sudhakar Kuppusamy <sudhakar@linux.ibm.com>
+
+2025-12-21  Avnish Chouhan  <avnish@linux.ibm.com>
+
+	efiemu/loadcore: Add grub_calloc() failure check
+	Add a failure check after grub_calloc() call. If grub_calloc()
+	fails, e.g., due to memory allocation failure, it returns NULL.
+	Then using grub_efiemu_elfsyms, which will be NULL, later will
+	result in a NULL pointer dereference.
+
+	Reviewed-by: Sudhakar Kuppusamy <sudhakar@linux.ibm.com>
+	Reviewed-by: Daniel Kiper <daniel.kiper@oracle.com>
+
+2025-12-21  George Hu  <integral@archlinux.org>
+
+	lib/x86_64/setjmp: Use 32-bit zero idiom for shorter encoding
+	Switch from "xorq %rax, %rax" to "xorl %eax, %eax". In 64-bit mode
+	zeroing EAX implicitly clears RAX and the 32-bit form encodes are one
+	byte smaller while keeping identical semantics.
+
+	Reviewed-by: Daniel Kiper <daniel.kiper@oracle.com>
+
+2025-12-21  Glenn Washburn  <development@efficientek.com>
+
+	tests: Fix nonnative tests labeled as native
+	The tests asn1_test and tpm2_key_protector_test should be labelled as
+	nonnative tests because they run tests on the target. A clue that
+	indicates a nonnative test is the usage of the grub-shell script.
+
+	Reviewed-by: Sudhakar Kuppusamy <sudhakar@linux.ibm.com>
+	Reviewed-by: Daniel Kiper <daniel.kiper@oracle.com>
+
+2025-12-21  Glenn Washburn  <development@efficientek.com>
+
+	INSTALL: Add note that the GNU Autoconf Archive may be needed
+	As of 1a5417f39a0c (configure: Check linker for --image-base support),
+	the GNU Autoconf Archive is now required to bootstrap GRUB.
+
+	Reviewed-by: Daniel Kiper <daniel.kiper@oracle.com>
+
+2025-11-21  Glenn Washburn  <development@efficientek.com>
+
+	INSTALL: Fix a grammatical error
+	Also, add more documentation mentioning that the tests require
+	a "specially crafted environment" to run. Just running as root
+	is not enough.
+
+	Reviewed-by: Daniel Kiper <daniel.kiper@oracle.com>
+
+2025-11-21  Glenn Washburn  <development@efficientek.com>
+
+	bootstrap: Condense and simplify LINGUAS generation
+	Remove unnecessary subshells. Loop over autogenerated po files only once.
+	Use existing LINGUAS created by bootstrap instead of finding po files
+	again.
+
+	Add wget as a soft requirement now that we are using bootstrap's code
+	for updating translation files. This should only be needed if updated
+	translations are desired, which is the default. There should be older
+	translation files already, and wget is not necessary if those will
+	suffice.
+
+	Reviewed-by: Daniel Kiper <daniel.kiper@oracle.com>
+
+2025-11-21  Glenn Washburn  <development@efficientek.com>
+
+	bootstrap: Migrate linguas.sh into bootstrap.conf
+	Bootstrap has infrastructure for downloading/updating project po files
+	and generating the LINGUAS file. It uses wget instead of rsync, but
+	provides the same functionality, namely that only po files that have
+	a modification date before the corresponding one on the server will get
+	redownloaded. Bootstrap creates a pristine copy of the po files in
+	po/.reference, so update .gitignore to ignore that directory.
+
+	Bootstrap also creates the po/LINGUAS file, but it does not know to add
+	in GRUB's autogenerated po files. So move that code from linguas.sh into
+	the bootstrap epilogue.
+
+	Reviewed-by: Daniel Kiper <daniel.kiper@oracle.com>
+
+2025-11-21  Glenn Washburn  <development@efficientek.com>
+
+	bootstrap: Run linguas.sh in bootstrap epilogue
+	Heretofore, linguas.sh had to be run by the user and a common mistake
+	made when building GRUB was to not run the command. By adding it to
+	the bootstrap epilogue it will by default get run at the end of the
+	bootstrap script. The user no longer needs to remember to run it.
+	If the --skip-po option is passed to bootstrap, do not run linguas.sh.
+	This allows for bootstrap to be run without updating the translations,
+	which might be desired in the future if we track po files so that
+	translations can be used as they were at time of release.
+
+	Update INSTALL file to reflect that it is no longer necessary to run
+	linguas.sh. Also, fix a list numbering error.
+
+	Fixes: 9f73ebd49be (* INSTALL: Document linguas.sh.)
+
+	Reviewed-by: Daniel Kiper <daniel.kiper@oracle.com>
+
+2025-11-21  Avnish Chouhan  <avnish@linux.ibm.com>
+
+	normal/cmdline: Add grub_calloc() failure check and fix hist_lines state loss
+	If grub_calloc() fails hist_lines becomes NULL. It means we loose the
+	reference to the previously allocated hist_lines and leak memory. With
+	this change on failure hist_lines still points to the old memory. So,
+	no leak, no state corruption.
+
+	Reviewed-by: Daniel Kiper <daniel.kiper@oracle.com>
+
+2025-11-20  Michael Chang  <mchang@suse.com>
+
+	blsuki: Fix grub_errno leakage in blsuki_is_default_entry()
+	The grub_strtol() call in blsuki_is_default_entry() can set grub_errno
+	to either GRUB_ERR_BAD_NUMBER or GRUB_ERR_OUT_OF_RANGE if the input
+	string is invalid or out of range.
+
+	This grub_errno value is currently left uncleared, which can lead to
+	unexpected behavior in subsequent functions that rely on checking
+	current state of grub_errno.
+
+	Clear grub_errno unconditionally when grub_strtol() reports error so
+	that we can plug the leak.
+
+	Reviewed-by: Sudhakar Kuppusamy <sudhakar@linux.ibm.com>
+	Reviewed-by: Avnish Chouhan <avnish@linux.ibm.com>
+	Reviewed-by: Alec Brown <alec.r.brown@oracle.com>
+	Reviewed-by: Daniel Kiper <daniel.kiper@oracle.com>
+
+2025-11-20  Glenn Washburn  <development@efficientek.com>
+
+	Revert "tests: Remove -w param from mkfs.hfsplus command"
+	The original commit removes testing of GRUB's support for HFS+
+	wrapping and replaces it with testing that is an exact duplicate of
+	another test, namely HFS+ without wrapping. To start, the change is
+	misleading in that it suggests that the testing of HFS+ wrapping is
+	still taking place, when it is not. If it was desired to remove support
+	for testing the HFS+ wrapping, then the test should have been removed
+	entirely. Second, having a series of tests that are exactly the same is
+	just a waste of testing resources. And third, the justification for the
+	change is nonsensical. Just because a required program may not have
+	a required feature on a particular distro is not a reason that a test
+	should be removed. Reducing test coverage because some distros do not
+	have the tools GRUB needs to run certain tests goes against the testing
+	priority to have test coverage be as broad as possible. The fact is
+	that Debian, the officially supported distro for running the tests, does
+	have a mkfs.hfsplus that supports the -w parameter.
+
+	This reverts commit 2bc0929a2 (tests: Remove -w param from mkfs.hfsplus command).
+
+	Reviewed-by: Daniel Kiper <daniel.kiper@oracle.com>
+
+2025-11-20  Glenn Washburn  <development@efficientek.com>
+
+	Revert "tests: Skip tests if required tools are not available"
+	As explained in commit a21618c8a (tests: Test aborts due to missing
+	requirements should be marked as error instead of skipped) and in the
+	Automake manual[1], skipped tests are tests that should not be run, e.g.
+	running the ohci test on the powerpc-ieee1275 as there are no native ohci
+	drivers for that platform. Test that fail for reasons other than there is
+	a bug in GRUB code that is causing the test to fail are hard errors.
+	Commonly this is because the test is run in an improperly configured
+	environment, like required programs are missing. If a hard error condition
+	is identified with a SKIP return code, the person running the tests can not
+	know without investigating every skip if a SKIP in the tests was because
+	the test does not apply to the target being tested or because the user had
+	a misconfigured environment that was causing the test not to run. By
+	ensuring that a test is skipped only when it should not run, the person
+	running the test can be sure that there is no need to investigate why the
+	test was skipped.
+
+	This reverts commit bf13fed5f (tests: Skip tests if required tools are not available).
+
+	[1] https://www.gnu.org/software/automake/manual/automake.html#Generalities-about-Testing
+
+	Reviewed-by: Daniel Kiper <daniel.kiper@oracle.com>
+
+2025-11-20  Sudhakar Kuppusamy  <sudhakar@linux.ibm.com>
+
+	osdep/linux/ofpath: Add missing strdup() failure checks
+	Segmentation faults or undefined behaviour may result from a NULL pointer
+	dereference in strip_trailing_digits() and grub_util_devname_to_ofpath()
+	if strdup() fails. Therefore, I added a NULL check to fix this.
+
+	Reviewed-by: Srish Srinivasan <ssrish@linux.ibm.com>
+	Reviewed-by: Avnish Chouhan <avnish@linux.ibm.com>
+	Reviewed-by: Daniel Kiper <daniel.kiper@oracle.com>
+
+2025-11-20  Vladimir Serbinenko  <phcoder@gmail.com>
+
+	lib/relocator: Fix dereference after NULL check
+	In the function free_subchunk(), after checking that subchu->post isn't NULL,
+	grub_memset() is called on subchu->pre->freebytes but it should be called on
+	subchu->post->freebytes. If subchu->pre is NULL but subchu->post isn't NULL,
+	then this could lead to a NULL pointer dereference.
+
+	Fixes: CID 473882
+
+	Reviewed-by: Sudhakar Kuppusamy <sudhakar@linux.ibm.com>
+	Reviewed-by: Daniel Kiper <daniel.kiper@oracle.com>
+
+2025-11-20  Nicholas Vinson  <nvinson234@gmail.com>
+
+	configure: Check linker for --image-base support
+	In several scenarios, configure tests assume it's safe to use
+	"-Wl,-Ttext,<address>", but starting with ld.lld-21, blindly using that
+	flag may result in configure-test failures due to ld.lld failing to
+	link. The failure is because ld.lld-21 no longer allows the specified
+	address is less than the base address.
+
+	However, ld.lld-21+ and ld.bfd-2.44+ both provide support for the
+	--image-base flag making it preferable over the older -Ttext flag.
+
+	Fixes: https://savannah.gnu.org/bugs/?67662
+
+	Reviewed-by: Daniel Kiper <daniel.kiper@oracle.com>
+
+2025-11-20  Glenn Washburn  <development@efficientek.com>
+
+	INSTALL: Make note that Linux kernel 6.12.x or earlier is needed for reiserfs testing
+	Also, remove wording suggesting that tests may be skipped if prerequisites
+	are not installed. Tests should never be skipped because of an environment
+	misconfiguration, instead they should return a hard error (code 99).
+
+	Reviewed-by: Daniel Kiper <daniel.kiper@oracle.com>
+
+2025-11-20  Glenn Washburn  <development@efficientek.com>
+
+	docs: Reorganize test section and add section on writing tests
+	Rename the main section to Tests and put the existing test section into
+	a subsection. A new subsection called "Writing tests" is added to give
+	a brief overview and make clear the difference in returning a SKIP code
+	versus a HARD ERROR code.
+
+	Reviewed-by: Daniel Kiper <daniel.kiper@oracle.com>
+
+2025-11-20  Glenn Washburn  <development@efficientek.com>
+
+	docs: Add note and explanation that the privileged user is required for properly running the tests
+	Reviewed-by: Daniel Kiper <daniel.kiper@oracle.com>
+
+2025-11-20  Glenn Washburn  <development@efficientek.com>
+
+	docs: Fix spelling, grammatical and usage issues with new Porting section
+	There are some other fixes outside of this section as well.
+
+	Reviewed-by: Daniel Kiper <daniel.kiper@oracle.com>
+
+2025-11-20  Glenn Washburn  <development@efficientek.com>
+
+	util/grub-mkrescue: Fix spelling mistakes
+	Reviewed-by: Daniel Kiper <daniel.kiper@oracle.com>
+
+2025-11-18  Jamie  <volticks@gmail.com>
+
+	commands/usbtest: Ensure string length is sufficient in usb string processing
+	If descstrp->length is less than 2 this will result in underflow in
+	"descstrp->length / 2 - 1" math. Let's fix the check to make sure the
+	value is sufficient.
+
+	Reviewed-by: Daniel Kiper <daniel.kiper@oracle.com>
+
+2025-11-18  Jamie  <volticks@gmail.com>
+
+	commands/usbtest: Use correct string length field
+	An incorrect length field is used for buffer allocation. This leads to
+	grub_utf16_to_utf8() receiving an incorrect/different length and possibly
+	causing OOB write. This makes sure to use the correct length.
+
+	Fixes: CVE-2025-61661
+
+	Reported-by: Jamie <volticks@gmail.com>
+	Reviewed-by: Daniel Kiper <daniel.kiper@oracle.com>
+
+2025-11-18  Alec Brown  <alec.r.brown@oracle.com>
+
+	tests/lib/functional_test: Unregister commands on module unload
+	When the functional_test module is loaded, both the functional_test and
+	all_functional_test commands are registered but only the all_functional_test
+	command is being unregistered since it was the last to set the cmd variable
+	that gets unregistered when the module is unloaded. To unregister both
+	commands, we need to create an additional grub_extcmd_t variable.
+
+	Reviewed-by: Daniel Kiper <daniel.kiper@oracle.com>
+
+2025-11-18  Alec Brown  <alec.r.brown@oracle.com>
+
+	normal/main: Unregister commands on module unload
+	When the normal module is loaded, the normal and normal_exit commands
+	are registered but aren't unregistered when the module is unloaded. We
+	need to add calls to grub_unregister_command() when unloading the module
+	for these commands.
+
+	Fixes: CVE-2025-61663
+	Fixes: CVE-2025-61664
+
+	Reported-by: Alec Brown <alec.r.brown@oracle.com>
+	Reviewed-by: Daniel Kiper <daniel.kiper@oracle.com>
+
+2025-11-18  Alec Brown  <alec.r.brown@oracle.com>
+
+	gettext/gettext: Unregister gettext command on module unload
+	When the gettext module is loaded, the gettext command is registered but
+	isn't unregistered when the module is unloaded. We need to add a call to
+	grub_unregister_command() when unloading the module.
+
+	Fixes: CVE-2025-61662
+
+	Reported-by: Alec Brown <alec.r.brown@oracle.com>
+	Reviewed-by: Daniel Kiper <daniel.kiper@oracle.com>
+
+2025-11-18  Thomas Frauendorfer | Miray Software  <tf@miray.de>
+
+	net/net: Unregister net_set_vlan command on unload
+	The commit 954c48b9c (net/net: Add net_set_vlan command) added command
+	net_set_vlan to the net module. Unfortunately the commit only added the
+	grub_register_command() call on module load but missed the
+	grub_unregister_command() on unload. Let's fix this.
+
+	Fixes: CVE-2025-54770
+	Fixes: 954c48b9c (net/net: Add net_set_vlan command)
+
+	Reported-by: Thomas Frauendorfer | Miray Software <tf@miray.de>
+	Reviewed-by: Daniel Kiper <daniel.kiper@oracle.com>
+
+2025-11-18  Thomas Frauendorfer | Miray Software  <tf@miray.de>
+
+	kern/file: Call grub_dl_unref() after fs->fs_close()
+	With commit 16f196874 (kern/file: Implement filesystem reference
+	counting) files hold a reference to their file systems.
+
+	When closing a file in grub_file_close() we should not expect
+	file->fs to stay valid after calling grub_dl_unref() on file->fs->mod.
+	So, grub_dl_unref() should be called after file->fs->fs_close().
+
+	Fixes: CVE-2025-54771
+	Fixes: 16f196874 (kern/file: Implement filesystem reference counting)
+
+	Reported-by: Thomas Frauendorfer | Miray Software <tf@miray.de>
+	Reviewed-by: Daniel Kiper <daniel.kiper@oracle.com>
+
+2025-11-18  Thomas Frauendorfer | Miray Software  <tf@miray.de>
+
+	commands/test: Fix error in recursion depth calculation
+	The commit c68b7d236 (commands/test: Stack overflow due to unlimited
+	recursion depth) added recursion depth tests to the test command. But in
+	the error case it decrements the pointer to the depth value instead of
+	the value itself. Fix it.
+
+	Fixes: c68b7d236 (commands/test: Stack overflow due to unlimited recursion depth)
+
+	Reviewed-by: Daniel Kiper <daniel.kiper@oracle.com>
+
+2025-11-18  Alec Brown  <alec.r.brown@oracle.com>
+
+	fs/zfs/zfs: Avoid pointer downcasting in dnode_get()
+	Coverity marks multiple issues in grub-core/fs/zfs/zfs.c as either "Untrusted
+	value as argument", "Untrusted pointer read", or "Untrusted loop bound". Each
+	of these issues share a common cause where Coverity finds that data->dnode_buf
+	gets tainted by dnbuf since it is downcasting from (void *) to (dnode_phys_t *)
+	and could imply that the data the pointer points to is tainted. However, the
+	function zio_read(), which reads this data from disk, sanitizes this data by
+	verifying its checksum. To resolve the issues for Coverity, setting dnbuf to
+	(dnode_phys_t *) at the start of the function dnode_get() seems to do the trick.
+
+	Fixes: CID 314020
+	Fixes: CID 896330
+	Fixes: CID 896331
+	Fixes: CID 896334
+	Fixes: CID 896336
+	Fixes: CID 896340
+	Fixes: CID 897337
+
+	Reviewed-by: Sudhakar Kuppusamy <sudhakar@linux.ibm.com>
+	Reviewed-by: Daniel Kiper <daniel.kiper@oracle.com>
+
+2025-11-18  Alec Brown  <alec.r.brown@oracle.com>
+
+	mmap/mmap: Fix resource leak
+	In the function grub_mmap_iterate(), memory is allocated to
+	"ctx.scanline_events" and "present" but isn't freed when error handling
+	grub_malloc(). Prior to returning grub_errno, these variables should be
+	freed to prevent a resource leak.
+
+	Fixes: CID 96655
+
+	Reviewed-by: Sudhakar Kuppusamy <sudhakar@linux.ibm.com>
+	Reviewed-by: Daniel Kiper <daniel.kiper@oracle.com>
+
+2025-11-18  Glenn Washburn  <development@efficientek.com>
+
+	linguas: Ensure that linguas.sh runs from the directory that it resides
+	The script assumes that it is run from the root of the source tree,
+	which is where it is located. So this should be enforced to prevent
+	accidental misuses.
+
+	realpath is used instead of readlink as that is recommended in Debian's
+	readlink manpage since at least Debian 11. Also, use the shell variable's
+	parameter expansion for removing a suffix pattern to get the directory
+	in which the script resides. This is preferable to using the dirname binary
+	as it avoids creating a new process.
+
+	Reviewed-by: Daniel Kiper <daniel.kiper@oracle.com>
+
+2025-11-18  Glenn Washburn  <development@efficientek.com>
+
+	gitignore: Remove po/*.po and po/LINGUAS
+	po files will now be tracked. This has the following benefits as listed
+	by Colin Watson:
+
+	  * Build processes would no longer be vulnerable to an external server
+	    potentially going down for an extended period of time; they'd be
+	    stuck with outdated translations until the server was fixed or came
+	    up with a workaround, but that's better than nothing.
+
+	  * It would be easier to manage branches of stable releases, rather than
+	    assuming that translations downloaded for master will match the POT
+	    files for a stable release.
+
+	  * Tests would be able to pass from a clean git checkout without relying
+	    on an external server, improving QA reliability.
+
+	  * It would be easier to make and test branches while offline.
+
+	  * The translations shipped with a release tarball could be tagged in
+	    git so that it's easy to investigate bugs in them.
+
+	  * Downstream distributors would be able to use git branches without
+	    having to fill in additional files.
+
+	Reviewed-by: Daniel Kiper <daniel.kiper@oracle.com>
+
+2025-11-18  Glenn Washburn  <development@efficientek.com>
+
+	tests/grub_cmd_cryptomount: Use builddir shell variable and quote
+	Using a shell variable instead of an autoconf macro creates less changes
+	to the file, which can be desirable when modifying by hand later and
+	then diffing with the unexpanded file. It also makes it simpler to
+	change the builddir after expansion, which may need to happen when
+	moving the build dir to a different path and not being able to rerun
+	the autoconf expansion.
+
+	Also, add quoting around the builddir variable as there may be spaces
+	in the path.
+
+	Reviewed-by: Daniel Kiper <daniel.kiper@oracle.com>
+	Reviewed-by: Sudhakar Kuppusamy <sudhakar@linux.ibm.com>
+
+2025-11-18  Glenn Washburn  <development@efficientek.com>
+
+	tests/grub_cmd_cryptomount: Expect test success, now that GRUB supports Argon2
+	This test was included to verify that, while GRUB did not have Argon2
+	support, trying to open a LUKS2 volume with an Argon2 keyslot would fail
+	Now that Argon2 support is included, the test is failing because it
+	expected a failure, but is now getting success. Change the test to expect
+	success.
+
+	Reviewed-by: Daniel Kiper <daniel.kiper@oracle.com>
+	Reviewed-by: Sudhakar Kuppusamy <sudhakar@linux.ibm.com>
+
+2025-11-18  Glenn Washburn  <development@efficientek.com>
+
+	tests/erofs_test: Improve accuracy of FSTIME check
+	On resource constrained test runs, the last modification time on the
+	image is an unreliable date to check against the filesystem creation
+	time. Use dump.erofs to get the filesystem creation time from the
+	superblock. This should get the timestamp as shown by GRUB's "ls -l".
+
+	Reviewed-by: Daniel Kiper <daniel.kiper@oracle.com>
+	Reviewed-by: Sudhakar Kuppusamy <sudhakar@linux.ibm.com>
+
+2025-11-18  Glenn Washburn  <development@efficientek.com>
+
+	tests/erofs_test: Disable filetime check for erofs_compact
+	Compact EROFS inodes do not allow for modification times that are
+	different from FS creation times. The file modification time check is
+	done between the EROFS image and the file system where test temporary
+	files are written to, not the files as seen from the mounted EROFS image.
+	So its likely that the file modification time will be different, more
+	so when run on slower systems.
+
+	Reviewed-by: Daniel Kiper <daniel.kiper@oracle.com>
+	Reviewed-by: Sudhakar Kuppusamy <sudhakar@linux.ibm.com>
+
+2025-11-18  Glenn Washburn  <development@efficientek.com>
+
+	tests/erofs_test: Remove root check
+	The erofs tests do not ever mount the generated erofs image. So root is
+	not needed, as with the squashfs and iso9660 filesystems.
+
+	Reviewed-by: Daniel Kiper <daniel.kiper@oracle.com>
+	Reviewed-by: Sudhakar Kuppusamy <sudhakar@linux.ibm.com>
+
+2025-11-18  Glenn Washburn  <development@efficientek.com>
+
+	tests/erofs_test: Fix mkfs.erofs version test to not use process substitution bashism
+	The shell used to run the tests is generally /bin/sh, which does not
+	support process substitution.
+
+	Fixes: b990df0bef9e (tests/util/grub-fs-tester: Fix EROFS label tests in grub-fs-tester)
+
+	Reviewed-by: Daniel Kiper <daniel.kiper@oracle.com>
+	Reviewed-by: Sudhakar Kuppusamy <sudhakar@linux.ibm.com>
+
+2025-11-18  Andrew Hamilton  <adhamilt@gmail.com>
+
+	tests: Support changed mkfs.ext2 behavior for -r flag
+	Correct nuisance ext234_test failure on newer Linux distros.
+
+	Recently, the mkfs.ext2 utility removed support for the -r flag to
+	specify old (version 0) formats of ext2. A new flag was added to allow
+	the same behavior. Support both ways of specifying version 0 ext2 file
+	systems when testing ext2 in GRUB.
+
+	Reviewed-by: Daniel Kiper <daniel.kiper@oracle.com>
+	Reviewed-by: Glenn Washburn <development@efficientek.com>
+
+2025-11-18  Andrew Hamilton  <adhamilt@gmail.com>
+
+	tests: Avoid test failure in erofs for label length
+	Recently, mkfs.erofs began to enforce that the file system
+	label is 15 characters or less (excluding NUL terminator).
+	This causes the current erofs test in GRUB to fail. Reduce
+	the test label used to fit in this limit allowing the test
+	to work as expected.
+
+	Reviewed-by: Daniel Kiper <daniel.kiper@oracle.com>
+	Reviewed-by: Glenn Washburn <development@efficientek.com>
+
+2025-11-18  Andrew Hamilton  <adhamilt@gmail.com>
+
+	tests: Split ZFS ZSTD test into new file
+	Split ZFS ZSTD test into its own test script. Add a check to the new
+	test script to see if the zfs utility installed on the host supports
+	"zstd" compression before running the test and fail the test if not. It
+	seems at least some zfs-fuse binaries do not support zstd compression
+	and the current test will fail in that case. Splitting into a new file
+	will avoid masking other test failures due to missing zstd support.
+
+	Reviewed-by: Daniel Kiper <daniel.kiper@oracle.com>
+	Reviewed-by: Glenn Washburn <development@efficientek.com>
+
+2025-11-18  Andrew Hamilton  <adhamilt@gmail.com>
+
+	util/grub.d/00_header.in: Disable loading all_video for EFI
+	Loading all_video for EFI can cause video issues in some cases
+	since GRUB Bochs/Cirrus drivers may conflict with native EFI drivers.
+	Change default behavior for EFI to only load EFI specific video
+	modules. Also include a new environment variable to restore the old
+	behavior if needed.
+
+	Fixes: https://savannah.gnu.org/bugs/?66200
+
+	Reviewed-by: Daniel Kiper <daniel.kiper@oracle.com>
+
+2025-11-18  Glenn Washburn  <development@efficientek.com>
+
+	util/grub-mkrescue: Fix copy/paste issue referencing mdadm
+	The check_xorriso() function appears to have been copy/pasted from
+	somewhere that was originally checking the mdadm command. So the file
+	handle to the output of the xorriso command is named "mdadm". Instead
+	rename it to the more generic "fout". Also change a comment referencing
+	mdadm to reference xorriso.
+
+	Reviewed-by: Sudhakar Kuppusamy <sudhakar@linux.ibm.com>
+	Reviewed-by: Daniel Kiper <daniel.kiper@oracle.com>
+
+2025-11-18  Avnish Chouhan  <avnish@linux.ibm.com>
+
+	osdep/linux/getroot: Add missing strdup() failure checks
+	If strdup() fails, it returns NULL and passing NULL further down to
+	the code can lead to segmentation fault or an undefined behavior.
+
+	Reviewed-by: Sudhakar Kuppusamy <sudhakar@linux.ibm.com>
+	Reviewed-by: Daniel Kiper <daniel.kiper@oracle.com>
+
+2025-11-18  Avnish Chouhan  <avnish@linux.ibm.com>
+
+	kern/mips/arc/init: Add missing grub_strdup() failure check
+	If grub_strdup() fails, it returns NULL and passing NULL further down to
+	the code can lead to segmentation fault or an undefined behavior.
+
+	Reviewed-by: Sudhakar Kuppusamy <sudhakar@linux.ibm.com>
+	Reviewed-by: Daniel Kiper <daniel.kiper@oracle.com>
+
+2025-11-18  Avnish Chouhan  <avnish@linux.ibm.com>
+
+	script/execute: Add missing grub_strdup() failure check
+	If grub_strdup() fails, it returns NULL and passing NULL further down to
+	the code can lead to segmentation fault or an undefined behavior.
+
+	Reviewed-by: Sudhakar Kuppusamy <sudhakar@linux.ibm.com>
+	Reviewed-by: Daniel Kiper <daniel.kiper@oracle.com>
+
+2025-11-18  Avnish Chouhan  <avnish@linux.ibm.com>
+
+	kern/ieee1275/openfw: Add missing grub_strdup() failure checks
+	If grub_strdup() fails, it returns NULL and passing NULL further down to
+	the code can lead to segmentation fault or an undefined behavior.
+
+	Reviewed-by: Sudhakar Kuppusamy <sudhakar@linux.ibm.com>
+	Reviewed-by: Daniel Kiper <daniel.kiper@oracle.com>
+
+2025-11-18  Andrew Hamilton  <adhamilt@gmail.com>
+
+	docs: Add security hardening suggestions
+	Add some suggestions to the security section on maximizing the
+	security hardening of GRUB.
+
+	This change reveals sectioning issues introduced by commit 0b59d379f
+	(docs/grub: Document signing GRUB under UEFI) and commit 0f2dda8cf
+	(docs/grub: Document signing GRUB with an appended signature). Fix them
+	on the occasion.
+
+	Reviewed-by: Daniel Kiper <daniel.kiper@oracle.com>
+
+2025-11-06  Leo Sandoval  <lsandova@redhat.com>
+
+	tests: Remove -w param from mkfs.hfsplus command
+	Apparently the man page is outdated because the option "-w" is shown
+	but not on "mkfs.hfsplus --usage". According to Gemini:
+
+	  The -w option is used to add an HFS wrapper around an HFS Plus file
+	  system, which is sometimes required for compatibility with older
+	  Mac OS 9 systems. However, this is not a standard or commonly used
+	  option and may not be available in all versions of the hfsprogs package,
+	  especially on Linux.
+
+	Reviewed-by: Daniel Kiper <daniel.kiper@oracle.com>
+
+2025-11-06  Leo Sandoval  <lsandova@redhat.com>
+
+	tests: Increase verbosity in *_test.in checks
+	In this case it does not hurt to increase bash execution verbosity so
+	we can get more insight in case of issues.
+
+	Reviewed-by: Daniel Kiper <daniel.kiper@oracle.com>
+
+2025-11-06  Leo Sandoval  <lsandova@redhat.com>
+
+	tests: Skip tests if required tools are not available
+	There is no reason to fail a test if the required testing tool is not
+	present on the system, so skip the test instead of failing it.
+
+	Reviewed-by: Andrew Hamilton <adhamilt@gmail.com>
+	Reviewed-by: Neal Gompa <ngompa13@gmail.com>
+	Reviewed-by: Daniel Kiper <daniel.kiper@oracle.com>
+
+2025-11-06  Srish Srinivasan  <ssrish@linux.ibm.com>
+
+	tests: Extend pbkdf2_test to cover HMAC-SHA{256,512}
+	HMAC-SHA1 is the only HMAC variant tested in the existing vectors.
+	Add vectors to test HMAC-SHA{256,512} as well.
+
+	Reviewed-by: Stefan Berger <stefanb@linux.ibm.com>
+	Reviewed-by: Sudhakar Kuppusamy <sudhakar@linux.ibm.com>
+	Reviewed-by: Daniel Kiper <daniel.kiper@oracle.com>
+
+2025-11-06  Avnish Chouhan  <avnish@linux.ibm.com>
+
+	lib/legacy_parse: Add missing grub_malloc() failure check
+	This patch adds a NULL check after grub_malloc() call. Missing a failure
+	check after calling grub_malloc() can lead to undefined behavior. If the
+	allocation fails and returns NULL subsequent dereferencing or writing to
+	the pointer will likely result in a runtime error such as a segmentation
+	fault.
+
+	Reviewed-by: Sudhakar Kuppusamy <sudhakar@linux.ibm.com>
+	Reviewed-by: Daniel Kiper <daniel.kiper@oracle.com>
+
+2025-11-06  Avnish Chouhan  <avnish@linux.ibm.com>
+
+	mmap/mmap: Add missing grub_malloc() failure check
+	This patch adds a NULL check after grub_malloc() call. Missing a failure
+	check after calling grub_malloc() can lead to undefined behavior. If the
+	allocation fails and returns NULL subsequent dereferencing or writing to
+	the pointer will likely result in a runtime error such as a segmentation
+	fault.
+
+	Reviewed-by: Sudhakar Kuppusamy <sudhakar@linux.ibm.com>
+	Reviewed-by: Daniel Kiper <daniel.kiper@oracle.com>
+
+2025-11-06  Avnish Chouhan  <avnish@linux.ibm.com>
+
+	partmap/msdos: Add missing grub_malloc() failure check
+	This patch adds a NULL check after grub_malloc() call. Missing a failure
+	check after calling grub_malloc() can lead to undefined behavior. If the
+	allocation fails and returns NULL subsequent dereferencing or writing to
+	the pointer will likely result in a runtime error such as a segmentation
+	fault.
+
+	Reviewed-by: Sudhakar Kuppusamy <sudhakar@linux.ibm.com>
+	Reviewed-by: Daniel Kiper <daniel.kiper@oracle.com>
+
+2025-11-06  Avnish Chouhan  <avnish@linux.ibm.com>
+
+	normal/completion: Add missing grub_malloc() failure check
+	This patch adds a NULL check after grub_malloc() call. Missing a failure
+	check after calling grub_malloc() can lead to undefined behavior. If the
+	allocation fails and returns NULL subsequent dereferencing or writing to
+	the pointer will likely result in a runtime error such as a segmentation
+	fault.
+
+	Reviewed-by: Sudhakar Kuppusamy <sudhakar@linux.ibm.com>
+	Reviewed-by: Daniel Kiper <daniel.kiper@oracle.com>
+
+2025-11-06  Avnish Chouhan  <avnish@linux.ibm.com>
+
+	term/ieee1275/serial: Fix memory leak
+	The grub_zalloc() allocates memory for port. If the allocation for
+	port->name fails the function returns NULL without freeing the
+	previously allocated port memory. This results in a memory leak.
+	To avoid this we must free port before return.
+
+	Reviewed-by: Sudhakar Kuppusamy <sudhakar@linux.ibm.com>
+	Reviewed-by: Daniel Kiper <daniel.kiper@oracle.com>
+
+2025-11-06  Lars Wendler  <polynomial-c@gmx.de>
+
+	configure: Avoid bashisms
+	or else configure check doesn't succeed with non-bash shell (e.g. dash):
+
+	  checking whether to enable AMD64 as(1) feature detection... /var/tmp/portage/sys-boot/grub-2.14_rc1/work/grub-2.14~rc1/configure: 39176: test: xx86_64: unexpected operator
+	  no
+
+	and later build fails with
+
+	  /var/tmp/portage/sys-boot/grub-2.14_rc1/work/grub-2.14~rc1/grub-core/lib/libgcrypt-grub/src/hwf-x86.c: In function ‘detect_x86_gnuc’:
+	  /var/tmp/portage/sys-boot/grub-2.14_rc1/work/grub-2.14~rc1/grub-core/lib/libgcrypt-grub/src/hwf-x86.c:252:17: error: ‘HWF_INTEL_CPU’ undeclared (first use in this function)
+	    252 |       result |= HWF_INTEL_CPU;
+	        |                 ^~~~~~~~~~~~~
+
+	and other corresponding HWF_INTEL_* definitions because HAVE_CPU_ARCH_X86 was
+	erroneously not defined by configure script.
+
+	Reviewed-by: Gary Lin <glin@suse.com>
+	Reviewed-by: Sudhakar Kuppusamy <sudhakar@linux.ibm.com>
+	Reviewed-by: Avnish Chouhan <avnish@linux.ibm.com>
+	Reviewed-by: Daniel Kiper <daniel.kiper@oracle.com>
+
+2025-10-28  Daniel Kiper  <daniel.kiper@oracle.com>
+
+	Release 2.14~rc1
+
+2025-10-28  Daniel Kiper  <daniel.kiper@oracle.com>
+
+	windows: Fix symbol table generation during module conversion from PE to ELF
+	According to the System V Application Binary Interface specification [1]
+	the sections holding a symbol table, SHT_SYMTAB and SHT_DYNSYM, have to
+	have sh_info set to "One greater than the symbol table index of the last
+	local symbol (binding STB_LOCAL)". Current code converting PE images to
+	ELF files does not do that and readelf complains in following way:
+
+	  ...
+
+	  Section Headers:
+	    [Nr] Name              Type            Addr     Off    Size   ES Flg Lk Inf Al
+	    [ 0]                   NULL            00000000 000000 000000 00      0   0  0
+	    [ 1] .text             PROGBITS        00000000 000034 0014d4 00  AX  0   0  4
+	    [ 2] .data             PROGBITS        00000000 001508 000040 00  WA  0   0 32
+	    [ 3] .rdata            PROGBITS        00000000 001548 0006b8 00   A  0   0  4
+	    [ 4] .module_license   PROGBITS        00000000 001c00 000010 00      0   0  4
+	    [ 5] .bss              NOBITS          00000000 000000 000008 00  WA  0   0  4
+	    [ 6] .moddeps          PROGBITS        00000000 001c10 000010 00      0   0  4
+	    [ 7] .modname          PROGBITS        00000000 001c20 000008 00      0   0  4
+	    [ 8] .rel.text         REL             00000000 001c28 0008c8 08     11   1  4
+	    [ 9] .rel.data         REL             00000000 0024f0 000040 08     11   2  4
+	    [10] .rel.rdata        REL             00000000 002530 000070 08     11   3  4
+	    [11] .symtab           SYMTAB          00000000 0025a0 0001d0 10     12   0  4
+	    [12] .strtab           STRTAB          00000000 002770 000237 00      0   0  1
+
+	  ...
+
+	  Symbol table '.symtab' contains 29 entries:
+	     Num:    Value  Size Type    Bind   Vis      Ndx Name
+	       0: 00000000     0 NOTYPE  LOCAL  DEFAULT  UND
+	  readelf: Warning: local symbol 0 found at index >= .symtab's sh_info value of 0
+	       1: 0000144a     0 FUNC    LOCAL  DEFAULT    1 grub_mod_init
+	  readelf: Warning: local symbol 1 found at index >= .symtab's sh_info value of 0
+	       2: 000014aa     0 FUNC    LOCAL  DEFAULT    1 grub_mod_fini
+	  readelf: Warning: local symbol 2 found at index >= .symtab's sh_info value of 0
+	       3: 00000000     0 SECTION LOCAL  DEFAULT    1 .text
+	  readelf: Warning: local symbol 3 found at index >= .symtab's sh_info value of 0
+	       4: 00000000     0 SECTION LOCAL  DEFAULT    2 .data
+	  readelf: Warning: local symbol 4 found at index >= .symtab's sh_info value of 0
+	       5: 00000000     0 SECTION LOCAL  DEFAULT    5 .bss
+	  readelf: Warning: local symbol 5 found at index >= .symtab's sh_info value of 0
+	       6: 00000000     0 SECTION LOCAL  DEFAULT    3 .rdata
+	  readelf: Warning: local symbol 6 found at index >= .symtab's sh_info value of 0
+	       7: 00000000     0 NOTYPE  GLOBAL DEFAULT  UND grub_dma_get_phys
+	       8: 00000000     0 NOTYPE  GLOBAL DEFAULT  UND grub_cs5536_write_msr
+	       9: 00000000     0 NOTYPE  GLOBAL DEFAULT  UND grub_dma_free
+
+	  ...
+
+	Let's fix it...
+
+	[1] https://www.sco.com/developers/gabi/2012-12-31/contents.html
+
+	Reviewed-by: Ross Philipson <ross.philipson@oracle.com>
+	Reviewed-by: Alec Brown <alec.r.brown@oracle.com>
+
+2025-10-28  Daniel Kiper  <daniel.kiper@oracle.com>
+
+	windows: Fix relocation sections generation during module conversion from PE to ELF
+	The commit 98ad84328 (kern/dl: Check for the SHF_INFO_LINK flag in
+	grub_dl_relocate_symbols()) revealed a bug in the code converting PE
+	module images to ELF files. The missing SHF_INFO_LINK flag for SHT_REL
+	and SHT_RELA sections lead to hangs during GRUB load. This only happens
+	for the GRUB images generated on Windows platforms. The *NIX platforms
+	are not affected due to lack of PE to ELF conversion step.
+
+	This patch fixes the issue...
+
+	Reviewed-by: Ross Philipson <ross.philipson@oracle.com>
+	Reviewed-by: Alec Brown <alec.r.brown@oracle.com>
+
+2025-10-28  Andrew Hamilton  <adhamilt@gmail.com>
+
+	loader/efi/linux: Fix compile error with Clang
+	Clang will produce a warning, which is treated as an error, that
+	"vendor_defined_data" is uninitialized. This is a "zero length" array
+	member of this struct. Add conditional compile pragma to allow this to
+	compile with Clang.
+
+	Reviewed-by: Daniel Kiper <daniel.kiper@oracle.com>
+
+2025-10-28  Andrew Hamilton  <adhamilt@gmail.com>
+
+	build: Add tpm2key.asn file for reference to dist archive
+	Add the tpm2key.asn file to the dist archive for reference by end users.
+
+	Reviewed-by: Daniel Kiper <daniel.kiper@oracle.com>
+
+2025-10-28  Andrew Hamilton  <adhamilt@gmail.com>
+
+	build: Include new zstd test support files in dist archive
+	Include the two new zstd test support files in the dist archive
+	so end users can successfully run this test.
+
+	Reviewed-by: Daniel Kiper <daniel.kiper@oracle.com>
+
+2025-10-28  Andrew Hamilton  <adhamilt@gmail.com>
+
+	build: Include MAINTAINERS and SECURITY files in dist archive
+	Include the MAINTAINERS and SECURITY files in the dist archive
+	for reference in distributed archives by end users.
+
+	Reviewed-by: Daniel Kiper <daniel.kiper@oracle.com>
+
+2025-10-24  Daniel Kiper  <daniel.kiper@oracle.com>
+
+	build: Add appended signatures header file to EXTRA_DIST
+	This file was not added to EXTRA_DIST during the appended signatures merge.
+
+	Fixes: 3e4ff6ffb (appended signatures: Parse ASN1 node)
+
+	Reviewed-by: Alec Brown <alec.r.brown@oracle.com>
+
+2025-10-24  Daniel Kiper  <daniel.kiper@oracle.com>
+
+	lib/xzembed/xz_dec_stream: Replace grub_memcpy() call with memcpy()
+	Make the code consistent.
+
+	Reviewed-by: Alec Brown <alec.r.brown@oracle.com>
+
+2025-10-24  Daniel Kiper  <daniel.kiper@oracle.com>
+
+	bootstrap: Fix patching warnings
+	Currently bootstrap complains in the following way when
+	patching gnulib files:
+
+	  patching file regcomp.c
+	  Hunk #2 succeeded at 1029 with fuzz 2.
+	  Hunk #5 succeeded at 1716 with fuzz 2.
+	  patching file regexec.c
+	  patching file base64.c
+	  patching file regexec.c
+	  Hunk #1 succeeded at 807 (offset -21 lines).
+
+	Let's fix it by adding missing "\f" and amending line
+	numbers in the patches.
+
+	Reviewed-by: Alec Brown <alec.r.brown@oracle.com>
+
+2025-10-24  Yann Diorcet  <diorcet.yann@gmail.com>
+
+	tss2: Always init out buffer before calling tpm2_submit_command_real()
+	When tpm2_submit_command_real() is called for a retry, the content of
+	out buffer can already be set with previous tpm2_submit_command_real()
+	call's reply. Add a call to grub_tpm2_buffer_init() before tpm2_submit_command_real().
+
+	This solves the issues occurring during TPM_CC_Load command on the
+	integrated TPM 2.0 in Intel Elkhart Lake chip.
+
+	Reviewed-by: Daniel Kiper <daniel.kiper@oracle.com>
+
+2025-10-24  Andrew Hamilton  <adhamilt@gmail.com>
+
+	fs/ntfs: Correct next_attribute validation
+	Improved ad-hoc fuzzing coverage revealed a possible access violation
+	around line 342 of grub-core/fs/ntfs.c when accessing the attr_cur
+	pointer due to possibility of moving pointer "next" beyond of the end of
+	the valid buffer inside next_attribute. Prevent this for cases where
+	full attribute validation is not performed (such as on attribute lists)
+	by performing a sanity check on the newly calculated next pointer.
+
+	Fixes: 06914b614 (fs/ntfs: Correct attribute vs attribute list validation)
+
+	Reviewed-by: Daniel Kiper <daniel.kiper@oracle.com>
+
+2025-10-24  Michael Chang  <mchang@suse.com>
+
+	kern/ieee1275/init: Use net config for boot location instead of firmware bootpath
+	On network boots grub_ieee1275_net_config() is used to determine the
+	boot device but the path continues to be taken from the Open Firmware
+	/chosen/bootpath property. This assumes the device node follows the
+	generic IEEE 1275 syntax which is not always the case. Different drivers
+	may extend or redefine the format and GRUB may then misinterpret the
+	argument as a filename and set $prefix incorrectly.
+
+	The generic Open Firmware device path format is:
+
+	  device-name[:device-argument]
+	  device-argument := [partition][,[filename]]
+
+	For example, a bootpath such as:
+
+	  /vdevice/l-lan@30000002:speed=auto,duplex=auto,1.2.243.345,,9.8.76.543,1.2.34.5,5,5,255.255.255.0,512
+
+	does not follow this form. The section after the colon (the device-argument)
+	contains driver-specific options and network parameters, not a valid filename.
+	The GRUB interprets this string as a filename which results in $prefix being
+	set to "/", effectively losing the intended boot directory.
+
+	The firmware is not at fault here since interpretation of device nodes
+	is driver-specific. Instead, GRUB should use the filename provided in
+	the cached DHCP packet which is consistent and reliable. This is also
+	the same mechanism already used on UEFI and legacy BIOS platforms.
+
+	This patch updates grub_machine_get_bootlocation() to prefer the result
+	from grub_ieee1275_net_config() when complete and only fall back to the
+	firmware bootpath otherwise.
+
+	Reviewed-by: Avnish Chouhan <avnish@linux.ibm.com>
+	Reviewed-by: Daniel Kiper <daniel.kiper@oracle.com>
+
+2025-10-24  Lidong Chen  <lidong.chen@oracle.com>
+
+	net/tftp: Fix NULL pointer dereference in grub_net_udp_close()
+	A NULL pointer dereference can occur in grub_net_udp_close(data->sock)
+	when handling a malformed TFTP OACK packet.
+
+	This issue was discovered via fuzzing. When a malformed OACK packet
+	contains an invalid file size, "tsize", value tftp_receive() detects
+	the error and saves it via grub_error_save(&data->save_err). Later,
+	tftp_open() restores this error and calls grub_net_udp_close(data->sock)
+	assuming the socket is still valid.
+
+	However, the socket may have already been closed and set to NULL after
+	processing the final data block in tftp_receive() leading to a NULL
+	pointer dereference when attempting to close it again.
+
+	Fix it by checking if the socket is non-NULL before closing.
+
+	Reviewed-by: Daniel Kiper <daniel.kiper@oracle.com>
+	Reviewed-by: Sudhakar Kuppusamy <sudhakar@linux.ibm.com>
+
+2025-10-24  Lidong Chen  <lidong.chen@oracle.com>
+
+	net/dns: Prevent UAF and double free
+	In recv_hook(), *data->addresses is freed without being set to NULL.
+	Since *data->addresses can be cached in dns_cache[h].addresses, this
+	can lead to UAF or double free if dns_cache[h].addresses is accessed
+	or cleared later.
+
+	The fix sets *data->addresses to NULL after freeing to avoid dangling
+	pointer.
+
+	Reviewed-by: Daniel Kiper <daniel.kiper@oracle.com>
+
+2025-10-24  Lidong Chen  <lidong.chen@oracle.com>
+
+	net/bootp: Prevent a UAF in network interface unregister
+	A UAF occurs in grub_net_network_level_interface_unregister()
+	when inter->name is accessed after being freed in grub_cmd_bootp().
+	Fix it by deferring grub_free(ifaces[j].name) until after
+	grub_net_network_level_interface_unregister() completes.
+
+	Reviewed-by: Daniel Kiper <daniel.kiper@oracle.com>
+
+2025-10-24  Andrew Hamilton  <adhamilt@gmail.com>
+
+	docs: Document lsmemregions and memtools commands
+	Add documentation of the new lsmemregions command as well as
+	documenting the existing memtools module commands.
+
+	Reviewed-by: Daniel Kiper <daniel.kiper@oracle.com>
+
+2025-10-24  Leo Sandoval  <lsandova@redhat.com>
+
+	commands/memtools: Add lsmemregions command
+	Prints memory regions general information including size, number of
+	blocks, total free and total allocated memory per region. The reason
+	behind is to have a tool that shows general information about regions
+	and how fragmented the memory is at some particular time.
+
+	Below is an example showing how this tool before and after memory stress.
+
+	    grub> lsmemregions
+
+	    Region 0x78f6e000 (size 33554368 blocks 1048574 free 27325472 alloc 6232768)
+
+	    > stress_big_allocations
+	    ...
+
+	    grub> lsmemregions
+
+	    Region 0x7af8e000 (size 4032 blocks 126 free 2720 alloc 1312)
+	    Region 0x80c000 (size 81856 blocks 2558 free 81856 alloc 0)
+	    Region 0x7d165000 (size 167872 blocks 5246 free 167872 alloc 0)
+	    Region 0x7d0bf000 (size 655296 blocks 20478 free 655296 alloc 0)
+	    Region 0x7ee00000 (size 1331136 blocks 41598 free 1331136 alloc 0)
+	    Region 0x100000 (size 7385024 blocks 230782 free 7385024 alloc 0)
+	    Region 0x7af95000 (size 25382848 blocks 793214 free 25382848 alloc 0)
+	    Region 0x1780000 (size 2038357952 blocks 63698686 free 2077517536 alloc 5445568)
+
+	Reviewed-by: Andrew Hamilton <adhamilt@gmail.com>
+	Reviewed-by: Avnish Chouhan <avnish@linux.ibm.com>
+	Reviewed-by: Daniel Kiper <daniel.kiper@oracle.com>
+
+2025-10-24  Logan Gunthorpe  <logang@deltatee.com>
+
+	tests/file_filter: Add zstd tests
+	Test zstd decompression in the same way that other decompressors are tested.
+
+	Reviewed-by: Daniel Kiper <daniel.kiper@oracle.com>
+
+2025-10-24  Logan Gunthorpe  <logang@deltatee.com>
+
+	tests/file_filter: Add zstd test file
+	Add a file.zstd similar to the other compression methods and generate
+	a gpg signature with "gpg --detach-sign".
+
+	Reviewed-by: Daniel Kiper <daniel.kiper@oracle.com>
+
+2025-10-24  Logan Gunthorpe  <logang@deltatee.com>
+
+	tests/file_filter: Regenerate gpg keys
+	The "keys" file is not a valid GPG secret key so it is not possible to
+	generate new signatures.
+
+	Create a new key and use "gpg --export-secret-key" to export the key
+	and "gpg --export" to export the public key. Then resign all the
+	signatures with "gpg --detach-sign".
+
+	Reviewed-by: Daniel Kiper <daniel.kiper@oracle.com>
+
+2025-10-24  Logan Gunthorpe  <logang@deltatee.com>
+
+	io/zstdio: Implement zstdio decompression
+	Add zstd based io decompression.
+
+	Based largely on the existing xzio, implement the same features using
+	the zstd library already included in the project.
+
+	Reviewed-by: Avnish Chouhan <avnish@linux.ibm.com>
+	Reviewed-by: Daniel Kiper <daniel.kiper@oracle.com>
+
+2025-10-23  Michael Chang  <mchang@suse.com>
+
+	fs/btrfs: Update doc link for bootloader support
+	The old wiki link is obsolete and no longer updated. Change it to the
+	current documentation.
+
+	Reviewed-by: Neal Gompa <ngompa13@gmail.com>
+	Reviewed-by: Daniel Kiper <daniel.kiper@oracle.com>
+
+2025-10-23  Michael Chang  <mchang@suse.com>
+
+	docs: Add Btrfs env block and special env vars
+	Update grub.texi to describe the external environment block in the
+	reserved area of Btrfs header used for grub-reboot and savedefault, and
+	add a section documenting the saved_entry, next_entry, and env_block
+	variables.
+
+	Reviewed-by: Neal Gompa <ngompa13@gmail.com>
+	Reviewed-by: Daniel Kiper <daniel.kiper@oracle.com>
+
+2025-10-23  Michael Chang  <mchang@suse.com>
+
+	util/grub.d/00_header.in: Wire grub.cfg to use env_block when present
+	This patch extends the generated grub.cfg so that it can use the
+	external environment block when the variable env_block is defined.
+	During boot, if env_block is set, grub.cfg builds a device path for it,
+	exports the variable, and then loads its contents in addition to the
+	normal grubenv file.
+
+	When GRUB writes variables such as next_entry or saved_entry, the save
+	commands are changed to write into env_block if it is set, and to fall
+	back to the grubenv file otherwise. In this way the external environment
+	block is used automatically, and existing commands like savedefault or
+	save_env do not need to change.
+
+	Reviewed-by: Neal Gompa <ngompa13@gmail.com>
+	Reviewed-by: Daniel Kiper <daniel.kiper@oracle.com>
+
+2025-10-23  Michael Chang  <mchang@suse.com>
+
+	fs/btrfs: Add environment block to reserved header area
+	This patch reserves space for the GRUB environment block inside the
+	Btrfs header. The block is placed at an offset of GRUB_ENV_BTRFS_OFFSET,
+	256 KiB from the start of the device, and occupies one sector. To
+	protect the space, overflow guard sectors are placed before and after
+	the reserved block.
+
+	The Btrfs header already defines regions for bootloader use. By adding
+	this entry, GRUB gains a fixed and safe location to store the environment
+	block without conflicting with other structures in the header.
+
+	Add Btrfs and its reserved area information to the fs_envblk_spec table.
+	With the groundworks done in previous patches, the function is now
+	complete and working in grub-editenv.
+
+	Reviewed-by: Neal Gompa <ngompa13@gmail.com>
+	Reviewed-by: Daniel Kiper <daniel.kiper@oracle.com>
+
+2025-10-23  Michael Chang  <mchang@suse.com>
+
+	util/grub-editenv: Add probe call for external envblk
+	This patch adds the probe_fs_envblk() function to identify the root
+	filesystem and invoke fs_envblk_init() with the probed filesystem type
+	and device. This checks if the feature is available and initializes the
+	handle, fs_envblk, to access the external environment block. It avoids
+	configurations with diskfilter or cryptodisk where filesystem blocks may
+	be remapped or encrypted.
+
+	The probe is only invoked when grub-editenv is working on the default
+	environment file path. This restriction ensures that probing and
+	possible raw device access are not triggered for arbitrary user supplied
+	paths, but only for the standard grubenv file. In that case the code
+	checks if the filename equals DEFAULT_ENVBLK_PATH and then calls
+	probe_fs_envblk with fs_envblk_spec. The result is stored in the global
+	fs_envblk handle. At this stage the external environment block is only
+	detected and recorded, and the behavior of grub-editenv is unchanged.
+
+	Reviewed-by: Neal Gompa <ngompa13@gmail.com>
+	Reviewed-by: Avnish Chouhan <avnish@linux.ibm.com>
+	Reviewed-by: Daniel Kiper <daniel.kiper@oracle.com>
+
+2025-10-23  Michael Chang  <mchang@suse.com>
+
+	util/grub-editenv: Wire list_variables() to optional fs_envblk
+	This patch updates list_variables() so that it also prints entries from
+	the external environment block when one is present. The function first
+	lists all variables from the file based envblk, then iterates over the
+	external envblk and prints those as well.
+
+	The output format remains the same as before. The change makes it
+	possible to inspect variables regardless of whether they are stored in
+	the file envblk or in the reserved block.
+
+	Reviewed-by: Neal Gompa <ngompa13@gmail.com>
+	Reviewed-by: Avnish Chouhan <avnish@linux.ibm.com>
+	Reviewed-by: Sudhakar Kuppusamy <sudhakar@linux.ibm.com>
+	Reviewed-by: Daniel Kiper <daniel.kiper@oracle.com>
+
+2025-10-23  Michael Chang  <mchang@suse.com>
+
+	util/grub-editenv: Wire unset_variables() to optional fs_envblk
+	This patch updates unset_variables() so that removals are also applied
+	to the external environment block when it is present. The code opens the
+	external block, deletes the same named keys there, and then writes the
+	external block back using fs_envblk_write(). The file based envblk is
+	still updated and written as before.
+
+	Reviewed-by: Neal Gompa <ngompa13@gmail.com>
+	Reviewed-by: Avnish Chouhan <avnish@linux.ibm.com>
+	Reviewed-by: Daniel Kiper <daniel.kiper@oracle.com>
+
+2025-10-23  Michael Chang  <mchang@suse.com>
+
+	util/grub-editenv: Wire set_variables() to optional fs_envblk
+	This patch changes set_variables() so that it can use an external
+	environment block when one is present. The variable next_entry is
+	written into the external block, env_block is treated as read only, and
+	all other variables are written into the normal file based envblk.
+
+	A cleanup step is added to handle cases where GRUB at runtime writes
+	variables into the external block because file based updates are not
+	safe on a copy on write filesystem such as Btrfs. For example, the
+	savedefault command can update saved_entry, and on Btrfs GRUB will place
+	that update in the external block instead of the file envblk. If an
+	older copy remains in the external block, it would override the newer
+	value from the file envblk when GRUB first loads the file and then
+	applies the external block on top of it. To avoid this, whenever
+	a variable is updated in the file envblk, any same named key in
+	the external block is deleted.
+
+	Reviewed-by: Neal Gompa <ngompa13@gmail.com>
+	Reviewed-by: Avnish Chouhan <avnish@linux.ibm.com>
+	Reviewed-by: Daniel Kiper <daniel.kiper@oracle.com>
+
+2025-10-23  Michael Chang  <mchang@suse.com>
+
+	util/grub-editenv: Add fs_envblk write helper
+	This patch adds the function fs_envblk_write to update the reserved
+	environment block on disk. The helper takes an in memory envblk buffer
+	and writes it back to the device at the location defined by the
+	fs_envblk specification. It performs size checks and uses file sync to
+	ensure that the updated data is flushed.
+
+	The helper is also added into the fs_envblk ops table, together with the
+	open helper from the previous patch. With this change the basic input
+	and output path for an external environment block is complete. The
+	choice of which variables should be written externally will be handled
+	by later patches.
+
+	Reviewed-by: Neal Gompa <ngompa13@gmail.com>
+	Reviewed-by: Avnish Chouhan <avnish@linux.ibm.com>
+	Reviewed-by: Daniel Kiper <daniel.kiper@oracle.com>
+
+2025-10-23  Michael Chang  <mchang@suse.com>
+
+	util/grub-editenv: Add fs_envblk open helper
+	This patch adds the logic to locate and open an environment block that
+	is stored in a reserved area on the device. It introduces the function
+	fs_envblk_open() together with helper routines to read the block pointed
+	to by the env_block variable, and to create the block on disk when it
+	does not exist yet. When a block is created, the code records its
+	location inside the file based envblk by setting env_block in block list
+	syntax of offset plus size in sectors.
+
+	The env_block variable acts as a link from the file envblk to the raw
+	disk region so that later runs of grub-editenv can follow it and access
+	the external block. The helper is exposed through a small ops table
+	attached to fs_envblk so that later patches can call
+	fs_envblk->ops->open() without touching core code again. At this stage
+	variables are still stored in the file envblk and no redirection has
+	been applied.
+
+	In relation to this, the fs_envblk_spec table defines the file-system
+	specific layout of the reserved raw blocks used for environment storage.
+	It is prepared to facilitate integration in grub-editenv, with Btrfs to
+	be added in the future once its reserved area is defined.
+
+	An fs_envblk_init() helper is added to prepare it for using the ops with
+	its associated data context if the feature is available. It is not used
+	yet, but will be used later when a filesystem and its device are probed
+	to initialize the fs_envblk handle and enable access to the feature.
+
+	Reviewed-by: Neal Gompa <ngompa13@gmail.com>
+	Reviewed-by: Avnish Chouhan <avnish@linux.ibm.com>
+	Reviewed-by: Daniel Kiper <daniel.kiper@oracle.com>
+
+2025-10-23  Michael Chang  <mchang@suse.com>
+
+	tests: Add "z" length modifier printf tests
+	Add unit tests for %zd, %zu and %zx to verify size_t and ssize_t
+	formatting matches system snprintf().
+
+	Reviewed-by: Neal Gompa <ngompa13@gmail.com>
+	Reviewed-by: Daniel Kiper <daniel.kiper@oracle.com>
+
+2025-10-23  Michael Chang  <mchang@suse.com>
+
+	kern/misc: Add the "z" length modifier support
+	Add support for the "z" length modifier in the printf code. This allows
+	printing of size_t and ssize_t values using %zu, %zd and related
+	formats. The parser maps "z" to the correct integer width based on
+	sizeof(size_t).
+
+	Reviewed-by: Neal Gompa <ngompa13@gmail.com>
+	Reviewed-by: Daniel Kiper <daniel.kiper@oracle.com>
+
+2025-10-23  Gary Lin  <glin@suse.com>
+
+	disk/cryptodisk: Add --hw-accel to enable hardware acceleration
+	The --hw-accel option has been added to cryptomount to speed up
+	decryption by temporarily enabling hardware-specific instruction
+	sets (e.g., AVX, SSE) in libgcrypt.
+
+	A new feature, "feature_gcry_hw_accel", is also introduced to mark the
+	availability of the new option.
+
+	Reviewed-by: Daniel Kiper <daniel.kiper@oracle.com>
+
+2025-10-23  Gary Lin  <glin@suse.com>
+
+	libgcrypt: Add hardware acceleration for gcry_sha512
+	Enable hardware acceleration for the gcry_sha512 module when building
+	for the x86_64 EFI target.
+
+	Reviewed-by: Daniel Kiper <daniel.kiper@oracle.com>
+
+2025-10-23  Gary Lin  <glin@suse.com>
+
+	libgcrypt: Add hardware acceleration for gcry_sha256
+	Enable hardware acceleration for the gcry_sha256 module when building
+	for the x86_64 EFI target.
+
+	Reviewed-by: Daniel Kiper <daniel.kiper@oracle.com>
+
+2025-10-23  Gary Lin  <glin@suse.com>
+
+	libgcrypt: Declare the sha256 shaext function
+	There is no prototype of _gcry_sha256_transform_intel_shaext() defined
+	in the header or libgcrypt-grub/cipher/sha256.c, and gcc may complain
+	the missing-prototypes error when compiling sha256-intel-shaext.c.
+
+	Declare the prototype in sha256-intel-shaext.c to avoid the error.
+
+	Reviewed-by: Daniel Kiper <daniel.kiper@oracle.com>
+
+2025-10-23  Gary Lin  <glin@suse.com>
+
+	libgcrypt: Implement _gcry_get_hw_features()
+	Implement _gcry_get_hw_features() and enable hardware feature detection
+	for x86_64.
+
+	Reviewed-by: Daniel Kiper <daniel.kiper@oracle.com>
+
+2025-10-23  Gary Lin  <glin@suse.com>
+
+	libgcrypt: Copy sha512 x86_64 assembly files
+	Copy the selected x86_64 assembly files to support hardware
+	acceleration for sha512.
+
+	Reviewed-by: Daniel Kiper <daniel.kiper@oracle.com>
+
+2025-10-23  Gary Lin  <glin@suse.com>
+
+	libgcrypt: Copy sha256 x86_64 assembly files
+	Copy the selected x86_64 assembly files to support hardware
+	acceleration for sha256.
+
+	Reviewed-by: Daniel Kiper <daniel.kiper@oracle.com>
+
+2025-10-23  Gary Lin  <glin@suse.com>
+
+	lib/hwfeatures-gcry: Enable SSE and AVX for x86_64 EFI
+	Implement the necessary functions to dynamically enable SSE and AVX
+	on x86_64 EFI systems when the hardware is capable.
+
+	Reviewed-by: Daniel Kiper <daniel.kiper@oracle.com>
+
+2025-10-23  Gary Lin  <glin@suse.com>
+
+	lib/hwfeatures-gcry: Introduce functions to manage hardware features
+	This commit introduces the generic functions to manage the hardware
+	features in libgcrypt. These functions are stubs for future
+	platform-specific implementations:
+	  - grub_gcry_hwf_enabled() returns __gcry_use_hwf which indicates if
+	    the hardware features are enabled specifically by grub_enable_gcry_hwf(),
+	  - grub_enable_gcry_hwf() invokes the architecture specific enablement
+	    functions and sets __gcry_use_hwf to true,
+	  - grub_reset_gcry_hwf() invokes the architecture specific reset
+	    functions and sets __gcry_use_hwf to false.
+
+	Reviewed-by: Daniel Kiper <daniel.kiper@oracle.com>
+
+2025-10-23  Gary Lin  <glin@suse.com>
+
+	configure: Tweak autoconf/automake files to detect x86_64 features
+	To enable hardware acceleration, this commit ports the feature detection
+	logic from libgcrypt. This allows us to check if the compiler supports
+	specific assembly instructions, including SSSE3, Intel SHA extensions,
+	SSE4.1, AVX, AVX2, AVX512, and BMI2.
+
+	To simplify the initial implementation, support for x86_64 feature
+	detection is currently limited to the x86_64 EFI target.
+
+	Reviewed-by: Daniel Kiper <daniel.kiper@oracle.com>
+
+2025-10-23  Gary Lin  <glin@suse.com>
+
+	lib/pbkdf2: Optimize PBKDF2 by reusing HMAC handle
+	The previous PBKDF2 implementation used grub_crypto_hmac_buffer() which
+	allocates and frees an HMAC handle on every call. This approach caused
+	significant performance overhead slowing down the boot process considerably.
+
+	This commit refactors the PBKDF2 code to use the new HMAC functions
+	allowing the HMAC handle and its buffers to be allocated once and reused
+	across multiple operations. This change significantly reduces disk
+	unlocking time.
+
+	In a QEMU/OVMF test environment this patch reduced the time to unlock
+	a LUKS2 (*) partition from approximately 15 seconds to 4 seconds.
+
+	  (*) PBKDF2 SHA256 with 3454944 iterations.
+
+	Reviewed-by: Daniel Kiper <daniel.kiper@oracle.com>
+
+2025-10-23  Gary Lin  <glin@suse.com>
+
+	lib/crypto: Introduce new HMAC functions to reuse buffers
+	To enable more efficient buffer reuse for HMAC operations three new
+	functions have been introduced. This change prevents the need to
+	reallocate memory for each HMAC operation:
+	  - grub_crypto_hmac_reset(): reinitializes the hash contexts in the HMAC handle,
+	  - grub_crypto_hmac_final(): provides the final HMAC result without freeing the
+	    handle allowing it to be reused immediately,
+	  - grub_crypto_hmac_free(): deallocates the HMAC handle and its associated memory.
+
+	To further facilitate buffer reuse ctx2 is now included within the HMAC handle
+	struct and the initialization of ctx2 is moved to grub_crypto_hmac_init().
+
+	The intermediate hash states, ctx and ctx2, for the inner and outer padded
+	keys are now cached. The grub_crypto_hmac_reset() restores these cached
+	states for new operations which avoids redundant hashing of the keys.
+
+	Reviewed-by: Daniel Kiper <daniel.kiper@oracle.com>
+
+2025-10-23  Gary Lin  <glin@suse.com>
+
+	docs: Document argon2 and argon2_test modules
+	Tested-By: Waldemar Brodkorb <wbx@openadk.org>
+	Reviewed-by: Vladimir Serbinenko <phcoder@gmail.com>
+	Reviewed-by: Daniel Kiper <daniel.kiper@oracle.com>
+
+2025-10-23  Gary Lin  <glin@suse.com>
+
+	kern/misc: Implement faster grub_memcpy() for aligned buffers
+	When both "dest" and "src" are aligned, copying the data in grub_addr_t
+	sized chunks is more efficient than a byte-by-byte copy.
+
+	Also tweak __aeabi_memcpy(), __aeabi_memcpy4(), and __aeabi_memcpy8(),
+	since grub_memcpy() is not inline anymore.
+
+	Optimization for unaligned buffers was omitted to maintain code
+	simplicity and readability. The current chunk-copy optimization
+	for aligned buffers already provides a noticeable performance
+	improvement (*) for Argon2 keyslot decryption.
+
+	  (*) On my system, for a LUKS2 keyslot configured with a 1 GB Argon2
+	      memory requirement, this patch reduces the decryption time from
+	      22 seconds to 12 seconds.
+
+	Reviewed-by: Daniel Kiper <daniel.kiper@oracle.com>
+
+2025-10-21  Gary Lin  <glin@suse.com>
+
+	tests/util/grub-fs-tester: Use Argon2id for LUKS2 test
+	Given that the LUKS1 test already covers PBKDF2, the default KDF for the
+	LUKS2 test has been switched to Argon2id to ensure both algorithms are
+	validated.
+
+	Tested-By: Waldemar Brodkorb <wbx@openadk.org>
+	Reviewed-by: Vladimir Serbinenko <phcoder@gmail.com>
+	Reviewed-by: Daniel Kiper <daniel.kiper@oracle.com>
+
+2025-10-21  Gary Lin  <glin@suse.com>
+
+	tests: Integrate Argon2 tests into functional_test
+	Refactor the Argon2 tests to enable the module build and integrate the
+	tests into function_test.
+
+	Tested-By: Waldemar Brodkorb <wbx@openadk.org>
+	Reviewed-by: Vladimir Serbinenko <phcoder@gmail.com>
+	Reviewed-by: Daniel Kiper <daniel.kiper@oracle.com>
+
+2025-10-21  Gary Lin  <glin@suse.com>
+
+	tests: Import Argon2 tests from libgcrypt
+	Copy the Argon2 test function, check_argon2(), from t-kdf.c in libgcrypt
+	to grub-core/tests/argon2_test.c.
+
+	Tested-By: Waldemar Brodkorb <wbx@openadk.org>
+	Reviewed-by: Daniel Kiper <daniel.kiper@oracle.com>
+
+2025-10-21  Gary Lin  <glin@suse.com>
+
+	disk/luks2: Add Argon2 support
+	Leverage the new grub_crypto_argon2() function to add support for the
+	Argon2i and Argon2id KDFs in LUKS2.
+
+	Tested-By: Waldemar Brodkorb <wbx@openadk.org>
+	Reviewed-by: Daniel Kiper <daniel.kiper@oracle.com>
+
+2025-10-21  Gary Lin  <glin@suse.com>
+
+	argon2: Introduce grub_crypto_argon2()
+	This commit introduces grub_crypto_argon2() which leverages the
+	_gcry_kdf_*() functions from libgcrypt to provide Argon2 support.
+
+	Due to the dependency of the _gcry_kdf_*() functions, the order of
+	"ldadd" entries have to be tweaked in Makefile.util.def so that the
+	linker can discover these functions.
+
+	Reviewed-by: Vladimir Serbinenko <phcoder@gmail.com>
+	Reviewed-by: Daniel Kiper <daniel.kiper@oracle.com>
+
+2025-10-21  Gary Lin  <glin@suse.com>
+
+	libgcrypt/kdf: Fix 64-bit modulus on 32-bit platforms
+	Use grub_divmod64() for the 64-bit modulus to prevent creation of
+	special division calls such as __umoddi3() and __aeabi_uldivmod() on
+	32-bit platforms.
+
+	Reviewed-by: Daniel Kiper <daniel.kiper@oracle.com>
+
+2025-10-21  Gary Lin  <glin@suse.com>
+
+	libgcrypt/kdf: Remove unsupported KDFs
+	Clean up _gcry_kdf_*() to remove unsupported KDFs.
+
+	Reviewed-by: Daniel Kiper <daniel.kiper@oracle.com>
+
+2025-10-21  Gary Lin  <glin@suse.com>
+
+	libgcrypt/kdf: Get rid of gpg_err_code_from_errno()
+	gpg_err_code_from_errno() requires libgcrypt_wrap/mem.c which is not in
+	Makefile.utilgcry.def. This commit replaces gpg_err_code_from_errno()
+	with GPG_ERR_* to avoid the build errors.
+
+	Reviewed-by: Daniel Kiper <daniel.kiper@oracle.com>
+
+2025-10-21  Gary Lin  <glin@suse.com>
+
+	libgcrypt/kdf: Implement hash_buffers() for BLAKE2b-512
+	The hash_buffers() functions are disabled in GRUB by default but the
+	Argon2 implementation requires hash_buffers() for BLAKE2b-512.
+
+	This commit implements argon2_blake2b_512_hash_buffers() as the
+	replacement of _gcry_digest_spec_blake2b_512.hash_buffers().
+
+	Reviewed-by: Daniel Kiper <daniel.kiper@oracle.com>
+
+2025-10-21  Gary Lin  <glin@suse.com>
+
+	crypto: Update crypto.h for libgcrypt KDF functions
+	This commit introduces the necessary changes to crypto.h in preparation
+	for implementing Argon2 support via the generic KDF functions, _gcry_kdf_*():
+	  - add new GPG error types required by kdf.c,
+	  - declare _gcry_digest_spec_blake2b_512 to enable BLAKE2b-512 digest calculations,
+	  - define the gcrypt KDF algorithm IDs for Argon2,
+	  - add the prototypes of _gcry_kdf_*() functions.
+
+	Reviewed-by: Vladimir Serbinenko <phcoder@gmail.com>
+	Reviewed-by: Daniel Kiper <daniel.kiper@oracle.com>
+
+2025-10-21  Gary Lin  <glin@suse.com>
+
+	util/import_gcry: Import kdf.c for Argon2
+	The import_gcry.py script now imports kdf.c from libgcrypt. To isolate
+	the Argon2 implementation, all unrelated functions have been removed.
+
+	Reviewed-by: Daniel Kiper <daniel.kiper@oracle.com>
+
+2025-10-11  Sudhakar Kuppusamy  <sudhakar@linux.ibm.com>
+
+	commands/menuentry: Fix for out of bound access
+	A menu entry with an empty title leads to an out-of-bounds access at
+	"ch = src[len - 1]", i.e., "src" is empty and "len" is zero. So, fixing
+	this by checking the menu entry title length and throwing an error if
+	the length is zero.
+
+	Reviewed-by: Daniel Kiper <daniel.kiper@oracle.com>
+
+2025-10-11  Gary Lin  <glin@suse.com>
+
+	tests/tpm2_key_protector_test: Add a test for PCR Capping
+	A test is introduced to cap PCR 1 and track the PCR 1 value before and
+	after key unsealing.
+
+	Reviewed-by: Stefan Berger <stefanb@linux.ibm.com>
+	Reviewed-by: Sudhakar Kuppusamy <sudhakar@linux.ibm.com>
+	Reviewed-by: Daniel Kiper <daniel.kiper@oracle.com>
+
+2025-10-11  Gary Lin  <glin@suse.com>
+
+	tpm2_key_protector: Support PCR capping
+	To prevent a sealed key from being unsealed again, a common and
+	straightforward method is to "cap" the key by extending the associated
+	PCRs. When the PCRs associated with the sealed key are extended, TPM will
+	be unable to unseal the key, as the PCR values required for unsealing no
+	longer match, effectively rendering the key unusable until the next
+	system boot or a state where the PCRs are reset to their expected values.
+
+	To cap a specific set of PCRs, simply append the argument '-c pcr_list'
+	to the tpm2_key_protector command. Upon successfully unsealing the key,
+	the TPM2 key protector will then invoke tpm2_protector_cap_pcrs(). This
+	function extends the selected PCRs with an EV_SEPARATOR event,
+	effectively "capping" them. Consequently, the associated key cannot be
+	unsealed in any subsequent attempts until these PCRs are reset to their
+	original, pre-capped state, typically occurring upon the next system
+	boot.
+
+	Reviewed-by: Stefan Berger <stefanb@linux.ibm.com>
+	Reviewed-by: Sudhakar Kuppusamy <sudhakar@linux.ibm.com>
+	Reviewed-by: Daniel Kiper <daniel.kiper@oracle.com>
+
+2025-10-11  Gary Lin  <glin@suse.com>
+
+	tss2: Implement grub_tcg2_cap_pcr() for emu
+	Since there is no system firmware for grub-emu, the TPM2_PCR_Event
+	command becomes the only choice to implement grub_tcg2_cap_pcr().
+
+	Reviewed-by: Stefan Berger <stefanb@linux.ibm.com>
+	Reviewed-by: Sudhakar Kuppusamy <sudhakar@linux.ibm.com>
+	Reviewed-by: Daniel Kiper <daniel.kiper@oracle.com>
+
+2025-10-11  Gary Lin  <glin@suse.com>
+
+	tss2: Implement grub_tcg2_cap_pcr() for ieee1275
+	This commit implements grub_tcg2_cap_pcr() for ieee1275 with the
+	firmware function, 2hash-ext-log, to extend the target PCR with an
+	EV_SEPARATOR event and record the event into the TPM event log.
+
+	To avoid duplicate code, ibmvtpm_2hash_ext_log() is moved to tcg2.c
+	and exported as a global function.
+
+	Reviewed-by: Daniel Kiper <daniel.kiper@oracle.com>
+
+2025-10-11  Gary Lin  <glin@suse.com>
+
+	tss2: Implement grub_tcg2_cap_pcr() for EFI
+	This commit implements grub_tcg2_cap_pcr() for EFI by using the UEFI
+	TCG2 protocol, HashLogExtendEvent, to extend the specified PCR with an
+	EV_SEPARATOR event and ensure the event will be recorded properly in the
+	TPM event log.
+
+	Reviewed-by: Stefan Berger <stefanb@linux.ibm.com>
+	Reviewed-by: Sudhakar Kuppusamy <sudhakar@linux.ibm.com>
+	Reviewed-by: Daniel Kiper <daniel.kiper@oracle.com>
+
+2025-10-11  Gary Lin  <glin@suse.com>
+
+	tss2: Introduce grub_tcg2_cap_pcr()
+	This commit introduces the definition of grub_tcg2_cap_pcr(), a new
+	function designed to enhance the security of sealed keys. Its primary
+	purpose is to "cap" a specific PCR by extending it with an EV_SEPARATOR
+	event. This action cryptographically alters the PCR value, making it
+	impossible to unseal any key that was previously sealed to the original
+	PCR state. Consequently, the sealed key remains protected against
+	unauthorized unsealing attempts until the associated PCRs are reset to
+	their initial configuration, typically occurring during a subsequent
+	system boot.
+
+	Reviewed-by: Stefan Berger <stefanb@linux.ibm.com>
+	Reviewed-by: Sudhakar Kuppusamy <sudhakar@linux.ibm.com>
+	Reviewed-by: Daniel Kiper <daniel.kiper@oracle.com>
+
+2025-10-11  Gary Lin  <glin@suse.com>
+
+	tss2: Add TPM2_PCR_Event command
+	The TPM2_PCR_Event command is introduced to tss2 to allow the user to
+	extend a specific PCR. The related data structure and unmarshal function
+	are also introduced.
+
+	However, simply invoking TPM2_PCR_Event does not automatically record
+	the event into the TPM event log. The TPM event log is primarily
+	maintained by the system firmware (e.g., BIOS/UEFI). Therefore, for most
+	standard use cases, the recommended method for extending PCRs and
+	ensuring proper event logging is to utilize the system firmware
+	functions.
+
+	There are specific scenarios where direct use of TPM2_PCR_Event becomes
+	necessary. For instance, in environments lacking system firmware support
+	for PCR extension, such as the grub-emu, TPM2_PCR_Event serves as the
+	only available method to extend PCRs.
+
+	Reviewed-by: Sudhakar Kuppusamy <sudhakar@linux.ibm.com>
+	Reviewed-by: Daniel Kiper <daniel.kiper@oracle.com>
+
+2025-10-11  Thomas Zimmermann  <tzimmermann@suse.de>
+
+	loader/i386/linux: Transfer EDID information to kernel
+	The Linux kernel's struct bootparams provides a field at offset 0x140
+	for storing an EDID header. Copy the video adapter's data to the field.
+
+	The edid_info field was added in 2003 (see "[FBDEV] EDID support from
+	OpenFirmware on PPC platoforms and from the BIOS on intel platforms."),
+	but only got useable in 2004 (see "[PATCH] Fix EDID_INFO in zero-page").
+	The boot protocol was at version 2.03 at that time.
+
+	The field was never used much, but with the recent addition of the efidrm
+	and vesadrm drivers to the kernel, it becomes much more useful. As with
+	the initial screen setup, these drivers can make use of the provided
+	EDID information for basic display output.
+
+	Reviewed-by: Neal Gompa <ngompa13@gmail.com>
+	Reviewed-by: Michael Chang <mchang@suse.com>
+	Reviewed-by: Daniel Kiper <daniel.kiper@oracle.com>
+
+2025-10-11  Dave Vasilevsky  <dave@vasilevsky.ca>
+
+	fs/hfsplus: Allow reading files created by Mac OS 9
+	The "permissions" field of hfsplus files is only used by Mac OS X. This
+	causes GRUB to skip reading files created by Mac OS 9, since their
+	file mode is read as unknown. Instead, assume files with zero mode
+	are regular files.
+
+	From Technote 1150:
+
+	  The traditional Mac OS implementation of HFS Plus does not use the
+	  permissions field. Files created by traditional Mac OS have the
+	  entire field set to 0.
+
+	Reviewed-by: Daniel Kiper <daniel.kiper@oracle.com>
+
+2025-10-11  Sridhar Markonda  <sridharm@linux.ibm.com>
+
+	docs: Fix build warnings in libgcrypt and blsuki doc
+	Following warnings are thrown during libgrcypt and bluski doc build:
+
+	  grub.texi:4744: warning: node next pointer for `gcry_arcfour_module' is `gcry_blake2_module' but next is `gcry_aria_module' in menu
+	  grub.texi:4744: warning: node prev pointer for `gcry_arcfour_module' is `gcry_aria_module' but prev is `functional_test_module' in menu
+	  grub.texi:4751: warning: node prev pointer for `gcry_blake2_module' is `gcry_arcfour_module' but prev is `gcry_aria_module' in menu
+	  grub.texi:8532: warning: node next pointer for `trust' is `unset' but next is `uki' in menu
+	  grub.texi:8549: warning: node next pointer for `unset' is `uki' but next is `verify_detached' in menu
+	  grub.texi:8549: warning: node prev pointer for `unset' is `trust' but prev is `uki' in menu
+	  grub.texi:8557: warning: node next pointer for `uki' is `verify_detached' but next is `unset' in menu
+	  grub.texi:8557: warning: node prev pointer for `uki' is `unset' but prev is `trust' in menu
+	  grub.texi:8600: warning: node prev pointer for `verify_detached' is `uki' but prev is `unset' in menu
+
+	Fix order of gcry_aria_module and unset nodes.
+
+	Reviewed-by: Andrew Hamilton <adhamilt@gmail.com>
+	Reviewed-by: Sudhakar Kuppusamy <sudhakar@linux.ibm.com>
+	Reviewed-by: Avnish Chouhan <avnish@linux.ibm.com>
+	Reviewed-by: Daniel Kiper <daniel.kiper@oracle.com>
+
+2025-10-11  Srish Srinivasan  <ssrish@linux.ibm.com>
+
+	kern/command,commands/extcmd: Perform explicit NULL check in both the unregister helpers
+	During command registration, grub_register_command_prio() returns
+	a 0 when there is a failure in memory allocation. In such a situation,
+	calls to grub_unregister_{command(), extcmd()} during command
+	unregistration will result in dereferencing a NULL pointer.
+
+	Perform explicit NULL check in both unregister helpers to prevent
+	undefined behaviour due to a NULL pointer dereference.
+
+	Reviewed-by: Sudhakar Kuppusamy <sudhakar@linux.ibm.com>
+	Reviewed-by: Stefan Berger <stefanb@linux.ibm.com>
+	Reviewed-by: Daniel Kiper <daniel.kiper@oracle.com>
+
+2025-10-11  Luca Boccassi  <luca.boccassi@gmail.com>
+
+	commands/efi/tpm: Call get_active_pcr_banks() only with TCG2 1.1 or newer
+	The call was added in the 1.1 revision of the spec, 1.0 does
+	not have it, and there are some machines out there with a TPM2
+	and a UEFI firmware that only supports version 1.0, so the
+	call fails in those cases. Check the reported version before
+	calling get_active_pcr_banks().
+
+	See Table 4 in section 6.2 of the TCG EFI Protocol Specification:
+
+	  https://trustedcomputinggroup.org/wp-content/uploads/EFI-Protocol-Specification-rev13-160330final.pdf
+
+	Fixes: f326c5c47 (commands/bli: Set LoaderTpm2ActivePcrBanks runtime variable)
+
+	Reviewed-by: Andrew Hamilton <adhamilt@gmail.com>
+	Reviewed-by: Daniel Kiper <daniel.kiper@oracle.com>
+
+2025-10-11  Leo Sandoval  <lsandova@redhat.com>
+
+	kern: Include function name on debug and error print functions
+	With the following change, we see standard (grub_dprintf) and
+	error (grub_error) logs with the function name embedded (see below)
+	into the log which is particular useful when debugging:
+
+	  commands/efi/tpm.c:grub_tpm_measure:281:tpm: log_event, pcr = 8, size = 0xb,
+
+	Including one more field on the print log impacts the binary sizes
+	and in turn their respective distro packages. For Fedora rpm packages
+	the increase is 20k approximately.
+
+	Reviewed-by: Daniel Kiper <daniel.kiper@oracle.com>
+
+2025-10-11  Peter Jones  <pjones@redhat.com>
+
+	kern: Make grub_error() more verbose
+	Reviewed-by: Daniel Kiper <daniel.kiper@oracle.com>
+
+2025-10-11  Michael Chang  <mchang@suse.com>
+
+	net/tcp: Fix TCP port number reused on reboot
+	GRUB's TCP stack assigns source ports for outgoing connections starting
+	at 21550 and increments sequentially by 1 (e.g., 21550, 21551, ...).
+	While this generally works, it can lead to failures if the system
+	reboots rapidly and reuses the same source port too soon.
+
+	This issue was observed on powerpc-ieee1275 platforms using CAS (Client
+	Architecture Support) reboot. In such cases, loading the initrd over
+	HTTP may fail with connection timeouts. Packet captures show the failed
+	connections are flagged as "TCP Port Number Reused" by Wireshark.
+
+	The root cause is that GRUB reuses the same port shortly after reboot,
+	while the server may still be tracking the previous connection in
+	TIME_WAIT. This can result in the server rejecting the connection
+	attempt or responding with a stale ACK or RST, leading to handshake
+	failure.
+
+	This patch fixes the issue by introducing a time based source port
+	selection strategy. Instead of always starting from port 21550, GRUB now
+	computes an initial base port based on the current RTC time, divided
+	into 5 minute windows. The purpose of this time based strategy is to
+	ensure that GRUB avoids reusing the same source port within a 5 minute
+	window, thereby preventing collisions with stale server side connection
+	tracking that could interfere with a new TCP handshake.
+
+	A step size of 8 ensures that the same port will not be reused across
+	reboots unless GRUB opens more than 8 TCP connections per second on
+	average, something that is highly unlikely. In typical usage, a GRUB
+	boot cycle lasts about 15 seconds and may open fewer than 100
+	connections total, well below the reuse threshold. This makes the
+	approach robust against short reboot intervals while keeping the logic
+	simple and deterministic.
+
+	Reviewed-by: Sudhakar Kuppusamy <sudhakar@linux.ibm.com>
+	Reviewed-by: Daniel Kiper <daniel.kiper@oracle.com>
+
+2025-10-11  Sudhakar Kuppusamy  <sudhakar@linux.ibm.com>
+
+	docs/grub: Document appended signature
+	This explains how appended signatures can be used to form part of
+	a secure boot chain, and documents the commands and variables
+	introduced.
+
+	Reviewed-by: Stefan Berger <stefanb@linux.ibm.com>
+	Reviewed-by: Avnish Chouhan <avnish@linux.ibm.com>
+	Reviewed-by: Daniel Kiper <daniel.kiper@oracle.com>
+
+2025-10-11  Sudhakar Kuppusamy  <sudhakar@linux.ibm.com>
+
+	docs/grub: Document signing GRUB with an appended signature
+	Signing GRUB for firmware that verifies an appended signature is a
+	bit fiddly. I don't want people to have to figure it out from scratch
+	so document it here.
+
+	Reviewed-by: Stefan Berger <stefanb@linux.ibm.com>
+	Reviewed-by: Avnish Chouhan <avnish@linux.ibm.com>
+	Reviewed-by: Daniel Kiper <daniel.kiper@oracle.com>
+
+2025-10-11  Daniel Axtens  <dja@axtens.net>
+
+	docs/grub: Document signing GRUB under UEFI
+	Before adding information about how GRUB is signed with an appended
+	signature scheme, it's worth adding some information about how it
+	can currently be signed for UEFI.
+
+	Reviewed-by: Stefan Berger <stefanb@linux.ibm.com>
+	Reviewed-by: Avnish Chouhan <avnish@linux.ibm.com>
+	Reviewed-by: Daniel Kiper <daniel.kiper@oracle.com>
+
+2025-10-11  Sudhakar Kuppusamy  <sudhakar@linux.ibm.com>
+
+	appended signatures: Verification tests
+	These tests are run through all_functional_test and test a range
+	of commands and behaviours.
+
+	Reviewed-by: Avnish Chouhan <avnish@linux.ibm.com>
+	Reviewed-by: Daniel Kiper <daniel.kiper@oracle.com>
+
+2025-10-11  Sudhakar Kuppusamy  <sudhakar@linux.ibm.com>
+
+	appended signatures: GRUB commands to manage the hashes
+	Introducing the following GRUB commands to manage certificate/binary
+	hashes.
+
+	  1. append_list_dbx:
+	      Show the list of distrusted certificates and binary/certificate
+	      hashes from the dbx list.
+	  2. append_add_db_hash:
+	      Add the trusted binary hash to the db list.
+	  3. append_add_dbx_hash:
+	      Add the distrusted certificate/binary hash to the dbx list.
+
+	Note that if signature verification (check_appended_signatures) is set to yes,
+	the append_add_db_hash and append_add_dbx_hash commands only accept the file
+	‘hash_file’ that is signed with an appended signature.
+
+	Tested-by: Sridhar Markonda <sridharm@linux.ibm.com>
+	Reviewed-by: Avnish Chouhan <avnish@linux.ibm.com>
+	Reviewed-by: Daniel Kiper <daniel.kiper@oracle.com>
+
+2025-10-11  Sudhakar Kuppusamy  <sudhakar@linux.ibm.com>
+
+	appended signatures: GRUB commands to manage the certificates
+	Introducing the following GRUB commands to manage the certificates.
+
+	 1. append_list_db:
+	      Show the list of trusted certificates from the db list
+	 2. append_add_db_cert:
+	      Add the trusted certificate to the db list
+	 3. append_add_dbx_cert:
+	      Add the distrusted certificate to the dbx list
+	 4. append_verify:
+	      Verify the signed file using db list
+
+	Note that if signature verification (check_appended_signatures) is set to yes,
+	the append_add_db_cert and append_add_dbx_cert commands only accept the file
+	‘X509_certificate’ that is signed with an appended signature.
+
+	Tested-by: Sridhar Markonda <sridharm@linux.ibm.com>
+	Reviewed-by: Avnish Chouhan <avnish@linux.ibm.com>
+	Reviewed-by: Daniel Kiper <daniel.kiper@oracle.com>
+
+2025-10-11  Sudhakar Kuppusamy  <sudhakar@linux.ibm.com>
+
+	appended signatures: Using db and dbx lists for signature verification
+	Signature verification: verify the kernel against lists of hashes that are
+	either in dbx or db list. If it is not in the dbx list then the trusted keys
+	from the db list are used to verify the signature.
+
+	Reviewed-by: Avnish Chouhan <avnish@linux.ibm.com>
+	Reviewed-by: Daniel Kiper <daniel.kiper@oracle.com>
+
+2025-10-11  Sudhakar Kuppusamy  <sudhakar@linux.ibm.com>
+
+	appended signatures: Create db and dbx lists
+	If secure boot is enabled with static key management mode, the trusted
+	certificates will be extracted from the GRUB ELF Note and added to db list.
+
+	If secure boot is enabled with dynamic key management mode, the trusted
+	certificates and certificate/binary hash will be extracted from the PKS
+	and added to db list. The distrusted certificates, certificate/binary hash
+	are read from the PKS and added to dbx list. Both dbx and db lists usage is
+	added by a subsequent patch.
+
+	Note:
+	- If db does not exist in the PKS storage, then read the static keys as a db
+	  default keys from the GRUB ELF Note and add them into the db list.
+	- If the certificate or the certificate hash exists in the dbx list, then do not
+	  add that certificate/certificate hash to the db list.
+
+	Reviewed-by: Avnish Chouhan <avnish@linux.ibm.com>
+	Reviewed-by: Daniel Kiper <daniel.kiper@oracle.com>
+
+2025-10-11  Sudhakar Kuppusamy  <sudhakar@linux.ibm.com>
+
+	appended signatures: Introducing key management environment variable
+	Introducing the appended signature key management environment variable. It is
+	automatically set to either "static" or "dynamic" based on the Platform KeyStore.
+
+	"static": Enforce static key management signature verification. This is the
+	          default. When the GRUB is locked down, user cannot change the value
+	          by setting the appendedsig_key_mgmt variable back to "dynamic".
+
+	"dynamic": Enforce dynamic key management signature verification. When the GRUB
+	           is locked down, user cannot change the value by setting the
+	           appendedsig_key_mgmt variable back to "static".
+
+	Reviewed-by: Avnish Chouhan <avnish@linux.ibm.com>
+	Reviewed-by: Daniel Kiper <daniel.kiper@oracle.com>
+
+2025-10-11  Sudhakar Kuppusamy  <sudhakar@linux.ibm.com>
+
+	powerpc/ieee1275: Read the db and dbx secure boot variables
+	Enhancing the infrastructure to enable the Platform Keystore (PKS) feature,
+	which provides access to the SB_VERSION, db, and dbx secure boot variables
+	from PKS.
+
+	If PKS is enabled, it will read secure boot variables such as db and dbx
+	from PKS and extract EFI Signature List (ESL) from it. The ESLs would be
+	saved in the Platform Keystore buffer, and the appendedsig module would
+	read it later to extract the certificate's details from ESL.
+
+	In the following scenarios, static key management mode will be activated:
+	 1. When Secure Boot is enabled with static key management mode
+	 2. When SB_VERSION is unavailable but Secure Boot is enabled
+	 3. When PKS support is unavailable but Secure Boot is enabled
+
+	Note:
+
+	 SB_VERSION: Key Management Mode
+	 1 - Enable dynamic key management mode. Read the db and dbx variables from PKS,
+	     and use them for signature verification.
+	 0 - Enable static key management mode. Read keys from the GRUB ELF Note and
+	     use it for signature verification.
+
+	Reviewed-by: Avnish Chouhan <avnish@linux.ibm.com>
+	Reviewed-by: Daniel Kiper <daniel.kiper@oracle.com>
+
+2025-10-11  Sudhakar Kuppusamy  <sudhakar@linux.ibm.com>
+
+	appended signatures: Support verifying appended signatures
+	Building on the parsers and the ability to embed X.509 certificates, as well
+	as the existing gcrypt functionality, add a module for verifying appended
+	signatures.
+
+	This includes a signature verifier that requires that the Linux kernel and
+	GRUB modules have appended signatures for verification.
+
+	Signature verification must be enabled by setting check_appended_signatures.
+	If secure boot is enabled with enforce mode when the appendedsig module is
+	loaded, signature verification will be enabled, and trusted keys will be
+	extracted from the GRUB ELF Note and stored in the db and locked automatically.
+
+	Reviewed-by: Avnish Chouhan <avnish@linux.ibm.com>
+	Reviewed-by: Daniel Kiper <daniel.kiper@oracle.com>
+
+2025-10-11  Sudhakar Kuppusamy  <sudhakar@linux.ibm.com>
+
+	powerpc/ieee1275: Enter lockdown based on /ibm, secure-boot
+	Read secure boot mode from 'ibm,secure-boot' property and if the secure boot
+	mode is set to 2 (enforce), enter lockdown. Else it is considered as disabled.
+	There are three secure boot modes. They are
+
+	0 - disabled
+	     No signature verification is performed. This is the default.
+	1 - audit
+	     Signature verification is performed and if signature verification fails,
+	     display the errors and allow the boot to continue.
+	2 - enforce
+	     Lockdown the GRUB. Signature verification is performed and if signature
+	     verification fails, display the errors and stop the boot.
+
+	Now, only support disabled and enforce.
+
+	Reviewed-by: Stefan Berger <stefanb@linux.ibm.com>
+	Reviewed-by: Avnish Chouhan <avnish@linux.ibm.com>
+	Reviewed-by: Daniel Kiper <daniel.kiper@oracle.com>
+
+2025-10-11  Sudhakar Kuppusamy  <sudhakar@linux.ibm.com>
+
+	appended signatures: Parse X.509 certificates
+	This code allows us to parse:
+
+	 - X.509 certificates: at least enough to verify the signatures on the PKCS#7
+	   messages. We expect that the certificates embedded in GRUB will be leaf
+	   certificates, not CA certificates. The parser enforces this.
+
+	 - X.509 certificates support the Extended Key Usage extension and handle it by
+	   verifying that the certificate has a Code Signing usage.
+
+	Signed-off-by: Javier Martinez Canillas <javierm@redhat.com> # EKU support
+	Reported-by: Michal Suchanek <msuchanek@suse.com> # key usage issue
+	Reviewed-by: Avnish Chouhan <avnish@linux.ibm.com>
+	Reviewed-by: Daniel Kiper <daniel.kiper@oracle.com>
+
+2025-10-11  Sudhakar Kuppusamy  <sudhakar@linux.ibm.com>
+
+	appended signatures: Parse PKCS#7 signed data
+	This code allows us to parse:
+
+	 - PKCS#7 signed data messages. Only a single signer info is supported, which
+	   is all that the Linux sign-file utility supports creating out-of-the-box.
+	   Only RSA, SHA-256 and SHA-512 are supported. Any certificate embedded in
+	   the PKCS#7 message will be ignored.
+
+	Reviewed-by: Avnish Chouhan <avnish@linux.ibm.com>
+	Reviewed-by: Daniel Kiper <daniel.kiper@oracle.com>
+
+2025-10-11  Sudhakar Kuppusamy  <sudhakar@linux.ibm.com>
+
+	appended signatures: Parse ASN1 node
+	This code allows us to parse ASN1 node and allocating memory to store it.
+	It will work for anything where the size libtasn1 returns is right:
+	 - Integers
+	 - Octet strings
+	 - DER encoding of other structures
+
+	It will _not_ work for things where libtasn1 size requires adjustment:
+	 - Strings that require an extra NULL byte at the end
+	 - Bit strings because libtasn1 returns the length in bits, not bytes.
+
+	If the function returns a non-NULL value, the caller must free it.
+
+	Reviewed-by: Stefan Berger <stefanb@linux.ibm.com>
+	Reviewed-by: Avnish Chouhan <avnish@linux.ibm.com>
+	Reviewed-by: Daniel Kiper <daniel.kiper@oracle.com>
+
+2025-10-11  Sudhakar Kuppusamy  <sudhakar@linux.ibm.com>
+
+	appended signatures: Import GNUTLS's ASN.1 description files
+	In order to parse PKCS#7 messages and X.509 certificates with libtasn1, we need
+	some information about how they are encoded. We get these from GNUTLS, which has
+	the benefit that they support the features we need and are well tested.
+
+	The GNUTLS files are from:
+
+	- https://github.com/gnutls/gnutls/blob/master/lib/gnutls.asn
+	- https://github.com/gnutls/gnutls/blob/master/lib/pkix.asn
+
+	The GNUTLS license is LGPLv2.1+, which is GPLv3 compatible, allowing us to import
+	it without issue.
+
+	Reviewed-by: Stefan Berger <stefanb@linux.ibm.com>
+	Reviewed-by: Avnish Chouhan <avnish@linux.ibm.com>
+	Reviewed-by: Daniel Kiper <daniel.kiper@oracle.com>
+
+2025-10-11  Sudhakar Kuppusamy  <sudhakar@linux.ibm.com>
+
+	grub-install: Support embedding x509 certificates
+	To support verification of appended signatures, we need a way to embed the
+	necessary public keys. Existing appended signature schemes in the Linux kernel
+	use X.509 certificates, so allow certificates to be embedded in the GRUB core
+	image in the same way as PGP keys.
+
+	Reviewed-by: Stefan Berger <stefanb@linux.ibm.com>
+	Reviewed-by: Avnish Chouhan <avnish@linux.ibm.com>
+	Reviewed-by: Daniel Kiper <daniel.kiper@oracle.com>
+
+2025-10-11  Sudhakar Kuppusamy  <sudhakar@linux.ibm.com>
+
+	pgp: Rename OBJ_TYPE_PUBKEY to OBJ_TYPE_GPG_PUBKEY
+	Prior to the addition of the X.509 public key support for appended signature,
+	current PGP signature relied on the GPG public key. Changing the enum name
+	from "OBJ_TYPE_PUBKEY" to "OBJ_TYPE_GPG_PUBKEY" to differentiate between x509
+	certificate based appended signature and GPG certificate based PGP signature.
+
+	Reviewed-by: Stefan Berger <stefanb@linux.ibm.com>
+	Reviewed-by: Avnish Chouhan <avnish@linux.ibm.com>
+	Reviewed-by: Daniel Kiper <daniel.kiper@oracle.com>
+
+2025-10-11  Daniel Axtens  <dja@axtens.net>
+
+	crypto: Move storage for grub_crypto_pk_* to crypto.c
+	The way gcry_rsa and friends (the asymmetric ciphers) are loaded for the
+	pgp module is a bit quirky.
+
+	include/grub/crypto.h contains:
+	  extern struct gcry_pk_spec *grub_crypto_pk_rsa;
+
+	commands/pgp.c contains the actual storage:
+	  struct gcry_pk_spec *grub_crypto_pk_rsa;
+
+	And the module itself saves to the storage in pgp.c:
+	  GRUB_MOD_INIT(gcry_rsa)
+	  {
+	    grub_crypto_pk_rsa = &_gcry_pubkey_spec_rsa;
+	  }
+
+	This is annoying: gcry_rsa now has a dependency on pgp!
+
+	We want to be able to bring in gcry_rsa without bringing in PGP, so move the
+	storage to crypto.c.
+
+	Previously, gcry_rsa depended on pgp and mpi. Now it depends on crypto and mpi.
+	As pgp depends on crypto, this doesn't add any new module dependencies using
+	the PGP verfier.
+
+	[FWIW, the story is different for the symmetric ciphers. cryptodisk and friends
+	(zfs encryption etc) use grub_crypto_lookup_cipher_by_name() to get a cipher
+	handle. That depends on grub_ciphers being populated by people calling
+	grub_cipher_register. import_gcry.py ensures that the symmetric ciphers call it.]
+
+	Reviewed-by: Stefan Berger <stefanb@linux.ibm.com>
+	Reviewed-by: Vladimir Serbinenko <phcoder@gmail.com>
+	Reviewed-by: Avnish Chouhan <avnish@linux.ibm.com>
+	Reviewed-by: Daniel Kiper <daniel.kiper@oracle.com>
+
+2025-10-11  Sudhakar Kuppusamy  <sudhakar@linux.ibm.com>
+
+	powerpc/ieee1275: Add support for signing GRUB with an appended signature
+	Add infrastructure to allow firmware to verify the integrity of GRUB
+	by use of a Linux-kernel-module-style appended signature. We initially
+	target powerpc-ieee1275, but the code should be extensible to other
+	platforms.
+
+	Usually these signatures are appended to a file without modifying the
+	ELF file itself. (This is what the 'sign-file' tool does, for example.)
+	The verifier loads the signed file from the file system and looks at the
+	end of the file for the appended signature. However, on powerpc-ieee1275
+	platforms, the bootloader is often stored directly in the PReP partition
+	as raw bytes without a file-system. This makes determining the location
+	of an appended signature more difficult.
+
+	To address this, we add a new ELF Note.
+
+	The name field of shall be the string "Appended-Signature", zero-padded
+	to 4 byte alignment. The type field shall be 0x41536967 (the ASCII values
+	for the string "ASig"). It must be the final section in the ELF binary.
+
+	The description shall contain the appended signature structure as defined
+	by the Linux kernel. The description will also be padded to be a multiple
+	of 4 bytes. The padding shall be added before the appended signature
+	structure (not at the end) so that the final bytes of a signed ELF file
+	are the appended signature magic.
+
+	A subsequent patch documents how to create a GRUB core.img validly signed
+	under this scheme.
+
+	Reviewed-by: Stefan Berger <stefanb@linux.ibm.com>
+	Reviewed-by: Avnish Chouhan <avnish@linux.ibm.com>
+	Reviewed-by: Daniel Kiper <daniel.kiper@oracle.com>
+
+2025-09-10  Anaëlle Cazuc  <acazuc@acazuc.fr>
+
+	lib/b64dec: Use grub_size_t instead of size_t for _gpgrt_b64dec_proc() function definition
+	On some targets, size_t and grub_size_t may not be the same type
+	(unsigned long / unsigned int). This breaks the compilation because the
+	definition of _gpgrt_b64dec_proc() differs from gpgrt_b64dec_proc()
+	declaration. Fix it by using grub_size_t in the _gpgrt_b64dec_proc()
+	definition.
+
+	Reviewed-by: Daniel Kiper <daniel.kiper@oracle.com>
+
+2025-09-10  Anaëlle Cazuc  <acazuc@acazuc.fr>
+
+	util/grub-mkimagexx: Fix riscv32 relocation offset
+	When using grub-mkrescue for a riscv32 target, an invalid implicit cast
+	on the offset calculation produces an error during the relocation process:
+
+	  grub-mkrescue: error: target XXX not reachable from pc=fc.
+
+	This patch adds an explicit grub_int64_t cast to compute the offset
+	as a 64-bit subtraction.
+
+	Reviewed-by: Daniel Kiper <daniel.kiper@oracle.com>
+
+2025-09-10  Andrew Hamilton  <adhamilt@gmail.com>
+
+	libgcrypt: Allow GRUB to build with Clang
+	Attempts to build GRUB with Clang were failing due to errors such as:
+
+	  error: redefinition of typedef 'gcry_md_hd_t' is a C11 feature
+
+	Correct this by adding a compiler pragma to disable the Clang
+	"typedef-redefinition" warnings. This required an update to
+	include/grub/crypto.h and the util/import_gcry.py script to add the
+	pragma to libgcrypt-grub's types.h due to u16 and similar types.
+
+	Reviewed-by: Daniel Kiper <daniel.kiper@oracle.com>
+
+2025-09-10  Andrew Hamilton  <adhamilt@gmail.com>
+
+	tests: Add test ISO files to dist package
+	Add test ISO files to dist package to allow ISO test to pass.
+
+	Reviewed-by: Daniel Kiper <daniel.kiper@oracle.com>
+
+2025-09-10  Vladimir Serbinenko  <phcoder@gmail.com>
+
+	tests: Test dates outside of 32-bit Unix range
+	Add tests outside the date range possible with 32-bit time calculation.
+
+	Reviewed-by: Daniel Kiper <daniel.kiper@oracle.com>
+
+2025-09-10  Vladimir Serbinenko  <phcoder@gmail.com>
+
+	lib/datetime: Support dates outside of 1901..2038 range
+	Fixes: https://savannah.gnu.org/bugs/?63894
+	Fixes: https://savannah.gnu.org/bugs/?66301
+
+	Reviewed-by: Daniel Kiper <daniel.kiper@oracle.com>
+
+2025-09-04  Andrew Hamilton  <adhamilt@gmail.com>
+
+	bootstrap: Ensure shallow gnulib clone works on newer git
+	Update the bootstrap script to be compatible with newer versions of git
+	that changed the "git clone -h" output from containing:
+
+	  --depth
+
+	to:
+
+	  --[no-]depth
+
+	This bootstrap script is pulled the latest gnulib version from gnulib
+	git, commit 9a1a6385 (Silence 'time-stamp' warnings with bleeding-edge
+	Emacs.). This change avoids a full clone on gnulib, saving something
+	like 50 MB.
+
+	Fixes: https://savannah.gnu.org/bugs/?66357
+
+	Reviewed-by: Daniel Kiper <daniel.kiper@oracle.com>
+
+2025-09-04  Andrew Hamilton  <adhamilt@gmail.com>
+
+	docs: Correct some URLs
+	Correct some outdated links to various websites and change
+	http to https in a few places.
+
+	Reviewed-by: Daniel Kiper <daniel.kiper@oracle.com>
+
+2025-09-04  Andrew Hamilton  <adhamilt@gmail.com>
+
+	docs: Update Future section to reflect current release
+	Update the Future section of the GRUB manual to reflect
+	current work on the 2.x series.
+
+	Reviewed-by: Daniel Kiper <daniel.kiper@oracle.com>
+
+2025-09-04  Andrew Hamilton  <adhamilt@gmail.com>
+
+	docs: Document new libgrypt modules
+	Add documentation for new libgcrypt modules imported into GRUB.
+
+	Reviewed-by: Daniel Kiper <daniel.kiper@oracle.com>
+
+2025-09-04  Andrew Hamilton  <adhamilt@gmail.com>
+
+	docs: Clarify section heading and fix wording
+	Update chapter name from "Outline" to "Platform-specific operations" to
+	improve readability. Also slightly improve some wording in this section.
+
+	Reviewed-by: Daniel Kiper <daniel.kiper@oracle.com>
+
+2025-09-04  Andrew Hamilton  <adhamilt@gmail.com>
+
+	BUGS: Update to point to bug tracking system
+	Update the BUGS file to just point to the GRUB bug tracking system.
+
+	Reviewed-by: Daniel Kiper <daniel.kiper@oracle.com>
+
+2025-09-04  Andrew Hamilton  <adhamilt@gmail.com>
+
+	INSTALL: Document libtasn1 needed for grub-protect
+	Update INSTALL documentation to note that the optional grub-protect
+	utility requires libtasn1 to build.
+
+	Reviewed-by: Daniel Kiper <daniel.kiper@oracle.com>
+
+2025-09-04  Andrew Hamilton  <adhamilt@gmail.com>
+
+	po: Update translations to build with gettext 0.26
+	Gettext 0.26 validates format strings. In some cases before
+	the GRUB build process was converting newlines sequences (\n)
+	to (\<translated character>) which is invalid. Update the
+	impacted language sed script files to ensure newlines use
+	the correct escape sequence.
+
+	This avoids build errors such as:
+
+	  de@hebrew.po:8192: 'msgstr' is not a valid Shell printf format string, unlike 'msgid'. Reason: This escape sequence is invalid.
+
+	Fixes: https://savannah.gnu.org/bugs/?67353
+
+	Reviewed-by: Vladimir Serbinenko <phcoder@gmail.com>
+	Reviewed-by: Daniel Kiper <daniel.kiper@oracle.com>
+
+2025-09-04  Kancy Joe  <kancy2333@outlook.com>
+
+	term/efi/console: Treat key.scan_code 0x0102 (suspend) as Enter
+	Some Qualcomm-based UEFI platforms only provide volume up, volume down,
+	and power keys. The volume keys are already mapped to SCAN_UP and SCAN_DOWN,
+	while the power key is mapped to SCAN_SUSPEND (key.scan_code 0x0102).
+
+	On such devices, the power key is commonly used as the Enter (confirm)
+	button, since no dedicated Enter key exists. This patch treats key.scan_code
+	0x0102 as Enter to improve usability on these platforms.
+
+	Reviewed-by: Daniel Kiper <daniel.kiper@oracle.com>
+
+2025-09-04  Mate Kukri  <mate.kukri@canonical.com>
+
+	util/bash-completion.d/Makefile.am: s/mkrescure/mkrescue/g
+	This is a typo that was stopping this bash-completion from being installed.
+
+	Reviewed-by: Daniel Kiper <daniel.kiper@oracle.com>
+
+2025-09-04  Alec Brown  <alec.r.brown@oracle.com>
+
+	blsuki: Add uki command to load Unified Kernel Image entries
+	A Unified Kernel Image (UKI) is a single UEFI PE file that combines
+	a UEFI boot stub, a Linux kernel image, an initrd, and further resources.
+	The uki command will locate where the UKI file is and create a GRUB menu
+	entry to load it.
+
+	The Unified Kernel Image Specification: https://uapi-group.org/specifications/specs/unified_kernel_image/
+
+	Reviewed-by: Daniel Kiper <daniel.kiper@oracle.com>
+
+2025-09-04  Robbie Harwood  <rharwood@redhat.com>
+
+	blsuki: Check for mounted /boot in emu
+	Irritatingly, BLS defines paths relative to the mountpoint of the
+	filesystem which contains its snippets, not / or any other fixed
+	location. So grub-emu needs to know whether /boot is a separate
+	filesystem from / and conditionally prepend a path.
+
+	Reviewed-by: Daniel Kiper <daniel.kiper@oracle.com>
+
+2025-09-04  Alec Brown  <alec.r.brown@oracle.com>
+
+	util/misc.c: Change offset type for grub_util_write_image_at()
+	Adding filevercmp support to grub-core/commands/blsuki.c from gnulib will cause
+	issues with the type of the offset parameter for grub_util_write_image_at() for
+	emu builds. To fix this issue, we can change the type from off_t to grub_off_t.
+
+	Reviewed-by: Daniel Kiper <daniel.kiper@oracle.com>
+
+2025-09-04  Peter Jones  <pjones@redhat.com>
+
+	blsuki: Add blscfg command to parse Boot Loader Specification snippets
+	The BootLoaderSpec (BLS) defines a scheme where different bootloaders can
+	share a format for boot items and a configuration directory that accepts
+	these common configurations as drop-in files.
+
+	The BLS Specification: https://uapi-group.org/specifications/specs/boot_loader_specification/
+
+	Reviewed-by: Daniel Kiper <daniel.kiper@oracle.com>
+
+2025-09-04  Alec Brown  <alec.r.brown@oracle.com>
+
+	kern/misc: Implement grub_strtok()
+	Add the functions grub_strtok() and grub_strtok_r() to help parse strings into
+	tokens separated by characters in the "delim" parameter. These functions are
+	present in gnulib but calling them directly from the gnulib code is quite
+	challenging since the call "#include <string.h>" would include the header file
+	grub-core/lib/posix_wrap/string.h instead of grub-core/lib/gnulib/string.h,
+	where strtok() and strtok_r() are declared. Since this overlap is quite
+	problematic, the simpler solution was to implement the code in the GRUB based
+	on gnulib's implementation. For more information on these functions, visit the
+	Linux Programmer's Manual, man strtok.
+
+	Reviewed-by: Daniel Kiper <daniel.kiper@oracle.com>
+
+2025-09-04  Aaron Rainbolt  <arraybolt3@gmail.com>
+
+	kern/xen: Add Xen command line parsing
+	Xen traditionally allows customizing guest behavior by passing arguments
+	to the VM kernel via the kernel command line. This is no longer possible
+	when using GRUB with Xen, as the kernel command line is decided by the
+	GRUB configuration file within the guest, not data passed to the guest
+	by Xen.
+
+	To work around this limitation, enable GRUB to parse a command line
+	passed to it by Xen, and expose data from the command line to the GRUB
+	configuration as environment variables. These variables can be used in
+	the GRUB configuration for any desired purpose, such as extending the
+	kernel command line passed to the guest. The command line format is
+	inspired by the Linux kernel's command line format.
+
+	To reduce the risk of misuse, abuse, or accidents in production, the
+	command line will only be parsed if it consists entirely of 7-bit ASCII
+	characters, only alphabetical characters and underscores are permitted
+	in variable names, and all variable names must start with the string
+	"xen_grub_env_". This also allows room for expanding the command line
+	arguments accepted by GRUB in the future, should other arguments end up
+	becoming desirable in the future.
+
+	Reviewed-by: Daniel Kiper <daniel.kiper@oracle.com>
+
+2025-09-03  Aaron Rainbolt  <arraybolt3@gmail.com>
+
+	include/xen/xen.h: Add warning comment for cmd_line
+	The cmd_line field of the start_info struct is not guaranteed to be
+	NUL-terminated, even though it is intended to contain a NUL-terminated
+	string. Add a warning about this in a comment so future consumers of
+	this field know to check it for a NUL terminator before using it.
+
+	Reviewed-by: Daniel Kiper <daniel.kiper@oracle.com>
+
+2025-08-15  Doug Goldstein  <cardoe@cardoe.com>
+
+	zfs: Fix LINUX_ROOT_DEVICE when grub-probe fails
+	When grub-probe fails, the current code is to just stuff an empty result
+	in which causes the user to not knowingly have a system that no longer
+	boots. grub-probe can fail because the ZFS pool that contains the root
+	filesystem might have features that GRUB does not yet support which is
+	a common configuration for people with a rpool and a bpool. This behavior
+	uses the zdb utility to dump the same value as the filesystem label
+	would print.
+
+	Reviewed-by: Daniel Kiper <daniel.kiper@oracle.com>
+
+2025-08-15  Vladimir Serbinenko  <phcoder@gmail.com>
+
+	relocator: Switch to own page table while moving chunks
+	We need to avoid clobbering existing table between starting of chunk movers
+	and the moment we install target page table. Generate temporary table for
+	this rather than hoping that we don't clobber existing one.
+
+	Fixes 64-bit GhostBSD on 64-bit EFI.
+
+	Reviewed-by: Daniel Kiper <daniel.kiper@oracle.com>
+
+2025-08-14  Mate Kukri  <mate.kukri@canonical.com>
+
+	configure: Generate tar-ustar tarball instead of tar-v7
+	Some of our paths are too long for tar-v7 at this point but tar-ustar
+	is supported by essentially everything. So, let's use that.
+
+	Reviewed-by: Daniel Kiper <daniel.kiper@oracle.com>
+
+2025-08-14  Mate Kukri  <mate.kukri@canonical.com>
+
+	build: Add new libgcrypt and libtasn1 related files to EXTRA_DISTS
+	These files were not added to EXTRA_DISTS during the libgcrypt
+	and libtasn1 imports but are required for autogen.sh to work.
+
+	Reviewed-by: Daniel Kiper <daniel.kiper@oracle.com>
+
+2025-08-14  Mate Kukri  <mate.kukri@canonical.com>
+
+	build: Add util/import_gcrypt_inth.sed to EXTRA_DISTS
+	This new file was not added to the distribution tarball during the last
+	libgcrypt import.
+
+	Fixes: 0739d24cd164 (libgcrypt: Adjust import script, definitions and API users for libgcrypt 1.11)
+
+	Reviewed-by: Daniel Kiper <daniel.kiper@oracle.com>
+
+2025-08-14  Aaron Rainbolt  <arraybolt3@gmail.com>
+
+	include/xen/xen.h: Rename MAX_GUEST_CMDLINE to GRUB_XEN_MAX_GUEST_CMDLINE
+	The include/xen/xen.h header was using an overly generic name to refer
+	to the maximum length of the command line passed from Xen to a guest.
+	Rename it to avoid confusion or conflicts in the future.
+
+	Reviewed-by: Daniel Kiper <daniel.kiper@oracle.com>
+
+2025-08-14  Frediano Ziglio  <frediano.ziglio@cloud.com>
+
+	loader/arm64/xen_boot: Set correctly bootargs property for modules
+	The cmdline_size already account for NUL terminator, you can see
+	this in xen_boot_binary_load(). The same property is set correctly
+	for Xen command line.
+
+	Reviewed-by: Daniel Kiper <daniel.kiper@oracle.com>
+
+2025-08-14  Frediano Ziglio  <frediano.ziglio@cloud.com>
+
+	loader/efi/linux: Return correct size from LoadFile2
+	From UEFI specifications 2.10, section 13.2.2, EFI_LOAD_FILE2_PROTOCOL.LoadFile
+	(see https://uefi.org/specs/UEFI/2.10/13_Protocols_Media_Access.html), for BufferSize:
+
+	  On input the size of Buffer in bytes. On output with a return code
+	  of EFI_SUCCESS, the amount of data transferred to Buffer. On output
+	  with a return code of EFI_BUFFER_TOO_SMALL, the size of Buffer
+	  required to retrieve the requested file.
+
+	So, set *buffer_size correctly.
+
+	Reviewed-by: Daniel Kiper <daniel.kiper@oracle.com>
+
+2025-08-14  Luca Boccassi  <luca.boccassi@gmail.com>
+
+	commands/bli: Set LoaderTpm2ActivePcrBanks runtime variable
+	It turns out checking from userspace is not 100% reliable to figure out
+	whether the firmware had TPM2 support enabled or not. For example with
+	EDK2 arm64, the default upstream build config bundles TPM2 support with
+	SecureBoot support, so if the latter is disabled, TPM2 is also unavailable.
+	But still, the ACPI TPM2 table is created just as if it was enabled. So,
+	/sys/firmware/acpi/tables/TPM2 exists and looks correct but there are no
+	measurements, neither the firmware nor the loader/stub can do them, and
+	/sys/kernel/security/tpm0/binary_bios_measurements does not exist.
+	So, userspace cannot really tell what was going on in UEFI mode.
+
+	The loader can use the apposite UEFI protocol to check, which is a more
+	definitive answer. Export the bitmask with the list of active banks as-is.
+	If it's not 0, then in userspace we can be sure a working TPM2 was available
+	in UEFI mode.
+
+	systemd-boot and systemd-stub v258 (current main) set this variable and
+	userspace portion consumes it to be able to tell what was available in
+	the firmware context.
+
+	Reviewed-by: Daniel Kiper <daniel.kiper@oracle.com>
+
 2025-07-11  Vladimir Serbinenko  <phcoder@gmail.com>
 
 	docs: Write how to import new libgcrypt
@@ -6371,14 +9188,14 @@
 	Reviewed-by: Glenn Washburn <development@efficientek.com>
 	Reviewed-by: Daniel Kiper <daniel.kiper@oracle.com>
 
-2023-06-22  Daniel Kiper  <daniel.kiper@oracle.com>
+2023-06-23  Daniel Kiper  <daniel.kiper@oracle.com>
 
 	lib/relocator: Fix OOB write when initializing lo->freebytes[]
 	Fixes: CID 96636
 
 	Reviewed-by: Vladimir Serbinenko <phcoder@gmail.com>
 
-2023-06-22  Daniel Kiper  <daniel.kiper@oracle.com>
+2023-06-23  Daniel Kiper  <daniel.kiper@oracle.com>
 
 	lib/relocator: Enforce GRUB_RELOCATOR_FIRMWARE_REQUESTS_QUANT divisibility by 8
 	Most of leftover code blindly assumes GRUB_RELOCATOR_FIRMWARE_REQUESTS_QUANT
@@ -6386,7 +9203,7 @@
 
 	Reviewed-by: Vladimir Serbinenko <phcoder@gmail.com>
 
-2023-06-22  Julian Andres Klode  <julian.klode@canonical.com>
+2023-06-23  Julian Andres Klode  <julian.klode@canonical.com>
 
 	emu: Add SDL2 support
 	So all we did with the surface in SDL1 was split into window,
@@ -6411,7 +9228,7 @@
 
 	Reviewed-by: Daniel Kiper <daniel.kiper@oracle.com>
 
-2023-06-22  Julian Andres Klode  <julian.klode@canonical.com>
+2023-06-23  Julian Andres Klode  <julian.klode@canonical.com>
 
 	emu: SDL style fixes
 	These should be quite obvious and will make the SDL2 patch easier
@@ -6419,7 +9236,7 @@
 
 	Reviewed-by: Daniel Kiper <daniel.kiper@oracle.com>
 
-2023-06-22  Michał Grzelak  <mchl.grzlk@gmail.com>
+2023-06-23  Michał Grzelak  <mchl.grzlk@gmail.com>
 
 	tpm: Enable boot despite unknown firmware failure
 	Currently booting the system is prevented when call to EFI firmware
@@ -6433,7 +9250,7 @@
 
 	Reviewed-by: Daniel Kiper <daniel.kiper@oracle.com>
 
-2023-06-22  Daniel Kiper  <daniel.kiper@oracle.com>
+2023-06-23  Daniel Kiper  <daniel.kiper@oracle.com>
 
 	bootstrap: Fix patching warnings
 	Currently bootstrap complains in the following way when
@@ -6450,7 +9267,7 @@
 
 	Reviewed-by: Alec Brown <alec.r.brown@oracle.com>
 
-2023-06-22  Daniel Kiper  <daniel.kiper@oracle.com>
+2023-06-23  Daniel Kiper  <daniel.kiper@oracle.com>
 
 	efi: Add missing __grub_efi_api attributes
 	The commit bb4aa6e06 (efi: Drop all uses of efi_call_XX() wrappers) did
@@ -6466,7 +9283,7 @@
 	Tested-by: Christian Hesse <list@eworm.de>
 	Reviewed-by: Peter Jones <pjones@redhat.com>
 
-2023-06-22  Julian Andres Klode  <julian.klode@canonical.com>
+2023-06-23  Julian Andres Klode  <julian.klode@canonical.com>
 
 	disk: Generalize MD_MAX_DISKS to GRUB_MDRAID_MAX_DISKS
 	Move the constant from grub-core/osdep/linux/getroot.c to
@@ -6480,7 +9297,7 @@
 	Reviewed-by: Kees Cook <keescook@chromium.org>
 	Reviewed-by: Daniel Kiper <daniel.kiper@oracle.com>
 
-2023-06-22  Xiaotian Wu  <wuxiaotian@loongson.cn>
+2023-06-23  Xiaotian Wu  <wuxiaotian@loongson.cn>
 
 	loongarch: Disable relaxation relocations
 	A working GRUB cannot be built with upcoming binutils and GCC, because linker
@@ -10069,7 +12886,7 @@
 
 	Reviewed-by: Daniel Kiper <daniel.kiper@oracle.com>
 
-2022-08-19  Javier Martinez Canillas  <javierm@redhat.com>
+2022-08-20  Javier Martinez Canillas  <javierm@redhat.com>
 
 	commands/efi/efifwsetup: Print an error if boot to firmware setup is not supported
 	The "fwsetup" command is only registered if the firmware supports booting
@@ -10087,7 +12904,7 @@
 
 	Reviewed-by: Daniel Kiper <daniel.kiper@oracle.com>
 
-2022-08-19  Javier Martinez Canillas  <javierm@redhat.com>
+2022-08-20  Javier Martinez Canillas  <javierm@redhat.com>
 
 	templates: Check for EFI at runtime instead of config generation time
 	The 30_uefi-firmware template checks if an OsIndicationsSupported UEFI var
@@ -10110,14 +12927,14 @@
 
 	Reviewed-by: Daniel Kiper <daniel.kiper@oracle.com>
 
-2022-08-19  Robbie Harwood  <rharwood@redhat.com>
+2022-08-20  Robbie Harwood  <rharwood@redhat.com>
 
 	efi: Make all grub_efi_guid_t variables static
 	This is believed to result in smaller code.
 
 	Reviewed-by: Daniel Kiper <daniel.kiper@oracle.com>
 
-2022-08-19  Robbie Harwood  <rharwood@redhat.com>
+2022-08-20  Robbie Harwood  <rharwood@redhat.com>
 
 	commands/efi/efifwsetup: Add missing grub_free()s
 	Each call of grub_efi_get_variable() needs a grub_free().
@@ -13697,12 +16514,12 @@
 
 	Reviewed-by: Daniel Kiper <daniel.kiper@oracle.com>
 
-2021-12-22  Glenn Washburn  <development@efficientek.com>
+2021-12-23  Glenn Washburn  <development@efficientek.com>
 
 	docs: Add documentation on packages for building documentation
 	Reviewed-by: Daniel Kiper <daniel.kiper@oracle.com>
 
-2021-12-22  Glenn Washburn  <development@efficientek.com>
+2021-12-23  Glenn Washburn  <development@efficientek.com>
 
 	docs: Fix broken links in development docs
 	Use the Git Book as a reference for documentation on Git as no other link
@@ -13711,7 +16528,7 @@
 
 	Reviewed-by: Daniel Kiper <daniel.kiper@oracle.com>
 
-2021-12-22  Glenn Washburn  <development@efficientek.com>
+2021-12-23  Glenn Washburn  <development@efficientek.com>
 
 	docs: Update development docs to include information on running test suite
 	Add a section with minimal description on setting up and running the test
@@ -13720,12 +16537,12 @@
 
 	Reviewed-by: Daniel Kiper <daniel.kiper@oracle.com>
 
-2021-12-22  Glenn Washburn  <development@efficientek.com>
+2021-12-23  Glenn Washburn  <development@efficientek.com>
 
 	docs: Add sentence on where Debian packages can be searched for online
 	Reviewed-by: Daniel Kiper <daniel.kiper@oracle.com>
 
-2021-12-22  Qu Wenruo  <wqu@suse.com>
+2021-12-23  Qu Wenruo  <wqu@suse.com>
 
 	fs/btrfs: Make extent item iteration to handle gaps
 	The GRUB btrfs implementation can't handle two very basic btrfs
@@ -24247,7 +27064,7 @@
 	In case of xz, the uncompressed size is appended to xz data which confuses
 	our xz decompressor. Trim it.
 
-2017-02-06  Vladimir Serbinenko  <phcoder@gmail.com>
+2017-02-07  Vladimir Serbinenko  <phcoder@gmail.com>
 
 	xen: Fix handling of GRUB chainloading.
 	In case of GRUB we put remapper after domain pages and not at 0x0.
@@ -24257,11 +27074,13 @@
 
 	Closes 46014.
 
-2017-02-03  Vladimir Serbinenko  <phcoder@gmail.com>
+2017-02-04  Vladimir Serbinenko  <phcoder@gmail.com>
 
 	linguas: Don't skip ko.po.
 	Translation project doesn't require copyright disclaimers. They're independant
 	from us. They're responsible for their copyright story.
+
+2017-02-03  Vladimir Serbinenko  <phcoder@gmail.com>
 
 	Fix truncated checksum.h.
 
@@ -24288,7 +27107,7 @@
 	Having a cleaner example and presenting all variants (numeric, title,
 	and id) should make it clearer to the user.
 
-2017-02-02  Vladimir Serbinenko  <phcoder@gmail.com>
+2017-02-03  Vladimir Serbinenko  <phcoder@gmail.com>
 
 	Avoid causing kernel oops in nilfs2 test.
 	1024-byte and 2048-byte blocks don't really work with some kernels, skip
@@ -24296,6 +27115,8 @@
 
 	btrfs: Shorten label by one character.
 	mkfs.btrfs imposes a slightly lower limit than would be possible in btrfs.
+
+2017-02-02  Vladimir Serbinenko  <phcoder@gmail.com>
 
 	grub-fs-tester: Fix mkudffs invocation.
 	With current invocation order of arguments is wrong and path is hardcoded.
@@ -24326,12 +27147,12 @@
 
 	INSTALL: Fix mention of thumb-clang.
 
-2017-02-01  Vladimir Serbinenko  <phcoder@gmail.com>
-
 	Fix thumb compilation with clang.
 	According to EABI only STT_FUNC has convention of lowest bit indicating
 	execution mode. R_THM_{JUMP,CALL}* relocations are assumed to be pointing
 	to thumb mode unless they use STT_FUNC.
+
+2017-02-01  Vladimir Serbinenko  <phcoder@gmail.com>
 
 	Add missing strtoull_test.c
 	It was forgotten in my local directory.
@@ -26067,7 +28888,7 @@
 	Some clang versions generate 3-byte opcode for short jumps which makes
 	boot.img blow over 512-byte limit. Enforce -no-integrated-as in such cases
 
-2015-11-10  Paulo Flabiano Smorigo  <pfsmorigo@linux.vnet.ibm.com>
+2015-11-11  Paulo Flabiano Smorigo  <pfsmorigo@linux.vnet.ibm.com>
 
 	ofdisk: add a comment about vscsi method
 
@@ -26200,11 +29021,11 @@
 
 	Use EFI_SIMPLE_TEXT_INPUT_EX to support key combinations.
 
-2015-10-13  Andrei Borzenkov  <arvidjaar@gmail.com>
+2015-10-14  Andrei Borzenkov  <arvidjaar@gmail.com>
 
 	configure: find options to force endian on MIPS
 
-2015-10-13  Andrei Borzenkov  <arvidjaar@gmail.com>
+2015-10-14  Andrei Borzenkov  <arvidjaar@gmail.com>
 
 	configure: force o32 ABI on MIPS
 	GRUB code expects O32 or N32. N32 is less tested than O32, so we prefer to
@@ -27123,7 +29944,7 @@
 
 	hfsplus: Fix potential access to uninited memory on invalid FS
 
-2015-03-05  Jon McCune  <jonmccune@google.com>
+2015-03-06  Jon McCune  <jonmccune@google.com>
 
 	autogen.sh: Allow overriding the python to be used by setting $PYTHON.
 	Some installations have several python versions installed. Allow user
@@ -27284,11 +30105,13 @@
 
 	Tested with qemu.
 
-2015-02-21  Vladimir Serbinenko  <phcoder@gmail.com>
+2015-02-22  Vladimir Serbinenko  <phcoder@gmail.com>
 
 	Discover which option provides soft-float on configure stage.
 	Deals with clang needing other arguments to stop issuing floating
 	instructions than gcc.
+
+2015-02-21  Vladimir Serbinenko  <phcoder@gmail.com>
 
 	mips: Switch to more portable .org
 	Binary is unchanged.
@@ -27727,13 +30550,13 @@
 	fs/fat: Fix codepath to properly free on error.
 	Found by: Coverity scan.
 
-2015-01-24  Vladimir Serbinenko  <phcoder@gmail.com>
-
 	fs/cpio_common: Add a sanity check on namesize.
 	Found by: Coverity scan.
 
 	fs/cbfs: Add missing free.
 	Found by: Coverity scan.
+
+2015-01-24  Vladimir Serbinenko  <phcoder@gmail.com>
 
 	font: Add missing free.
 	Found by: Coverity Scan.
@@ -27873,20 +30696,3 @@
 	Old ChangeLog is moved to ChangeLog-2015. For all changes starting from
 	this one ChangeLog will be generated from gitlog only on explicit make
 	invocation and make dist.
-
-2015-01-23  Vladimir Serbinenko  <phcoder@gmail.com>
-
-		* tests/file_filter/file: Really add missing file.
-
-2015-01-23  Andrei Borzenkov  <arvidjaar@gmail.com>
-
-	Mention platform "none" in NEWS
-
-2015-01-23  Andrey Borzenkov  <arvidjaar@gmail.com>
-
-	accept also hdX as alias to native Xen disk name
-	To be compatible with legacy pv-grub, sort disks by increasing order of handle
-	value. This allows reusing legacy pv-grub menu.lst which is using hdX names.
-
-	Suggested-By: Michael Chang <mchang@suse.com>
-	Closes: 44026

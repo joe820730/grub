@@ -5,21 +5,27 @@ Subject: Try mac/guid/etc before grub.cfg on tftp config files
 Signed-off-by: Peter Jones <pjones@redhat.com>
 Signed-off-by: Robbie Harwood <rharwood@redhat.com>
 ---
- grub-core/kern/ieee1275/init.c |  28 ++++-----
+ grub-core/kern/ieee1275/init.c |  30 +++++-----
  grub-core/net/net.c            |   2 +-
  grub-core/normal/main.c        | 127 +++++++++++++++++++++--------------------
- 3 files changed, 81 insertions(+), 76 deletions(-)
+ 3 files changed, 79 insertions(+), 80 deletions(-)
 
 diff --git a/grub-core/kern/ieee1275/init.c b/grub-core/kern/ieee1275/init.c
-index a5586f8..c977182 100644
+index 7cdcd75..3864cb9 100644
 --- a/grub-core/kern/ieee1275/init.c
 +++ b/grub-core/kern/ieee1275/init.c
-@@ -180,23 +180,25 @@ grub_machine_get_bootlocation (char **device, char **path)
+@@ -190,28 +190,24 @@ grub_machine_get_bootlocation (char **device, char **path)
+ 	grub_ieee1275_net_config (canon, &ret_device, &ret_path, bootpath);
+       grub_free (dev);
        grub_free (canon);
+-
+-      /* Use path from net config if it is provided by cached DHCP info */
+-      if (ret_path != NULL)
+-	goto done;
+-      /* Fall through to use firmware bootpath */
      }
    else
--    *device = grub_ieee1275_encode_devname (bootpath);
--  grub_free (type);
+-    ret_device = grub_ieee1275_encode_devname (bootpath);
 -
 -  filename = grub_ieee1275_get_filename (bootpath);
 -  if (filename)
@@ -35,7 +41,7 @@ index a5586f8..c977182 100644
 -	  grub_translate_ieee1275_path (filename);
 +          char *lastslash = grub_strrchr (filename, '\\');
  
--	  *path = filename;
+-	  ret_path = filename;
 -	}
 +          /* Truncate at last directory.  */
 +          if (lastslash)
@@ -43,18 +49,15 @@ index a5586f8..c977182 100644
 +              *lastslash = '\0';
 +              grub_translate_ieee1275_path (filename);
 +
-+              *path = filename;
++              ret_path = filename;
 +            }
 +        }
-+      *device = grub_ieee1275_encode_devname (bootpath);
++      ret_device = grub_ieee1275_encode_devname (bootpath);
      }
-+
-+  grub_free (type);
-   grub_free (bootpath);
- }
  
+  done:
 diff --git a/grub-core/net/net.c b/grub-core/net/net.c
-index bfeda28..d6c9441 100644
+index 03eef33..1e2c2f9 100644
 --- a/grub-core/net/net.c
 +++ b/grub-core/net/net.c
 @@ -2146,7 +2146,7 @@ grub_net_search_config_file (char *config, grub_size_t config_buf_len)
@@ -67,10 +70,10 @@ index bfeda28..d6c9441 100644
  
  static struct grub_preboot *fini_hnd;
 diff --git a/grub-core/normal/main.c b/grub-core/normal/main.c
-index ecf977e..355c2ab 100644
+index 7e894b6..9ec0e4b 100644
 --- a/grub-core/normal/main.c
 +++ b/grub-core/normal/main.c
-@@ -310,76 +310,79 @@ grub_enter_normal_mode (const char *config)
+@@ -316,76 +316,79 @@ grub_enter_normal_mode (const char *config)
    grub_boot_time ("Exiting normal mode");
  }
  

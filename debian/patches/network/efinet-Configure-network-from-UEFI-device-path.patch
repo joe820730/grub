@@ -367,10 +367,10 @@ index 35bd66c..d465174 100644
  	grub_dprintf ("efinet", "device: `%s' path: `%s'\n", *device, *path);
        }
 diff --git a/include/grub/efi/api.h b/include/grub/efi/api.h
-index de6a581..9729e44 100644
+index 9feb761..5215390 100644
 --- a/include/grub/efi/api.h
 +++ b/include/grub/efi/api.h
-@@ -892,6 +892,8 @@ struct grub_efi_ipv4_device_path
+@@ -902,6 +902,8 @@ struct grub_efi_ipv4_device_path
    grub_efi_uint16_t remote_port;
    grub_efi_uint16_t protocol;
    grub_efi_uint8_t static_ip_address;
@@ -379,7 +379,7 @@ index de6a581..9729e44 100644
  } GRUB_PACKED;
  typedef struct grub_efi_ipv4_device_path grub_efi_ipv4_device_path_t;
  
-@@ -955,6 +957,15 @@ struct grub_efi_vlan_device_path
+@@ -965,6 +967,15 @@ struct grub_efi_vlan_device_path
  } GRUB_PACKED;
  typedef struct grub_efi_vlan_device_path grub_efi_vlan_device_path_t;
  

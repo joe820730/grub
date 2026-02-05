@@ -98,7 +98,6 @@ mksquashfs "$workdir/memdisk-netboot" "$workdir/memdisk-netboot.squashfs" -comp 
 mksquashfs "$workdir/memdisk" "$workdir/memdisk.squashfs" -comp xz
 
 CD_MODULES="
-	all_video
 	bli
 	boot
 	btrfs
@@ -106,6 +105,7 @@ CD_MODULES="
 	chain
 	configfile
 	echo
+	efi_gop
 	efifwsetup
 	efinet
 	ext2

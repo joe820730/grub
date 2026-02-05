@@ -54,6 +54,7 @@ AC_DEFUN([gl_EARLY],
   # Code from module basename-lgpl:
   # Code from module btowc:
   # Code from module builtin-expect:
+  # Code from module c-ctype:
   # Code from module c99:
   # Code from module calloc-gnu:
   # Code from module calloc-posix:
@@ -79,6 +80,7 @@ AC_DEFUN([gl_EARLY],
   # Code from module fd-safer-flag:
   # Code from module filename:
   # Code from module filenamecat-lgpl:
+  # Code from module filevercmp:
   # Code from module flexmember:
   # Code from module float:
   # Code from module fnmatch:
@@ -946,6 +948,8 @@ AC_DEFUN([gl_FILE_LIST], [
   lib/basename-lgpl.h
   lib/btowc.c
   lib/c++defs.h
+  lib/c-ctype.c
+  lib/c-ctype.h
   lib/calloc.c
   lib/cdefs.h
   lib/chdir-long.c
@@ -975,6 +979,8 @@ AC_DEFUN([gl_FILE_LIST], [
   lib/filename.h
   lib/filenamecat-lgpl.c
   lib/filenamecat.h
+  lib/filevercmp.c
+  lib/filevercmp.h
   lib/flexmember.h
   lib/float+.h
   lib/float.c

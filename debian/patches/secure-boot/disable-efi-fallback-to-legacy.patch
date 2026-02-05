@@ -7,10 +7,10 @@ Subject: Disable fallback to legacy mode if shim is loaded on x86 archs
  1 file changed, 16 deletions(-)
 
 diff --git a/grub-core/loader/efi/linux.c b/grub-core/loader/efi/linux.c
-index 2c7c874..41d1728 100644
+index ded507c..bd38f20 100644
 --- a/grub-core/loader/efi/linux.c
 +++ b/grub-core/loader/efi/linux.c
-@@ -473,22 +473,6 @@ grub_cmd_linux (grub_command_t cmd __attribute__ ((unused)),
+@@ -483,22 +483,6 @@ grub_cmd_linux (grub_command_t cmd __attribute__ ((unused)),
  
    grub_dl_ref (my_mod);
  

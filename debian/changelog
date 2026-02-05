@@ -1,3 +1,25 @@
+grub2 (2.14-1) unstable; urgency=medium
+
+  [ Aaron Rainbolt ]
+  * Disable grub-extras/ntldr-img (Closes: #1122127)
+
+  [ Mate Kukri ]
+  * Import new upstream 2.14 release
+  * Rebase patches on new upstream 2.14 release
+  * d/control: Add autoconf-archive to build depends
+  * d/p: Do not check for autoconf-archive, the check is broken
+  * d/p: Do not use --image-base for linking, unbreak grub-pc
+  * d/rules: Add zfs_zstd_test to XFAIL_TESTS
+  * d/rules: Remove iso9660_test from XFAIL_TESTS
+
+  [ Heinrich Schuchardt ]
+  * debian: enable FLICKER_FREE_BOOT for riscv64
+
+  [ Askar Safin ]
+  * Don't use all_video by default on UEFI (Closes: #1036019)
+
+ -- Mate Kukri <mate.kukri@canonical.com>  Thu, 05 Feb 2026 10:50:50 +0000
+
 grub2 (2.14~git20250718.0e36779-2) unstable; urgency=medium
 
   [ Mate Kukri ]
