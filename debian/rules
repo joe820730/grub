@@ -106,8 +106,7 @@ DEFAULT_HIDDEN_TIMEOUT_BOOL := true
 confflags += \
 	--enable-quiet-boot \
 	--enable-quick-boot \
-	--enable-gfxpayload-dynamic \
-	--enable-vt-handoff
+	--enable-gfxpayload-dynamic
 substvars += \
 	-Vgfxpayload-depends="grub-gfxpayload-lists [any-i386 any-amd64]"
 else
@@ -298,12 +297,28 @@ debian/stamps/build-grub-pc: debian/stamps/configure-grub-pc
 ifeq ($(with_check), yes)
 	LC_MESSAGES=C.UTF-8 LC_CTYPE=C.UTF-8 PATH="$$PATH:/sbin:/usr/sbin" VERBOSE=1 dh_auto_test --max-parallel=1
 endif
+	mkdir -p debian/tmp-$(package)
+	obj/$(package)/grub-mkimage \
+		--directory obj/$(package)/grub-core \
+		--prefix "/boot/grub" \
+		--output debian/tmp-$(package)/eltorito.img \
+		--format "i386-pc-eltorito" \
+		--compression "auto" \
+		biosdisk iso9660
 	touch $@
 
 debian/stamps/build-grub-ieee1275: debian/stamps/configure-grub-ieee1275
 	dh_auto_build
 ifneq (,$(filter powerpc ppc64 ppc64el,$(DEB_HOST_ARCH_CPU)))
 	$(CC) $(HOST_CFLAGS) debian/prep-bootdev.c -o debian/prep-bootdev -lparted
+	mkdir -p debian/tmp-$(package)
+	obj/$(package)/grub-mkimage \
+		--directory obj/$(package)/grub-core \
+		--prefix '()/boot/grub' \
+		--output debian/tmp-$(package)/eltorito.elf \
+		--format "powerpc-ieee1275" \
+		--compression "auto" \
+		linux minicmd normal reboot iso9660
 endif
 	touch $@
 
@@ -553,7 +568,13 @@ override_dh_bugfiles:
 	dh_bugfiles $(patsubst %,-N%,$(filter grub-efi-%-signed-template,$(BUILD_PACKAGES))) -A
 
 override_dh_strip:
-	dh_strip -X/usr/lib/grub-xen/grub-x86_64-xen.bin -X/usr/lib/grub-xen/grub-i386-xen_pvh.bin -X/usr/lib/grub-xen/grub-i386-xen.bin -X.exec -X.image
+	dh_strip \
+		-X/usr/lib/grub-xen/grub-x86_64-xen.bin \
+		-X/usr/lib/grub-xen/grub-i386-xen_pvh.bin \
+		-X/usr/lib/grub-xen/grub-i386-xen.bin \
+		-X/usr/lib/grub/i386-pc/eltorito.img \
+		-X/usr/lib/grub/powerpc-ieee1275/eltorito.elf \
+		-X.exec -X.image
 
 override_dh_shlibdeps:
 	dh_shlibdeps -X.module

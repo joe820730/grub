@@ -12,7 +12,7 @@ revert this.
  1 file changed, 5 deletions(-)
 
 diff --git a/configure.ac b/configure.ac
-index 74c1788..bee2456 100644
+index f6265c0..8216b78 100644
 --- a/configure.ac
 +++ b/configure.ac
 @@ -1804,11 +1804,6 @@ LIBS=""

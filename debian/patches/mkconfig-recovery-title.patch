@@ -89,10 +89,10 @@ index 83e9636..1431673 100644
  	  title="$(gettext_printf "%s, with kFreeBSD %s" "${os}" "${version}")"
        fi
 diff --git a/util/grub.d/10_linux.in b/util/grub.d/10_linux.in
-index 7923dd0..27cedd5 100644
+index 0596618..90ad4e1 100644
 --- a/util/grub.d/10_linux.in
 +++ b/util/grub.d/10_linux.in
-@@ -122,7 +122,7 @@ linux_entry ()
+@@ -113,7 +113,7 @@ linux_entry ()
    if [ x$type != xsimple ] ; then
        case $type in
  	  recovery)

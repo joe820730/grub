@@ -179,7 +179,7 @@ index ecee548..c251ba6 100644
  
  script = {
 diff --git a/configure.ac b/configure.ac
-index 1501bbd..74c1788 100644
+index 0f3580e..f6265c0 100644
 --- a/configure.ac
 +++ b/configure.ac
 @@ -462,6 +462,18 @@ AC_CHECK_HEADER([util.h], [

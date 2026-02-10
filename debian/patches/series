@@ -12,7 +12,6 @@ maybe-quiet.patch
 quick-boot.patch
 quick-boot-lvm.patch
 gfxpayload-dynamic.patch
-vt-handoff.patch
 probe-fusionio.patch
 mkconfig-recovery-title.patch
 install-powerpc-machtypes.patch
@@ -65,3 +64,5 @@ grub-install-extra-removable.patch
 grub-install-removable-shim.patch
 Revert-configure-Print-a-more-helpful-error-if-autoconf-a.patch
 Revert-configure-Check-linker-for-image-base-support.patch
+Revert-kern-Include-function-name-on-debug-and-error-prin.patch
+efi-Drop-support-for-UGA-Draw-and-Console-Control-protoco.patch
