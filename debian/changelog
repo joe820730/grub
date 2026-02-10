@@ -1,3 +1,19 @@
+grub2 (2.14-2) unstable; urgency=medium
+
+  [ Mate Kukri ]
+  * grub-common.service: Add After/Requires=boot-complete.target
+  * Provide pre-built BIOS and IEEE1275 El-Torito images
+  * Drop vt-handoff support (LP #2052673)
+
+  [ Julian Andres Klode ]
+  * debian/upstream/signing-key.asc: merge keyring
+
+  [ Mate Kukri ]
+  * Do not append file/function/line prefixes to GRUB error message
+  * efi: Drop support for UGA Draw and Console Control protocols (Closes: #1127371) (Closes: #1127556)
+
+ -- Mate Kukri <mate.kukri@canonical.com>  Tue, 10 Feb 2026 11:27:19 +0000
+
 grub2 (2.14-1) unstable; urgency=medium
 
   [ Aaron Rainbolt ]

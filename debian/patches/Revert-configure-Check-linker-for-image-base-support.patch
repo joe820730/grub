@@ -27,7 +27,7 @@ index 70c1912..fa7840f 100644
  void
  cmain (void)
 diff --git a/configure.ac b/configure.ac
-index bee2456..31fec66 100644
+index 8216b78..ea46fbb 100644
 --- a/configure.ac
 +++ b/configure.ac
 @@ -1473,6 +1473,7 @@ elif test x$grub_cv_target_cc_link_format = x-mi386pe || test x$grub_cv_target_c

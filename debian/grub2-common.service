@@ -1,6 +1,7 @@
 [Unit]
 Description=Record successful boot for GRUB
-After=suspend.target hibernate.target hybrid-sleep.target suspend-then-hibernate.target
+Requires=boot-complete.target
+After=boot-complete.target suspend.target hibernate.target hybrid-sleep.target suspend-then-hibernate.target
 ConditionPathExists=/boot/grub/grub.cfg
 
 [Service]
