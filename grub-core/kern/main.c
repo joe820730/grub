@@ -42,6 +42,11 @@
 static bool cli_disabled = false;
 static bool cli_need_auth = false;
 
+#ifdef GRUB_MACHINE_EFI
+#include <grub/cpu/efi/memory.h>
+grub_efi_physical_address_t grub_efi_max_usable_address = GRUB_EFI_MAX_USABLE_ADDRESS;
+#endif
+
 grub_addr_t
 grub_modules_get_end (void)
 {
