@@ -96,3 +96,9 @@ grub-sort-version.patch
 grub-install-efi-title.patch
 arm64-add-snapdragon-quirk.patch
 UBUNTU-Do-not-attempt-to-load-the-bli-module.patch
+upstream/mmap-mmap-Fix-integer-overflow-in-binary-search.patch
+upstream/osdep-linux-ofpath-Update-strstr-calls.patch
+upstream/osdep-linux-ofpath-Correct-path_size-calculation.patch
+upstream/util-probe-Save-strrchr-ret-val-to-const-data-ptr.patch
+upstream/util-resolve-Save-str-r-chr-ret-val-to-const-data-ptr.patch
+upstream/Revert-kern-ieee1275-openfw-Add-a-check-for-invalid-parti.patch
