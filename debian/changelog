@@ -1,3 +1,10 @@
+grub2 (2.14-2ubuntu2) resolute; urgency=medium
+
+  * Handle const generic returns, fixes glibc 2.43 FTBFS (LP: #2142892)
+  * Fix ISO boot on POWER (LP: #2142695)
+
+ -- Mate Kukri <mate.kukri@canonical.com>  Fri, 06 Mar 2026 14:04:58 +0000
+
 grub2 (2.14-2ubuntu1) resolute; urgency=medium
 
   * Merge from Debian unstable; remaining changes:
